@@ -159,8 +159,8 @@ class Search:
         self.add_baselines()
         self.front = []
         for b in self.baselines:
-            if not self.usable(b):
-                raise RuntimeError(f"baseline {b['id']} was not verified: {b}")
+            if not b["metrics"]:
+                raise RuntimeError(f"baseline {b['id']} fails the tests: {b}")
             if not dominated(b["metrics"], [f["metrics"] for f in self.front]):
                 self.front = [f for f in self.front if not dominated(f["metrics"], [b["metrics"]])] + [b]
         self.keep(self.propose([(i, "structured", t, None, s, ".s") for i, t, s in structured(self.name)]))

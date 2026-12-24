@@ -1,5 +1,5 @@
 """Write the Lean module that certifies one binary."""
-from . import rv32
+from . import loops, rv32
 
 
 def literal(x):
@@ -10,9 +10,21 @@ def instruction(op, args):
     return f".{op} " + " ".join(map(literal, args))
 
 
+def theorem(kernel, image, steps):
+    """The bound, a comment about it and the proof. `None` without a loop plan."""
+    if not kernel.length:
+        return str(steps), f"within {steps} instructions", "prove decoded"
+    plan = loops.infer(image, steps, kernel.length)
+    if plan is None:
+        return None
+    return (f"({plan.cost})", f"for every block length N, within {plan.cost[9:]} instructions",
+            f"prove\n    {plan.lean()} decoded")
+
+
 def module(kernel, name, image, steps):
     """The kernel evaluates the checker on these bytes. Nothing here is trusted
     except the theorem statement and the bytes themselves."""
+    bound, comment, proof = theorem(kernel, image, steps)
     rows = [rv32.decode(w) for w in image.words]
     text = ",\n".join("    ({:#04x}, {:#04x}, {:#04x}, {:#04x})".format(*image.code[i:i + 4])
                       for i in range(0, len(image.code), 4))
@@ -35,9 +47,9 @@ def ops : List Instr := [
 
 theorem decoded : Code image ops := ⟨by decide +kernel⟩
 
-/-- These exact bytes satisfy the contract within {steps} instructions. -/
-theorem correct : {kernel.module}.Implements image {steps} :=
-  {kernel.module}.prove decoded (by decide +kernel)
+/-- These exact bytes satisfy the contract {comment}. -/
+theorem correct : {kernel.module}.Implements image {bound} :=
+  {kernel.module}.{proof} (by decide +kernel)
 
 end Binaries.{name}
 """

@@ -37,8 +37,8 @@ def optimize(args):
             folder = ARTIFACTS / name
             shutil.rmtree(folder, ignore_errors=True)
             folder.mkdir(parents=True)
-            verified = [e for e in s.baselines + s.candidates if e["metrics"] and "failed" not in e.get("outcome", "")
-                        and e.get("generator") != "peephole" or e in s.front]
+            verified = [e for e in s.baselines + s.candidates if s.usable(e)
+                        and (e.get("generator") != "peephole" or e in s.front)]
             for e in verified:
                 shutil.copy(e["_path"], folder / f"{e['id']}.elf")
 
@@ -80,7 +80,7 @@ def verify(args):
             sys.exit(f"{path}: {why}")
         jobs.append((kernel, f"{kernel.name}_{ident}", image, m["dynamic"]))
     verdicts = prove.check_all(jobs)
-    out = [dict(theorem=f"Binaries.{j[1]}.correct", statement=f"VerifiedOpt.{j[0].module}.Implements Binaries.{j[1]}.image {j[3]}",
+    out = [dict(theorem=f"Binaries.{j[1]}.correct", statement=f"VerifiedOpt.{j[0].module}.Implements Binaries.{j[1]}.image {lean.theorem(j[0], j[2], j[3])[0]}",
                 elf_sha256=j[2].sha256, **v) for j, v in zip(jobs, verdicts)]
     for o in out:
         print(f"{o['verdict']:<16}{o.get('seconds', 0):>7}s  {o['theorem']}")

@@ -26,6 +26,8 @@ def available():
 def check(kernel, name, image, steps, timeout=600):
     """Return the verdict for one binary. `PROVED` needs a clean kernel check of
     the final theorem and an audit of its axioms."""
+    if lean.theorem(kernel, image, steps) is None:
+        return dict(verdict="NO_LOOP_PLAN", message="not a single counted loop that ends in bne")
     text = "import Lean\n" + lean.module(kernel, name, image, steps) + AUDIT.format(name=name)
     with tempfile.TemporaryDirectory() as d:
         path = Path(d) / f"{name}.lean"
