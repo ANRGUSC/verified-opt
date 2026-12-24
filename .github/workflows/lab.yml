@@ -73,5 +73,5 @@ jobs:
         working-directory: wasm
         run: |
           echo BEGIN
-          lake build Modules SharedSpec Wasm || true; cat lake-manifest.json
+          lake build Modules SharedSpec; time timeout 400 lake build Wasm || true; cat lake-manifest.json
           echo END

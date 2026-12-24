@@ -72,22 +72,11 @@ theorem spec_sum (x : Nat → Nat) : Spec.mean16 x =
   congr 1
   omega
 
-theorem mean16_correct : Mean16 _root_.Mean16.bytes := by
-  refine ⟨_, _root_.Mean16.decode_eq, ?_⟩
-  intro σ host fuel mem w g p room small
-  have e := (_root_.Mean16.f0.eq_succ host fuel mem w g p).trans
-    (_root_.Mean16.f0.n0.eq host fuel mem w g p)
-  have l : ∀ k, k + 2 ≤ 32 → mem.load16 (p.toNat + k) = some (mem.read16 (p.toNat + k)) :=
-    fun k h => Mem.load16_eq_some (by omega)
-  rw [l 0 (by decide), l 2 (by decide), l 4 (by decide), l 6 (by decide), l 8 (by decide), l 10 (by decide), l 12 (by decide), l 14 (by decide), l 16 (by decide), l 18 (by decide), l 20 (by decide), l 22 (by decide), l 24 (by decide), l 26 (by decide), l 28 (by decide), l 30 (by decide)] at e
-  simp only [optK] at e
-  refine ⟨_, e, ?_⟩
-  have small := all16 small
-  simp only [sample, Nat.reduceMul] at small
-  simp only [I32.shrU, show (4#32 &&& 31#32) = 4#32 from by decide, BitVec.ushiftRight_eq',
-    BitVec.toNat_ushiftRight, BitVec.toNat_add, BitVec.toNat_setWidth, BitVec.toNat_ofNat,
-    Nat.shiftRight_eq_div_pow, Nat.reducePow, Nat.reduceMod, Nat.add_mod_mod, Nat.mod_add_mod,
-    spec_sum, sample, Nat.reduceMul]
+theorem fold (s : BitVec 32) (a b : Nat) (hs : s.toNat = a + 65536 * b) (h : a + b < 65536) :
+    (I32.shrU (s * 65537#32) 20#32).toNat = (a + b) / 16 := by
+  simp only [I32.shrU, show (20#32 &&& 31#32) = 20#32 from by decide, BitVec.ushiftRight_eq',
+    BitVec.toNat_ushiftRight, BitVec.toNat_mul, BitVec.toNat_ofNat, Nat.shiftRight_eq_div_pow,
+    Nat.reducePow, Nat.reduceMod, hs]
   omega
 
 theorem mean16_packed_correct : Mean16 _root_.Mean16Packed.bytes := by
@@ -102,10 +91,47 @@ theorem mean16_packed_correct : Mean16 _root_.Mean16Packed.bytes := by
   refine ⟨_, e, ?_⟩
   have small := all16 small
   simp only [sample, Nat.reduceMul] at small
-  simp only [I32.shrU, show (20#32 &&& 31#32) = 20#32 from by decide, BitVec.ushiftRight_eq',
-    BitVec.toNat_ushiftRight, BitVec.toNat_add, BitVec.toNat_mul, BitVec.toNat_ofNat, pair,
-    Nat.shiftRight_eq_div_pow, Nat.reducePow, Nat.reduceMod, Nat.add_mod_mod, Nat.mod_add_mod,
-    Nat.mod_mul_mod, spec_sum, sample, Nat.reduceMul, Nat.add_assoc, Nat.reduceAdd] at small ⊢
+  rw [spec_sum]
+  simp only [sample, Nat.reduceMul]
+  have two : ∀ (u v : BitVec 32) (a b c d : Nat), u.toNat = a + 65536*b → v.toNat = c + 65536*d →
+      a + c < 65536 → b + d < 65536 → (u + v).toNat = (a + c) + 65536 * (b + d) := by
+    intro u v a b c d hu hv h1 h2
+    rw [BitVec.toNat_add, hu, hv, Nat.mod_eq_of_lt (by omega)]
+    omega
+  have r : ∀ k, (mem.read32 (p.toNat + k)).toNat =
+      (mem.read16 (p.toNat + k)).toNat + 65536 * (mem.read16 (p.toNat + (k + 2))).toNat := fun k => by
+    rw [pair, Nat.add_assoc p.toNat k 2]
+  have s0 := r 0
+  have s1 := two _ _ _ _ _ _ (r 4) s0 (by omega) (by omega)
+  have s2 := two _ _ _ _ _ _ (r 8) s1 (by omega) (by omega)
+  have s3 := two _ _ _ _ _ _ (r 12) s2 (by omega) (by omega)
+  have s4 := two _ _ _ _ _ _ (r 16) s3 (by omega) (by omega)
+  have s5 := two _ _ _ _ _ _ (r 20) s4 (by omega) (by omega)
+  have s6 := two _ _ _ _ _ _ (r 24) s5 (by omega) (by omega)
+  have s7 := two _ _ _ _ _ _ (r 28) s6 (by omega) (by omega)
+  rw [fold _ _ _ s7 (by omega)]
+  congr 1
+  omega
+
+theorem mean16_correct : Mean16 _root_.Mean16.bytes := by
+  refine ⟨_, _root_.Mean16.decode_eq, ?_⟩
+  intro σ host fuel mem w g p room small
+  have e := (_root_.Mean16.f0.eq_succ host fuel mem w g p).trans
+    (_root_.Mean16.f0.n0.eq host fuel mem w g p)
+  have l : ∀ k, k + 2 ≤ 32 → mem.load16 (p.toNat + k) = some (mem.read16 (p.toNat + k)) :=
+    fun k h => Mem.load16_eq_some (by omega)
+  rw [l 0 (by decide), l 2 (by decide), l 4 (by decide), l 6 (by decide), l 8 (by decide), l 10 (by decide), l 12 (by decide), l 14 (by decide), l 16 (by decide), l 18 (by decide), l 20 (by decide), l 22 (by decide), l 24 (by decide), l 26 (by decide), l 28 (by decide), l 30 (by decide)] at e
+  simp only [optK] at e
+  refine ⟨_, e, ?_⟩
+  have small := all16 small
+  simp only [sample, Nat.reduceMul] at small
+  rw [spec_sum]
+  simp only [sample, Nat.reduceMul]
+  simp only [I32.shrU, show (4#32 &&& 31#32) = 4#32 from by decide, BitVec.ushiftRight_eq',
+    BitVec.toNat_ushiftRight, BitVec.toNat_add, BitVec.toNat_setWidth, BitVec.toNat_ofNat,
+    Nat.shiftRight_eq_div_pow, Nat.reducePow, Nat.reduceMod, Nat.add_mod_mod, Nat.mod_add_mod]
+  rw [Nat.mod_eq_of_lt (by omega)]
+  congr 1
   omega
 
 /-! ## The contracts are satisfiable -/
