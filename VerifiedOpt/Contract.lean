@@ -27,6 +27,12 @@ def Apart (p n q m : Nat) : Prop := p + n ≤ q ∨ q + m ≤ p
 def half (s : State) (p i : Nat) : Nat :=
   byteAt s.memory (p + 2*i) + byteAt s.memory (p + (2*i + 1)) * 256
 
+/-- An aligned access inside the given ranges. Stores need a writable range. -/
+def Access (reads writes : List (Nat × Nat)) : Event → Prop
+  | .load a n => a % n = 0 ∧ ∃ r ∈ reads ++ writes, r.1 ≤ a ∧ a + n ≤ r.1 + r.2
+  | .store a n _ => a % n = 0 ∧ ∃ r ∈ writes, r.1 ≤ a ∧ a + n ≤ r.1 + r.2
+  | .fence .. => False
+
 /-- A return to the caller. `reads` and `writes` list `(start, length)` ranges.
 Nothing outside `writes` changes, and every access is aligned and in range. -/
 structure Returned (ra : Nat) (reads writes : List (Nat × Nat)) (s t : State) : Prop where
@@ -36,11 +42,7 @@ structure Returned (ra : Nat) (reads writes : List (Nat × Nat)) (s t : State) :
   saved : frame t = frame s
   size : t.memory.length = s.memory.length
   memory : ∀ i, (∀ r ∈ writes, i < r.1 ∨ r.1 + r.2 ≤ i) → t.memory[i]? = s.memory[i]?
-  events : ∃ new, t.events = s.events ++ new ∧
-    ∀ e ∈ new, match e with
-      | .load a n => a % n = 0 ∧ ∃ r ∈ reads ++ writes, r.1 ≤ a ∧ a + n ≤ r.1 + r.2
-      | .store a n _ => a % n = 0 ∧ ∃ r ∈ writes, r.1 ≤ a ∧ a + n ≤ r.1 + r.2
-      | .fence .. => False
+  events : ∃ new, t.events = s.events ++ new ∧ ∀ e ∈ new, Access reads writes e
 
 theorem Clean.returned {C : Shape} {base : Nat → Nat} {ra : Nat} {s t : State}
     {reads writes : List (Nat × Nat)} (h : Clean C base ra s t)

@@ -265,12 +265,7 @@ structure Clean (C : Shape) (base : Nat → Nat) (ra : Nat) (s t : State) : Prop
   memory : ∀ i, (∀ j, (C.at j).writable = true → i < base j ∨ base j + (C.at j).size ≤ i) →
     t.memory[i]? = s.memory[i]?
   /-- every access is aligned and inside a declared region -/
-  events : ∃ new, t.events = s.events ++ new ∧
-    ∀ e ∈ new, match e with
-      | .load a n => 0 < n ∧ a % n = 0 ∧ ∃ j, base j ≤ a ∧ a + n ≤ base j + (C.at j).size
-      | .store a n _ => 0 < n ∧ a % n = 0 ∧ ∃ j, (C.at j).writable = true ∧
-          base j ≤ a ∧ a + n ≤ base j + (C.at j).size
-      | .fence .. => False
+  events : ∃ new, t.events = s.events ++ new ∧ ∀ e ∈ new, Allowed C base e
 
 theorem and_link (x : Nat) (h : x % 2 = 0) (lt : x < 4294967296) : x &&& 0xfffffffe = x := by
   rw [and_split, h]
@@ -364,8 +359,7 @@ theorem accepts_ok {C : Shape} {ρ : Env} {s : State} {rom : Image} {ops : List 
           change u.memory[i]? = _
           rw [ru.memory]
           exact replay_frame pl σ.log ru.log i hi
-        · have q := h.2 e he
-          cases e <;> exact q
+        · exact h.2 e he
       · intro e he
         rw [he] at a4
         change Machine.RiscV.read u 10 = _

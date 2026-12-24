@@ -123,10 +123,10 @@ def step (C : Shape) (i : Instr) (σ : Sym) : Option Sym :=
 /-! ## Soundness -/
 
 /-- Memory events that a program may add to the trace. -/
-def Allowed (C : Shape) (ρ : Env) : Event → Prop
-  | .load a n => 0 < n ∧ a % n = 0 ∧ ∃ j, ρ.base j ≤ a ∧ a + n ≤ ρ.base j + (C.at j).size
+def Allowed (C : Shape) (base : Nat → Nat) : Event → Prop
+  | .load a n => 0 < n ∧ a % n = 0 ∧ ∃ j, base j ≤ a ∧ a + n ≤ base j + (C.at j).size
   | .store a n _ => 0 < n ∧ a % n = 0 ∧ ∃ j, (C.at j).writable = true ∧
-      ρ.base j ≤ a ∧ a + n ≤ ρ.base j + (C.at j).size
+      base j ≤ a ∧ a + n ≤ base j + (C.at j).size
   | .fence .. => False
 
 structure Rel (C : Shape) (ρ : Env) (s₀ : State) (σ : Sym) (s : State) : Prop where
@@ -136,7 +136,7 @@ structure Rel (C : Shape) (ρ : Env) (s₀ : State) (σ : Sym) (s : State) : Pro
   regs : ∀ r, (σ.get r).Holds ρ (Machine.RiscV.read s r)
   log : ∀ e ∈ σ.log, e.Ok C ρ
   memory : s.memory = replay ρ σ.log s₀.memory
-  events : ∃ new, s.events = s₀.events ++ new ∧ ∀ e ∈ new, Allowed C ρ e
+  events : ∃ new, s.events = s₀.events ++ new ∧ ∀ e ∈ new, Allowed C ρ.base e
 
 theorem read_write (s : State) (d r : Reg) (v : Nat) :
     Machine.RiscV.read (Machine.RiscV.write s d v) r =
@@ -202,7 +202,7 @@ theorem Rel.write (h : Rel C ρ s₀ σ s) (lt : σ.pc + 4 < 4294967296) {d : Re
     · exact h.regs r
   · rw [e2]
     exact hw (fun s => s.memory = replay ρ σ.log s₀.memory) h.memory h.memory
-  · exact hw (fun s => ∃ new, s.events = s₀.events ++ new ∧ ∀ e ∈ new, Allowed C ρ e) h.events h.events
+  · exact hw (fun s => ∃ new, s.events = s₀.events ++ new ∧ ∀ e ∈ new, Allowed C ρ.base e) h.events h.events
 
 theorem Rel.goto (h : Rel C ρ s₀ σ s) {t : Nat} (e : σ.goto t = some σ') :
     t % 4 = 0 ∧ Rel C ρ s₀ σ' {s with pc := t} := by

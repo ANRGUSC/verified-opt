@@ -246,6 +246,7 @@ theorem placedL {C : Shape} {s : State} {B : Nat → Nat} {count : Nat}
   init := by
     intro j o h
     simp only [envL, h, ↓reduceIte]
+    rfl
 
 theorem envL_count {C : Shape} {s : State} {B : Nat → Nat} {count : Nat}
     (z : (C.at 2).size = 0) : (envL C s B count).byte 2 0 = count := by
