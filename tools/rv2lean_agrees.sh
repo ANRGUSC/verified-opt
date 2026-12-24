@@ -9,7 +9,7 @@ out=$PWD/build/rv2lean
 mkdir -p "$out"
 for p in mean2/carryless:Mean2 mean16/packed:Mean16 mean16/loop:Mean16 fir5/clang_O3:Fir5 fir5/funnel:Fir5 fir5/loop:Fir5 fir5/loop2:Fir5; do
   path=${p%:*}; contract=${p#*:}; name=${path/\//_}
-  python3 "$rv/bin/rv2lean" "artifacts/$path.elf" "$out/Lifted.lean" --state-only
+  "$rv/bin/rv2lean" "$PWD/artifacts/$path.elf" "$out/Lifted.lean" --state-only
   sed -n '/^namespace Lifted/,/^end Lifted/p' "$out/Lifted.lean" > "$out/body"
   steps=$(grep -oE 'Implements image [0-9]+' "Binaries/$name.lean" | grep -oE '[0-9]+$')
   {

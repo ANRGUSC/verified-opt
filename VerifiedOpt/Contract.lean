@@ -77,7 +77,7 @@ theorem placed_of {C : Shape} {s : State} {B : Nat → Nat}
     (lt : ∀ j, B j < 4294967296)
     (inside : ∀ j, B j + (C.at j).size ≤ s.memory.length)
     (below : ∀ j, B j + (C.at j).size ≤ 4294967296)
-    (aligned : ∀ j, B j % 4 = 0)
+    (aligned : ∀ j, B j % (C.at j).align = 0)
     (apart : ∀ i j, i ≠ j → (C.at i).writable = true →
       B i + (C.at i).size ≤ B j ∨ B j + (C.at j).size ≤ B i)
     (caps : ∀ j o, o < (C.at j).size → byteAt s.memory (B j + o) ≤ C.cap j o) :

@@ -11,9 +11,11 @@ structure Region where
   /-- inclusive bound promised for each initial byte -/
   cap : Nat → Nat := fun _ => 255
   writable : Bool := false
+  /-- alignment of the start address: 1, 2 or 4 -/
+  align : Nat := 4
 
 abbrev Shape := List Region
-def Shape.at (C : Shape) (j : Nat) : Region := C.getD j ⟨0, fun _ => 255, false⟩
+def Shape.at (C : Shape) (j : Nat) : Region := C.getD j { size := 0 }
 def Shape.cap (C : Shape) : Caps := fun j o => (C.at j).cap o
 
 def byteAt (m : List Byte) (i : Nat) : Nat := (m[i]?.getD 0).val
@@ -23,7 +25,7 @@ structure Placed (C : Shape) (ρ : Env) (m : List Byte) : Prop where
   ok : ρ.Ok C.cap
   inside : ∀ j, ρ.base j + (C.at j).size ≤ m.length
   below : ∀ j, ρ.base j + (C.at j).size ≤ 4294967296
-  aligned : ∀ j, ρ.base j % 4 = 0
+  aligned : ∀ j, ρ.base j % (C.at j).align = 0
   apart : ∀ i j, i ≠ j → (C.at i).writable = true →
     ρ.base i + (C.at i).size ≤ ρ.base j ∨ ρ.base j + (C.at j).size ≤ ρ.base i
   init : ∀ j o, o < (C.at j).size → ρ.byte j o = byteAt m (ρ.base j + o)

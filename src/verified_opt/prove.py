@@ -40,7 +40,8 @@ def check(kernel, name, image, steps, timeout=600):
     output = r.stdout + r.stderr
     if r.returncode == 0 and "sorry" not in output:
         return dict(verdict="PROVED", seconds=seconds)
-    refused = "evaluated to" in output or "is false" in output
+    # The kernel could not confirm `accepts ... = true`. It words this in two ways.
+    refused = any(m in output for m in ("evaluated to", "is false", "(kernel) application type mismatch"))
     return dict(verdict="CHECKER_REFUSED" if refused else "LEAN_ERROR", seconds=seconds,
                 message=output.replace(d, "")[:600])
 

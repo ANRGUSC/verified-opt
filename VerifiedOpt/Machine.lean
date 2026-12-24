@@ -57,7 +57,7 @@ def resolve : E → Option (Nat × Nat)
   | _ => none
 
 def access (C : Shape) (j off w : Nat) : Bool :=
-  Nat.ble (off + w) (C.at j).size && Nat.beq (off % w) 0
+  Nat.ble (off + w) (C.at j).size && (Nat.beq (off % w) 0 && Nat.beq ((C.at j).align % w) 0)
 
 def Sym.load (C : Shape) (σ : Sym) (rd r : Reg) (d : Int) (w : Nat) (sg : Bool) : Option Sym :=
   match resolve (addV C.cap (σ.get r) (const (unsigned d))).p with
@@ -89,8 +89,8 @@ def step (C : Shape) (i : Instr) (σ : Sym) : Option Sym :=
   | .lui rd x => σ.write rd (const (x * 4096 % 4294967296))
   | .auipc rd x => σ.write rd (const ((σ.pc + x * 4096) % 4294967296))
   | .jal rd d => if Nat.beq rd.val 0 then σ.goto (unsigned (Int.ofNat σ.pc + d)) else none
-  | .beq a b d => σ.branch (eqV (σ.get a) (σ.get b)) d
-  | .bne a b d => σ.branch (flip (eqV (σ.get a) (σ.get b))) d
+  | .beq a b d => σ.branch (eqV cap (σ.get a) (σ.get b)) d
+  | .bne a b d => σ.branch (flip (eqV cap (σ.get a) (σ.get b))) d
   | .bltu a b d => σ.branch (ltuB (σ.get a) (σ.get b)) d
   | .bgeu a b d => σ.branch (flip (ltuB (σ.get a) (σ.get b))) d
   | .blt a b d => σ.branch (ltsB (σ.get a) (σ.get b)) d
@@ -281,9 +281,11 @@ theorem addr_ok (pl : Placed C ρ s₀.memory) (h : Rel C ρ s₀ σ s) (r : Reg
   unfold addr
   rw [imm_ok _ _ (h.regs r).lt, a, Nat.mod_eq_of_lt (by omega)]
 
-theorem width_cases {w : Nat} (h : w = 1 ∨ w = 2 ∨ w = 4) (b off : Nat) (hb : b % 4 = 0)
-    (ho : off % w = 0) : (b + off) % w = 0 := by
-  rcases h with rfl | rfl | rfl <;> omega
+theorem width_ok {w b off al : Nat} (hb : b % al = 0) (ho : off % w = 0) (ha : al % w = 0) :
+    (b + off) % w = 0 := by
+  have d1 : al ∣ b := Nat.dvd_of_mod_eq_zero hb
+  have d2 : w ∣ al := Nat.dvd_of_mod_eq_zero ha
+  exact Nat.mod_eq_zero_of_dvd (Nat.dvd_add (Nat.dvd_trans d2 d1) (Nat.dvd_of_mod_eq_zero ho))
 
 theorem Rel.load (pl : Placed C ρ s₀.memory) (h : Rel C ρ s₀ σ s) (lt : σ.pc + 4 < 4294967296)
     {rd r : Reg} {d : Int} {w : Nat} {sg : Bool} (hw : w = 1 ∨ w = 2 ∨ w = 4)
@@ -332,7 +334,7 @@ theorem Rel.load (pl : Placed C ρ s₀.memory) (h : Rel C ρ s₀ σ s) (lt : �
             rw [List.mem_append, List.mem_singleton] at hev
             rcases hev with hev | rfl
             · exact n2 ev hev
-            · exact ⟨wpos, width_cases hw _ _ (pl.aligned j) ha.2, j, by omega, by omega⟩
+            · exact ⟨wpos, width_ok (pl.aligned j) ha.2.1 ha.2.2, j, by omega, by omega⟩
     · contradiction
 
 theorem Rel.store (pl : Placed C ρ s₀.memory) (h : Rel C ρ s₀ σ s) (lt : σ.pc + 4 < 4294967296)
@@ -346,7 +348,7 @@ theorem Rel.store (pl : Placed C ρ s₀.memory) (h : Rel C ρ s₀ σ s) (lt : 
     split at e
     next ha =>
       simp only [access, Bool.and_eq_true, Nat.ble_eq, Nat.beq_eq] at ha
-      obtain ⟨⟨h1, h2⟩, h3⟩ := ha
+      obtain ⟨⟨h1, h2, h2'⟩, h3⟩ := ha
       have adr := addr_ok pl h r d hr (by omega) h1
       have bb := pl.below j
       have bi := pl.inside j
@@ -372,7 +374,7 @@ theorem Rel.store (pl : Placed C ρ s₀.memory) (h : Rel C ρ s₀ σ s) (lt : 
         rw [List.mem_append, List.mem_singleton] at hev
         rcases hev with hev | rfl
         · exact n2 ev hev
-        · exact ⟨by omega, width_cases hw _ _ (pl.aligned j) h2, j, h3, by omega, by omega⟩
+        · exact ⟨by omega, width_ok (pl.aligned j) h2 h2', j, h3, by omega, by omega⟩
     · contradiction
 
 theorem sext_small (n x : Nat) (h : x < 2^(n-1)) (hn : 0 < n) (h32 : n ≤ 32) :
