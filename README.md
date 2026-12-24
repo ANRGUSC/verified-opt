@@ -24,6 +24,8 @@ Below C we gained only in small loops, of at most 100 bytes of code:
 | `fir5` | 260 | 136 | **129** |
 | `firn` at N = 64 | 1029 | 552 | **490** |
 
+The size limit matters. GCC `-Os` builds `firn` in 104 bytes with 522 instructions, so the gain there is 6% and not 11%.
+
 Proofs matter for both routes. The packed programs are easy to get wrong: without one mask, `fir5` leaks bits between neighbouring outputs.
 
 † GCC `-O3` unrolls this loop and our loop rule does not cover it, so 896 is tested and not proved. The best proved plain build takes 1029.
