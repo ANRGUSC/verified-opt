@@ -24,7 +24,7 @@ jobs:
           key: lean-${{ hashFiles('lean-toolchain', 'lakefile.toml') }}
       - name: Install Lean
         run: |
-          [ -x "$HOME/.elan/bin/lake" ] || curl -fsSL https://raw.githubusercontent.com/leanprover/elan/a39a93da45933cf1244b1cda1a300b5804366a15/elan-init.sh | sh -s -- -y --default-toolchain none
+          [ -x "$HOME/.elan/bin/lake" ] || curl -fsSL --retry 5 --retry-all-errors https://raw.githubusercontent.com/leanprover/elan/a39a93da45933cf1244b1cda1a300b5804366a15/elan-init.sh | sh -s -- -y --default-toolchain none
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - name: Check
         run: |
