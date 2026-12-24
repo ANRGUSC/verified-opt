@@ -24,6 +24,8 @@ def table(report):
     print(f"{report['kernel']}: {report['title']}\n  {'program':<16}{'origin':<28}" + "".join(f"{k:>12}" for k in keys) + "  proof")
     for ident, origin, e in sorted(rows, key=lambda r: r[2]["metrics"]["dynamic"]):
         print(f"  {ident:<16}{origin:<28}" + "".join(f"{e['metrics'][k]:>12}" for k in keys) + f"  {e['proof']['verdict']}")
+    for size, best in report["origins"].items():
+        print(f"  {size}: " + ", ".join(f"{k} {v['dynamic']} ({v['id']}, {v['code_bytes']} bytes)" for k, v in best.items()))
     print("  candidates:", report["summary"]["candidates"], report["summary"]["outcomes"], "\n")
 
 

@@ -8,6 +8,7 @@ from . import build, codegen, elf, kernels, peephole, prove
 METRICS = ("dynamic", "code_bytes", "memory_accesses")
 PEEPHOLE_SIZE = 64      # largest program for one-instruction rewrites
 ROUNDS = 6
+COMPACT = 100           # code bytes, about the size of the compilers' small loops
 
 FILTERS = {"fir5": ((1, 4, 6, 4, 1), 4, 16)}
 
@@ -192,6 +193,23 @@ class Search:
             self.keep(self.propose(batch))
         return self
 
+    def origins(self, limit=None):
+        """Fewest instructions of a proved program for each way to obtain it.
+
+        `source` is the compiler applied to rewritten C. `machine` is code that no
+        compiler produced. The difference between them is the gain below C."""
+        by, best = {e["id"]: e for e in self.baselines + self.candidates}, {}
+        for e in self.baselines + self.candidates:
+            program = by[e["of"]] if "of" in e else e
+            if not program["metrics"] or not self.usable(program):
+                continue
+            if limit and program["metrics"]["code_bytes"] > limit:
+                continue
+            kind = "plain" if "compiler" in e else "source" if "recompiled" in e["generator"] else "machine"
+            if kind not in best or program["metrics"]["dynamic"] < best[kind]["dynamic"]:
+                best[kind] = dict(id=e["id"], **{k: program["metrics"][k] for k in METRICS})
+        return best
+
     def report(self):
         clean = lambda e: {k: v for k, v in e.items() if not k.startswith("_")}
         outcomes = {}
@@ -201,6 +219,7 @@ class Search:
                     tools=build.versions(), baselines=[clean(b) for b in self.baselines],
                     candidates=[clean(c) for c in self.candidates],
                     summary=dict(candidates=len(self.candidates), outcomes=dict(sorted(outcomes.items()))),
+                    origins=dict(fastest=self.origins(), compact=self.origins(COMPACT)),
                     front=[f["id"] for f in sorted(self.front, key=lambda f: f["metrics"]["dynamic"])])
 
     def save(self, path):

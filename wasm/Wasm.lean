@@ -82,6 +82,22 @@ theorem fold (s : BitVec 32) (a b : Nat) (hs : s.toNat = a + 65536 * b) (h : a +
     show 1048576 = 65536 * 16 from rfl, ← Nat.div_div_eq_div_mul, Nat.mul_add_div (by decide),
     Nat.div_eq_of_lt (show a < 65536 by omega), Nat.add_zero]
 
+/-- `u` packs the sums `a` and `b` of `n` samples each. -/
+def Packs (n : Nat) (u : BitVec 32) (a b : Nat) : Prop :=
+  u.toNat = a + 65536 * b ∧ a ≤ n * 4095 ∧ b ≤ n * 4095
+
+theorem Packs.add {n m : Nat} {u v : BitVec 32} {a b c d : Nat} (hu : Packs n u a b)
+    (hv : Packs m v c d) (h : n + m ≤ 8) : Packs (n + m) (u + v) (a + c) (b + d) := by
+  obtain ⟨u1, u2, u3⟩ := hu
+  obtain ⟨v1, v2, v3⟩ := hv
+  refine ⟨?_, by omega, by omega⟩
+  rw [BitVec.toNat_add, u1, v1, Nat.mod_eq_of_lt (by omega)]
+  omega
+
+theorem Packs.fold {u : BitVec 32} {a b : Nat} (h : Packs 8 u a b) :
+    (I32.shrU (u * 65537#32) 20#32).toNat = (a + b) / 16 :=
+  Targets.fold u a b h.1 (by have := h.2; omega)
+
 theorem mean16_packed_correct : Mean16 _root_.Mean16Packed.bytes := by
   refine ⟨_, _root_.Mean16Packed.decode_eq, ?_⟩
   intro σ host fuel mem w g p room small
@@ -92,44 +108,20 @@ theorem mean16_packed_correct : Mean16 _root_.Mean16Packed.bytes := by
   rw [l 0 (by decide), l 4 (by decide), l 8 (by decide), l 12 (by decide), l 16 (by decide), l 20 (by decide), l 24 (by decide), l 28 (by decide)] at e
   simp only [optK] at e
   refine ⟨_, e, ?_⟩
-  have small := all16 small
-  simp only [sample, Nat.reduceMul] at small
+  have r : ∀ i, i < 8 → Packs 1 (mem.read32 (p.toNat + 4*i))
+      (sample mem p.toNat (2*i)) (sample mem p.toNat (2*i+1)) := by
+    intro i hi
+    have h0 := small (2*i) (by omega)
+    have h1 := small (2*i+1) (by omega)
+    refine ⟨?_, by omega, by omega⟩
+    rw [pair]
+    unfold sample
+    rw [show p.toNat + 2*(2*i) = p.toNat + 4*i by omega,
+      show p.toNat + 2*(2*i+1) = p.toNat + 4*i + 2 by omega]
+  have s := (r 7 (by decide)).add ((r 6 (by decide)).add ((r 5 (by decide)).add ((r 4 (by decide)).add ((r 3 (by decide)).add ((r 2 (by decide)).add ((r 1 (by decide)).add (r 0 (by decide)) (by decide)) (by decide)) (by decide)) (by decide)) (by decide)) (by decide)) (by decide)
+  refine (Packs.fold s).trans ?_
   rw [spec_sum]
-  simp only [sample, Nat.reduceMul]
-  have two : ∀ (u v : BitVec 32) (a b c d : Nat), u.toNat = a + 65536*b → v.toNat = c + 65536*d →
-      a + c < 65536 → b + d < 65536 → (u + v).toNat = (a + c) + 65536 * (b + d) := by
-    intro u v a b c d hu hv h1 h2
-    rw [BitVec.toNat_add, hu, hv, Nat.mod_eq_of_lt (by omega)]
-    omega
-  have r : ∀ k, (mem.read32 (p.toNat + k)).toNat =
-      (mem.read16 (p.toNat + k)).toNat + 65536 * (mem.read16 (p.toNat + (k + 2))).toNat := fun k => by
-    rw [pair, Nat.add_assoc p.toNat k 2]
-  have s0 := r 0
-  simp only [Nat.reduceAdd] at s0
-  have r1 := r 4
-  simp only [Nat.reduceAdd] at r1
-  have s1 := two _ _ _ _ _ _ r1 s0 (by omega) (by omega)
-  have r2 := r 8
-  simp only [Nat.reduceAdd] at r2
-  have s2 := two _ _ _ _ _ _ r2 s1 (by omega) (by omega)
-  have r3 := r 12
-  simp only [Nat.reduceAdd] at r3
-  have s3 := two _ _ _ _ _ _ r3 s2 (by omega) (by omega)
-  have r4 := r 16
-  simp only [Nat.reduceAdd] at r4
-  have s4 := two _ _ _ _ _ _ r4 s3 (by omega) (by omega)
-  have r5 := r 20
-  simp only [Nat.reduceAdd] at r5
-  have s5 := two _ _ _ _ _ _ r5 s4 (by omega) (by omega)
-  have r6 := r 24
-  simp only [Nat.reduceAdd] at r6
-  have s6 := two _ _ _ _ _ _ r6 s5 (by omega) (by omega)
-  have r7 := r 28
-  simp only [Nat.reduceAdd] at r7
-  have s7 := two _ _ _ _ _ _ r7 s6 (by omega) (by omega)
-  rw [fold _ _ _ s7 (by omega)]
-  congr 1
-  omega
+  simp only [Nat.reduceMul, Nat.reduceAdd, Nat.add_assoc, Nat.add_comm, Nat.add_left_comm]
 
 theorem mean16_correct : Mean16 _root_.Mean16.bytes := by
   refine ⟨_, _root_.Mean16.decode_eq, ?_⟩
