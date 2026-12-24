@@ -454,5 +454,18 @@ theorem ltuB_ok {t : Bool} (h : ltuB a b = some t) (ha : a.Holds ρ x) (hb : b.H
   next m n h1 h2 => rw [lit_ok h1 ha, lit_ok h2 hb]; cases h; simp
   · contradiction
 
+/-- Signed comparison of constants. -/
+def ltsB (a b : V) : Option Bool :=
+  match a.lit, b.lit with
+  | some m, some n => some (decide (Machine.RiscV.signed32 m < Machine.RiscV.signed32 n))
+  | _, _ => none
+
+theorem ltsB_ok {t : Bool} (h : ltsB a b = some t) (ha : a.Holds ρ x) (hb : b.Holds ρ y) :
+    (Machine.RiscV.signed32 x < Machine.RiscV.signed32 y) ↔ t = true := by
+  unfold ltsB at h
+  split at h
+  next m n h1 h2 => rw [lit_ok h1 ha, lit_ok h2 hb]; cases h; simp
+  · contradiction
+
 end
 end VerifiedOpt
