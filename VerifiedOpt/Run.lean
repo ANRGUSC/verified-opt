@@ -286,6 +286,9 @@ theorem loadLE_ok (s : State) (p w : Nat) (h1 : p + w ≤ s.memory.length)
     (h2 : p + w ≤ 4294967296) : loadLE s p w = some (Stride.fetch s.memory p w) :=
   Stride.fetch_ok s _ _ _ rfl ⟨h1, h2⟩
 
+theorem read_small (s : State) (r : Reg) :
+    @LT.lt Nat _ (Machine.RiscV.read s r) 4294967296 := read_lt s r
+
 theorem start_ok {C : Shape} {ρ : Env} {s : State} {entry : Nat} {args : Nat → Option E}
     (ok : ρ.Ok C.cap) (live : (s.halted || s.trap.isSome) = false) (pc : s.pc = entry)
     (regs : ∀ r : Reg, ρ.reg r.val = Machine.RiscV.read s r)
@@ -301,15 +304,14 @@ theorem start_ok {C : Shape} {ρ : Env} {s : State} {entry : Nat} {args : Nat �
     have : r = 0 := Fin.ext z
     subst this
     exact const_ok (by decide)
-  · have lt := read_lt s r
-    have lt : Machine.RiscV.read s r < 4294967296 := lt
+  · have lt := read_small s r
     simp only [start, List.getD_eq_getElem?_getD, List.getElem?_map,
       List.getElem?_range r.isLt, Option.map_some, Option.getD_some, entryReg]
     split
-    next e he => exact mk_ok ok (fixed r e he).2 (by omega)
-    · refine ⟨?_, by omega⟩
-      simp only [E.val, regs r]
-      omega
+    next e he => exact mk_ok ok (fixed r e he).2 (Nat.le_of_lt_succ lt)
+    · refine ⟨?_, Nat.le_of_lt_succ lt⟩
+      simp only [E.val, regs r, Nat.one_mul, Nat.add_zero]
+      exact (Nat.mod_eq_of_lt lt).symm
 
 /-- A successful check is a theorem about the bytes. -/
 theorem accepts_ok {C : Shape} {ρ : Env} {s : State} {rom : Image} {ops : List Instr}
@@ -370,7 +372,8 @@ theorem accepts_ok {C : Shape} {ρ : Env} {s : State} {rom : Image} {ops : List 
           have l := lookup_ok pl q1 σ.log ru.log hv
           rw [← ru.memory] at l
           have len : u.memory.length = s.memory.length := by rw [ru.memory, replay_length]
-          rw [loadLE_ok _ _ _ (show _ ≤ u.memory.length by omega) (by omega)]
+          refine (loadLE_ok {u with pc := ra} (ρ.base j + off) w
+            (show _ ≤ u.memory.length by omega) (by omega)).trans ?_
           change some (Stride.fetch u.memory (ρ.base j + off) w) = _
           rw [l.1, E.eqb_sound _ _ q2]
         · contradiction
