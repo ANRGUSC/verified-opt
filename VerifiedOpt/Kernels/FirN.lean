@@ -168,7 +168,7 @@ theorem place (hu : p.u = 1 ∨ p.u = 2 ∨ p.u = 4) (hl : 1 ≤ c.h.length)
   unfold Params.span at i1 i2
   unfold Apart Params.span at ap
   have pos : 1 ≤ p.u := by omega
-  apply placedL _ rfl
+  apply placedL _
   · change (N - U) / p.u - 1 ≤ 1073741824 / p.u - 1
     have : (N - U) / p.u ≤ 1073741824 / p.u := Nat.div_le_div_right (by omega)
     omega
@@ -289,7 +289,7 @@ theorem iterate (code : Code rom ops) (hu : p.u = 1 ∨ p.u = 2 ∨ p.u = 4) (sm
   have pl := place hu hl P I.toMid hU dvd
   let ρ := envL (shape c p) t (base x y U) ((N - U) / p.u - 1)
   have r0 : Rel (shape c p) ρ t (start (shape c p) p.head (invariant p.live σp)) t :=
-    start_ok pl.ok I.live I.pc (envOf_reg _ _ _) (fun r e he => by
+    start_ok pl.ok I.live I.pc (fun r => envOf_reg (shape c p) t (base x y U) r) (fun r e he => by
       obtain ⟨h1, h2, h3⟩ := invariant_some he
       exact ⟨h1, by rw [h3]; exact I.regs r h2⟩)
   obtain ⟨u, k, hk, ru, pcu, go⟩ := upto_ok code pl _ _ _ r0 run
@@ -475,7 +475,7 @@ theorem prove {c : Params} {p : Plan} {rom : Image} {ops : List Instr} (code : C
             Nat.succ_pred_eq_of_pos (Nat.div_pos hN (by omega))]
         exact Nat.mul_div_cancel' (Nat.dvd_of_mod_eq_zero dN)
       have r0 := start_ok (entry := rom.entry) (args := entryArgs p) pl.ok P.call.live P.call.pc
-        (envOf_reg _ _ _) (fun r e he => by
+        (fun r => envOf_reg (shape c p) s (base x y 0) r) (fun r e he => by
           unfold entryArgs at he
           split at he
           next h =>
@@ -502,7 +502,8 @@ theorem prove {c : Params} {p : Plan} {rom : Image} {ops : List Instr} (code : C
             subst this; cases he
             refine ⟨by decide, ?_⟩
             rw [P.a2]
-            simp only [E.val]
+            change @Eq Nat N ((p.u * (envL (shape c p) s (base x y 0) ((N - 0) / p.u - 1)).byte 2 0
+              + (p.u * 1 + 0)) % 4294967296)
             rw [envL_count rfl]
             omega
           · cases he)
@@ -512,13 +513,49 @@ theorem prove {c : Params} {p : Plan} {rom : Image} {ops : List Instr} (code : C
         rw [rt.memory, List.isEmpty_iff.mp lp]; rfl
       have I : Inv c p σp s ra x y N 0 t := by
         refine ⟨⟨rt.live, k1.trans P.call.link, k2, by rw [mem], fun a _ => by rw [mem],
-          fun n h => absurd h (Nat.not_lt_zero n), ?_⟩, rt.pc.trans pct, fun r _ => ?_⟩
+          fun n h => absurd h (Nat.not_lt_zero n), ?_⟩, rt.pc.trans pct, fun r hr => ?_⟩
         · obtain ⟨new, a1, a2⟩ := rt.events
           exact ⟨new, a1, fun e he => access_of rfl (by omega) hl (a2 e he)⟩
-        · rw [(rt.regs r).1]
-          have e : ∀ q : E, q.val (envL (shape c p) s (base x y 0) ((N - 0) / p.u - 1)) =
-              q.val (envL (shape c p) t (base x y 0) ((N - 0) / p.u - 1)) ∨ True := fun _ => .inr trivial
-          sorry
-      sorry
+        · have o3 := ok
+          simp only [certBody, Bool.and_eq_true] at o3
+          have q := List.all_eq_true.mp o3.2.2.1 r hr
+          split at q
+          next e he =>
+            rw [(rt.regs r).1]
+            congr 1
+            refine Strides.advance_free he rfl ?_
+            simp only [envL, mem]
+          · contradiction
+      obtain ⟨t', k', hk', go', M, pct'⟩ := loop_ok code hu small runb ok P (N / p.u - 1) 0 t I
+        (Nat.zero_mod _) (by rw [Nat.sub_zero] at eN; rw [Nat.mul_succ]; omega)
+      have pl' : Placed [] (envOf [] t' (fun _ => 0)) t'.memory :=
+        placed_of (fun _ => by decide) (fun _ => Nat.zero_le _) (fun _ => by decide)
+          (fun _ => rfl) (fun _ _ _ w => by cases w) (fun _ _ h => by cases h)
+      obtain ⟨w, n, le, ret, cl, _, _⟩ := accepts_ok (rom := { rom with entry := p.back + 4 })
+        (g := {}) ⟨code.decoded⟩ post pl'
+        ⟨pct', M.live, M.link, P.call.aligned, P.call.outside⟩ (fun r => envOf_reg [] t' _ r)
+        (fun _ _ h => by cases h)
+      have same : ∀ i, w.memory[i]? = t'.memory[i]? := fun i => cl.memory i (fun _ h => by cases h)
+      have total := go ra P.call.outside _ _ (go' ra P.call.outside _ _ (ReturnsIn.entry ret))
+      refine ⟨w, n + k' + k, ?_, total, fun i hi => ?_, ?_⟩
+      · unfold Plan.cost
+        rw [show N / p.u - 1 + 1 = N / p.u from
+          Nat.succ_pred_eq_of_pos (Nat.div_pos hN (by omega))] at hk'
+        omega
+      · rw [half_same (s := t') (same _) (same _)]
+        exact M.done i hi
+      · refine ⟨cl.pc, cl.live, cl.saved.trans M.saved, cl.size.trans M.size, fun i hi => ?_, ?_⟩
+        · rw [same]
+          exact M.memory i (hi _ (List.mem_cons_self ..))
+        · obtain ⟨n1, a1, a2⟩ := M.events
+          obtain ⟨n2, b1, b2⟩ := cl.events
+          refine ⟨n1 ++ n2, by rw [b1, a1, List.append_assoc], fun e he => ?_⟩
+          rcases List.mem_append.mp he with he | he
+          · exact a2 e he
+          · have q := b2 e he
+            cases e with
+            | load a m => obtain ⟨_, _, j, q1, q2⟩ := q; change a + m ≤ 0 at q2; omega
+            | store a m v => obtain ⟨_, _, j, z, _⟩ := q; cases z
+            | fence => exact q
 
 end VerifiedOpt.FirN

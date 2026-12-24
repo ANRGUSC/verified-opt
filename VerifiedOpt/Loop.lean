@@ -219,6 +219,21 @@ theorem Strides.advance_ok {d : Strides} {ρ ρ' : Env} (n : Next d ρ ρ') {e r
     · contradiction
   | _ => contradiction
 
+/-- Values that can be advanced do not mention registers. -/
+theorem Strides.advance_free {d : Strides} {e r : E} (h : d.advance e = some r) {ρ ρ' : Env}
+    (hb : ρ.base = ρ'.base) (hy : ρ.byte = ρ'.byte) : e.val ρ = e.val ρ' := by
+  induction e generalizing r with
+  | nil => rfl
+  | cons c a t _ ih =>
+    unfold Strides.advance at h
+    split at h
+    next p q hp hq =>
+      have a1 : a.val ρ = a.val ρ' := by
+        cases a <;> first | contradiction | simp only [E.val, hb, hy]
+      rw [E.val, E.val, a1, ih hq]
+    · contradiction
+  | _ => contradiction
+
 /-! ## Environments with a counter -/
 
 def envL (C : Shape) (s : State) (B : Nat → Nat) (count : Nat) : Env :=
@@ -227,7 +242,7 @@ def envL (C : Shape) (s : State) (B : Nat → Nat) (count : Nat) : Env :=
       else if Nat.beq j 2 && Nat.beq o 0 then count else 0 }
 
 theorem placedL {C : Shape} {s : State} {B : Nat → Nat} {count : Nat}
-    (pl : Placed C (envOf C s B) s.memory) (z : (C.at 2).size = 0) (le : count ≤ C.cap 2 0) :
+    (pl : Placed C (envOf C s B) s.memory) (le : count ≤ C.cap 2 0) :
     Placed C (envL C s B count) s.memory where
   ok := by
     refine ⟨pl.ok.reg, pl.ok.base, fun j o => ?_⟩
