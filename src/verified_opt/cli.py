@@ -97,7 +97,7 @@ def controls(args):
     """Mutate verified programs. Lean must refuse every mutant that fails a test."""
     jobs = []
     args.work.mkdir(parents=True, exist_ok=True)
-    for name, ident in (("mean2", "carryless"), ("mean16", "loop"), ("fir5", "loop")):
+    for name, ident in (("mean2", "carryless"), ("mean16", "loop"), ("fir5", "loop"), ("firn", "loop")):
         kernel, image = kernels.KERNELS[name], elf.read(ARTIFACTS / name / f"{ident}.elf")
         steps = kernels.test(kernel, image)[0]["dynamic"]
         for i, (what, code) in enumerate(peephole.neighbours(peephole.lift(image))):

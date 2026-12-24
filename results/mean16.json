@@ -19,12 +19,11 @@
     "dynamic": 256,
     "loads": 99,
     "stores": 36,
-    "input_dependent": false,
     "memory_accesses": 135
    },
    "proof": {
     "verdict": "PROVED",
-    "seconds": 3.09
+    "seconds": 3.51
    }
   },
   {
@@ -39,12 +38,11 @@
     "dynamic": 68,
     "loads": 16,
     "stores": 0,
-    "input_dependent": false,
     "memory_accesses": 16
    },
    "proof": {
     "verdict": "PROVED",
-    "seconds": 1.93
+    "seconds": 2.28
    }
   },
   {
@@ -59,12 +57,11 @@
     "dynamic": 68,
     "loads": 16,
     "stores": 0,
-    "input_dependent": false,
     "memory_accesses": 16
    },
    "proof": {
     "verdict": "PROVED",
-    "seconds": 2.44
+    "seconds": 2.69
    }
   },
   {
@@ -79,12 +76,11 @@
     "dynamic": 33,
     "loads": 16,
     "stores": 0,
-    "input_dependent": false,
     "memory_accesses": 16
    },
    "proof": {
     "verdict": "PROVED",
-    "seconds": 2.09
+    "seconds": 2.74
    }
   },
   {
@@ -99,12 +95,11 @@
     "dynamic": 68,
     "loads": 16,
     "stores": 0,
-    "input_dependent": false,
     "memory_accesses": 16
    },
    "proof": {
     "verdict": "PROVED",
-    "seconds": 1.96
+    "seconds": 2.33
    }
   },
   {
@@ -119,12 +114,11 @@
     "dynamic": 451,
     "loads": 148,
     "stores": 37,
-    "input_dependent": false,
     "memory_accesses": 185
    },
    "proof": {
     "verdict": "PROVED",
-    "seconds": 3.24
+    "seconds": 3.75
    }
   },
   {
@@ -139,12 +133,11 @@
     "dynamic": 68,
     "loads": 16,
     "stores": 0,
-    "input_dependent": false,
     "memory_accesses": 16
    },
    "proof": {
     "verdict": "PROVED",
-    "seconds": 2.04
+    "seconds": 2.39
    }
   },
   {
@@ -159,12 +152,11 @@
     "dynamic": 35,
     "loads": 16,
     "stores": 0,
-    "input_dependent": false,
     "memory_accesses": 16
    },
    "proof": {
     "verdict": "PROVED",
-    "seconds": 2.01
+    "seconds": 2.19
    }
   },
   {
@@ -179,12 +171,11 @@
     "dynamic": 35,
     "loads": 16,
     "stores": 0,
-    "input_dependent": false,
     "memory_accesses": 16
    },
    "proof": {
     "verdict": "PROVED",
-    "seconds": 1.73
+    "seconds": 2.06
    }
   },
   {
@@ -199,12 +190,11 @@
     "dynamic": 68,
     "loads": 16,
     "stores": 0,
-    "input_dependent": false,
     "memory_accesses": 16
    },
    "proof": {
     "verdict": "PROVED",
-    "seconds": 1.58
+    "seconds": 1.91
    }
   }
  ],
@@ -222,12 +212,11 @@
     "dynamic": 33,
     "loads": 16,
     "stores": 0,
-    "input_dependent": false,
     "memory_accesses": 16
    },
    "proof": {
     "verdict": "PROVED",
-    "seconds": 1.72
+    "seconds": 2.13
    },
    "outcome": "verified, no improvement"
   },
@@ -244,12 +233,11 @@
     "dynamic": 19,
     "loads": 8,
     "stores": 0,
-    "input_dependent": false,
     "memory_accesses": 8
    },
    "proof": {
     "verdict": "PROVED",
-    "seconds": 1.59
+    "seconds": 1.85
    },
    "outcome": "verified, kept"
   },
@@ -266,12 +254,11 @@
     "dynamic": 20,
     "loads": 8,
     "stores": 0,
-    "input_dependent": false,
     "memory_accesses": 8
    },
    "proof": {
     "verdict": "PROVED",
-    "seconds": 1.7
+    "seconds": 1.86
    },
    "outcome": "verified, no improvement"
   },
@@ -288,12 +275,11 @@
     "dynamic": 38,
     "loads": 8,
     "stores": 0,
-    "input_dependent": false,
     "memory_accesses": 8
    },
    "proof": {
     "verdict": "PROVED",
-    "seconds": 1.85
+    "seconds": 2.77
    },
    "outcome": "verified, kept"
   },
@@ -310,12 +296,11 @@
     "dynamic": 38,
     "loads": 8,
     "stores": 0,
-    "input_dependent": false,
     "memory_accesses": 8
    },
    "proof": {
     "verdict": "PROVED",
-    "seconds": 2.37
+    "seconds": 2.18
    },
    "outcome": "verified, no improvement"
   },
@@ -332,12 +317,11 @@
     "dynamic": 38,
     "loads": 8,
     "stores": 0,
-    "input_dependent": false,
     "memory_accesses": 8
    },
    "proof": {
     "verdict": "PROVED",
-    "seconds": 1.86
+    "seconds": 2.09
    },
    "outcome": "verified, no improvement"
   },
@@ -354,12 +338,11 @@
     "dynamic": 19,
     "loads": 8,
     "stores": 0,
-    "input_dependent": false,
     "memory_accesses": 8
    },
    "proof": {
     "verdict": "PROVED",
-    "seconds": 2.17
+    "seconds": 2.63
    },
    "outcome": "verified, no improvement"
   },
@@ -376,12 +359,11 @@
     "dynamic": 39,
     "loads": 8,
     "stores": 0,
-    "input_dependent": false,
     "memory_accesses": 8
    },
    "proof": {
     "verdict": "PROVED",
-    "seconds": 1.87
+    "seconds": 2.07
    },
    "outcome": "verified, no improvement"
   },
@@ -398,12 +380,11 @@
     "dynamic": 38,
     "loads": 8,
     "stores": 0,
-    "input_dependent": false,
     "memory_accesses": 8
    },
    "proof": {
     "verdict": "PROVED",
-    "seconds": 1.77
+    "seconds": 1.78
    },
    "outcome": "verified, no improvement"
   },
@@ -420,12 +401,11 @@
     "dynamic": 19,
     "loads": 8,
     "stores": 0,
-    "input_dependent": false,
     "memory_accesses": 8
    },
    "proof": {
     "verdict": "PROVED",
-    "seconds": 1.47
+    "seconds": 1.88
    },
    "outcome": "verified, no improvement"
   },
