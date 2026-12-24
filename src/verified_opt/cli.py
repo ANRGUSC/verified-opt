@@ -5,7 +5,7 @@ from pathlib import Path
 import shutil
 import sys
 
-from . import build, elf, kernels, lean, prove, search
+from . import build, elf, kernels, lean, peephole, prove, search
 
 RESULTS, ARTIFACTS, MODULES = (build.ROOT / p for p in ("results", "artifacts", "Binaries"))
 
@@ -93,6 +93,28 @@ def verify(args):
         sys.exit(1)
 
 
+def controls(args):
+    """Mutate verified programs. Lean must refuse every mutant that fails a test."""
+    jobs = []
+    args.work.mkdir(parents=True, exist_ok=True)
+    for name, ident in (("mean2", "carryless"), ("mean16", "loop"), ("fir5", "loop")):
+        kernel, image = kernels.KERNELS[name], elf.read(ARTIFACTS / name / f"{ident}.elf")
+        steps = kernels.test(kernel, image)[0]["dynamic"]
+        for i, (what, code) in enumerate(peephole.neighbours(peephole.lift(image))):
+            source, path = args.work / f"{name}_m{i}.s", args.work / f"{name}_m{i}.elf"
+            source.write_text(peephole.assembly(name, code))
+            build.assemble(source, name, path)
+            mutant = elf.read(path)
+            if kernels.test(kernel, mutant)[0] is None:
+                jobs.append((kernel, f"{name}_m{i}", mutant, steps))
+    count = {}
+    for v in prove.check_all(jobs):
+        count[v["verdict"]] = count.get(v["verdict"], 0) + 1
+    print(f"{len(jobs)} wrong mutants: {count}")
+    if set(count) != {"CHECKER_REFUSED"}:
+        sys.exit("a wrong program was accepted, or Lean did not run")
+
+
 def facts(report):
     """The part of a report that does not depend on Lean or on timing."""
     keep = ("id", "elf_sha256", "code_sha256", "metrics", "of", "reason")
@@ -135,6 +157,9 @@ def main(argv=None):
     q = commands.add_parser("verify", help="prove every committed binary")
     q.add_argument("--output", type=Path)
     q.set_defaults(run=verify)
+    q = commands.add_parser("controls", help="check that Lean refuses wrong mutants of verified programs")
+    q.add_argument("--work", type=Path, default=build.ROOT / "build/controls")
+    q.set_defaults(run=controls)
     q = commands.add_parser("reproduce", help="repeat the recorded search and compare")
     q.add_argument("--work", type=Path, default=build.ROOT / "build/reproduce")
     q.set_defaults(run=reproduce)
