@@ -2,6 +2,7 @@ import Lean
 import VerifiedOpt.Kernels.Mean2
 import VerifiedOpt.Kernels.Mean16
 import VerifiedOpt.Kernels.Fir5
+import VerifiedOpt.Kernels.FirnBinomial
 
 /-! Negative controls and non-vacuity.
 
@@ -105,6 +106,15 @@ theorem mean16_inhabited (rom : Image) (out : Outside rom 4) :
     witness_stack .., rfl, ⟨rfl, by rw [len]; decide, by decide⟩, .inl (by decide),
     fun i _ => half_zero ..⟩
 
+theorem firn_inhabited (rom : Image) (out : Outside rom 4) :
+    ∃ s, FirN.Pre FirnBinomial.params rom s 4 256 512 8 := by
+  let s : State := { witness rom 4 256 512 with regs := fun r =>
+    if r = 12 then 8 else (witness rom 4 256 512).regs r }
+  have len : s.memory.length = 4096 := List.length_replicate
+  refine ⟨s, ⟨rfl, rfl, rfl, rfl, out⟩, rfl, rfl, rfl, by decide, rfl,
+    ⟨rfl, by rw [len]; decide, by decide⟩, ⟨rfl, by rw [len]; decide, by decide⟩,
+    .inl (by decide), fun i _ => half_zero rom 4 256 512 256 i⟩
+
 /-! ## Values of the specifications -/
 
 example : Spec.mean2 0xffffffff 0xffffffff = 0xffffffff := by decide
@@ -115,8 +125,8 @@ example : Spec.mean16 (fun i => i) = 7 := by decide
 
 open Lean in
 run_meta do
-  for name in [``accepts_ok, ``Mean2.prove, ``Mean16.prove, ``Fir.prove, ``hijack_rejected,
-      ``nullCall_rejected, ``fir5_inhabited, ``mean16_inhabited] do
+  for name in [``accepts_ok, ``Mean2.prove, ``Mean16.prove, ``Fir.prove, ``FirN.prove, ``hijack_rejected,
+      ``nullCall_rejected, ``fir5_inhabited, ``mean16_inhabited, ``firn_inhabited] do
     let axs ← collectAxioms name
     unless axs.all (fun a => [``propext, ``Classical.choice, ``Quot.sound].contains a) do
       throwError "unexpected axioms in {name}: {axs}"

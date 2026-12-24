@@ -144,7 +144,7 @@ theorem prove {c : Params} {rom : Image} {ops : List Instr} {fuel : Nat} (code :
     have v : (firV (shape c).cap 0 c.h c.k n).Holds (envOf (shape c) s B)
         (Spec.fir c.h c.k (half s x) n) := by
       rcases hh with hh | hh
-      · refine firV_ok (B := B) pl.ok c.h c.k n 4095 small.2 hh (fun i hi => ?_) small.1
+      · refine firV_ok pl c.h c.k n 4095 small.2 hh (fun i hi => ?_) small.1
         have hh : 2 * (n + c.h.length) ≤ 2 * c.inputs := hh
         exact Nat.le_of_lt_succ (hs (n+i) (by omega))
       · rw [hh]

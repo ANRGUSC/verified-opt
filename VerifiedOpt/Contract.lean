@@ -27,6 +27,12 @@ def Apart (p n q m : Nat) : Prop := p + n ≤ q ∨ q + m ≤ p
 def half (s : State) (p i : Nat) : Nat :=
   byteAt s.memory (p + 2*i) + byteAt s.memory (p + (2*i + 1)) * 256
 
+/-- An aligned access inside the given ranges. Stores need a writable range. -/
+def Access (reads writes : List (Nat × Nat)) : Event → Prop
+  | .load a n => a % n = 0 ∧ ∃ r ∈ reads ++ writes, r.1 ≤ a ∧ a + n ≤ r.1 + r.2
+  | .store a n _ => a % n = 0 ∧ ∃ r ∈ writes, r.1 ≤ a ∧ a + n ≤ r.1 + r.2
+  | .fence .. => False
+
 /-- A return to the caller. `reads` and `writes` list `(start, length)` ranges.
 Nothing outside `writes` changes, and every access is aligned and in range. -/
 structure Returned (ra : Nat) (reads writes : List (Nat × Nat)) (s t : State) : Prop where
@@ -36,11 +42,7 @@ structure Returned (ra : Nat) (reads writes : List (Nat × Nat)) (s t : State) :
   saved : frame t = frame s
   size : t.memory.length = s.memory.length
   memory : ∀ i, (∀ r ∈ writes, i < r.1 ∨ r.1 + r.2 ≤ i) → t.memory[i]? = s.memory[i]?
-  events : ∃ new, t.events = s.events ++ new ∧
-    ∀ e ∈ new, match e with
-      | .load a n => a % n = 0 ∧ ∃ r ∈ reads ++ writes, r.1 ≤ a ∧ a + n ≤ r.1 + r.2
-      | .store a n _ => a % n = 0 ∧ ∃ r ∈ writes, r.1 ≤ a ∧ a + n ≤ r.1 + r.2
-      | .fence .. => False
+  events : ∃ new, t.events = s.events ++ new ∧ ∀ e ∈ new, Access reads writes e
 
 theorem Clean.returned {C : Shape} {base : Nat → Nat} {ra : Nat} {s t : State}
     {reads writes : List (Nat × Nat)} (h : Clean C base ra s t)
@@ -107,36 +109,35 @@ def cell (cap : Caps) (j off w : Nat) : V := mk cap (bytesE j off w) 4294967295
 /-- Halfword `i` of region `j`. -/
 def halfV (cap : Caps) (j i : Nat) : V := cell cap j (2*i) 2
 
-theorem halfV_ok {C : Shape} {s : State} {B : Nat → Nat} (ok : (envOf C s B).Ok C.cap)
+theorem halfV_ok {C : Shape} {ρ : Env} {s : State} (pl : Placed C ρ s.memory)
     {j i : Nat} (h : 2*i + 2 ≤ (C.at j).size) :
-    (halfV C.cap j i).Holds (envOf C s B) (half s (B j) i) := by
-  have e : (bytesE j (2*i) 2).val (envOf C s B) = half s (B j) i := by
+    (halfV C.cap j i).Holds ρ (half s (ρ.base j) i) := by
+  have e : (bytesE j (2*i) 2).val ρ = half s (ρ.base j) i := by
     rw [val_bytesE]
-    simp only [bytes, envOf, half, Nat.add_zero, Nat.pow_zero, Nat.mul_one, Nat.zero_add,
-      Nat.pow_one, show 2*i < (C.at j).size by omega, show 2*i+1 < (C.at j).size by omega,
-      ↓reduceIte]
-  have a := byteAt_lt s.memory (B j + 2*i)
-  have b := byteAt_lt s.memory (B j + (2*i + 1))
-  have lt : half s (B j) i < 65536 := by unfold half; omega
-  exact mk_ok ok (by rw [e]; omega) (by omega)
+    simp only [bytes, half, Nat.add_zero, Nat.pow_zero, Nat.mul_one, Nat.zero_add, Nat.pow_one,
+      pl.init j (2*i) (by omega), pl.init j (2*i+1) (by omega)]
+  have a := byteAt_lt s.memory (ρ.base j + 2*i)
+  have b := byteAt_lt s.memory (ρ.base j + (2*i + 1))
+  have lt : half s (ρ.base j) i < 65536 := by unfold half; omega
+  exact mk_ok pl.ok (by rw [e]; omega) (by omega)
 
 def dotV (cap : Caps) (j : Nat) : List Nat → Nat → V
   | [], _ => const 0
   | c :: h, i => addV cap (mulV cap (const c) (halfV cap j i)) (dotV cap j h (i+1))
 
-theorem dotV_ok {C : Shape} {s : State} {B : Nat → Nat} (ok : (envOf C s B).Ok C.cap) {j : Nat} :
+theorem dotV_ok {C : Shape} {ρ : Env} {s : State} (pl : Placed C ρ s.memory) {j : Nat} :
     ∀ (h : List Nat) (i : Nat), (∀ c ∈ h, c < 4294967296) → 2*(i + h.length) ≤ (C.at j).size →
-    (dotV C.cap j h i).Holds (envOf C s B) (Spec.dot h (half s (B j)) i % 4294967296) := by
+    (dotV C.cap j h i).Holds ρ (Spec.dot h (half s (ρ.base j)) i % 4294967296) := by
   intro h
   induction h with
   | nil => intro i _ _; exact const_ok (by decide)
   | cons c h ih =>
     intro i hc hs
     simp only [List.length_cons] at hs
-    have a := mulV_ok ok (const_ok (ρ := envOf C s B) (hc c (List.mem_cons_self ..)))
-      (halfV_ok (C := C) (s := s) (B := B) ok (j := j) (i := i) (by omega))
+    have a := mulV_ok pl.ok (const_ok (ρ := ρ) (hc c (List.mem_cons_self ..)))
+      (halfV_ok pl (j := j) (i := i) (by omega))
     have b := ih (i+1) (fun c h => hc c (List.mem_cons_of_mem _ h)) (by omega)
-    have r := addV_ok ok a b
+    have r := addV_ok pl.ok a b
     rw [← Nat.add_mod] at r
     exact r
 
@@ -155,12 +156,12 @@ theorem dot_le {h : List Nat} {x : Nat → Nat} {m i : Nat}
 /-- Output `n` of a FIR filter over region `j`. -/
 def firV (cap : Caps) (j : Nat) (h : List Nat) (k n : Nat) : V := shrV cap (dotV cap j h n) k
 
-theorem firV_ok {C : Shape} {s : State} {B : Nat → Nat} (ok : (envOf C s B).Ok C.cap) {j : Nat}
+theorem firV_ok {C : Shape} {ρ : Env} {s : State} (pl : Placed C ρ s.memory) {j : Nat}
     (h : List Nat) (k n m : Nat) (hc : ∀ c ∈ h, c < 4294967296)
     (hs : 2*(n + h.length) ≤ (C.at j).size)
-    (hx : ∀ i, i < h.length → half s (B j) (n+i) ≤ m) (small : h.sum * m < 4294967296) :
-    (firV C.cap j h k n).Holds (envOf C s B) (Spec.fir h k (half s (B j)) n) := by
-  have a := shrV_ok ok (dotV_ok ok h n hc hs) k
+    (hx : ∀ i, i < h.length → half s (ρ.base j) (n+i) ≤ m) (small : h.sum * m < 4294967296) :
+    (firV C.cap j h k n).Holds ρ (Spec.fir h k (half s (ρ.base j)) n) := by
+  have a := shrV_ok pl.ok (dotV_ok pl h n hc hs) k
   rw [Nat.mod_eq_of_lt (Nat.lt_of_le_of_lt (dot_le hx) small)] at a
   exact a
 

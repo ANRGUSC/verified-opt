@@ -22,7 +22,7 @@ static long sys(long n, long a, long b, long c) {
 }
 void _start(void) {
     u32 *a = (u32 *)args;
-    u32 r = ((u32 (*)(u32, u32))code)(a[0], a[1]);
+    u32 r = ((u32 (*)(u32, u32, u32))code)(a[0], a[1], a[2]);
     sys(64, 1, (long)&r, 4);
     sys(64, 1, (long)ram, ram_end - ram);
     sys(93, 0, 0, 0);
@@ -71,7 +71,7 @@ class Qemu(unittest.TestCase):
                 pointers = 0 if kernel.name == "mean2" else 0x20000000
                 (d / "code.bin").write_bytes(image.code)
                 (d / "ram.bin").write_bytes(memory)
-                (d / "args.bin").write_bytes(struct.pack("<2I", *((regs[r] + pointers) & rv32.M for r in (10, 11))))
+                (d / "args.bin").write_bytes(struct.pack("<3I", *((regs[r] + pointers) & rv32.M for r in (10, 11)), regs[12]))
                 (d / "blob.s").write_text(
                     f'.section .text\n.globl code\n.balign 4\ncode: .incbin "{d}/code.bin"\n'
                     f'.section .ram,"aw"\n.globl ram, ram_end\nram: .incbin "{d}/ram.bin"\nram_end:\n'
@@ -83,7 +83,7 @@ class Qemu(unittest.TestCase):
                 regs[2] = kernels.MEMORY
                 scratch = bytearray(memory)
                 after, _ = rv32.execute(image, regs, scratch)
-                if kernel.name != "fir5":
+                if kernel.name.startswith("mean"):
                     self.assertEqual(int.from_bytes(out[:4], "little"), after[10])
                 stack = kernels.MEMORY - kernels.STACK
                 self.assertEqual(out[4:4 + stack], bytes(scratch[:stack]))

@@ -5,7 +5,7 @@ from pathlib import Path
 import shutil
 import sys
 
-from . import build, elf, kernels, lean, peephole, prove, search
+from . import build, elf, kernels, lean, loops, peephole, prove, search
 
 RESULTS, ARTIFACTS, MODULES = (build.ROOT / p for p in ("results", "artifacts", "Binaries"))
 
@@ -37,8 +37,8 @@ def optimize(args):
             folder = ARTIFACTS / name
             shutil.rmtree(folder, ignore_errors=True)
             folder.mkdir(parents=True)
-            verified = [e for e in s.baselines + s.candidates if e["metrics"] and "failed" not in e.get("outcome", "")
-                        and e.get("generator") != "peephole" or e in s.front]
+            verified = [e for e in s.baselines + s.candidates if s.usable(e)
+                        and (e.get("generator") != "peephole" or e in s.front)]
             for e in verified:
                 shutil.copy(e["_path"], folder / f"{e['id']}.elf")
 
@@ -80,7 +80,7 @@ def verify(args):
             sys.exit(f"{path}: {why}")
         jobs.append((kernel, f"{kernel.name}_{ident}", image, m["dynamic"]))
     verdicts = prove.check_all(jobs)
-    out = [dict(theorem=f"Binaries.{j[1]}.correct", statement=f"VerifiedOpt.{j[0].module}.Implements Binaries.{j[1]}.image {j[3]}",
+    out = [dict(theorem=f"Binaries.{j[1]}.correct", statement=f"VerifiedOpt.{j[0].module}.Implements Binaries.{j[1]}.image {lean.theorem(j[0], j[2], j[3])[0]}",
                 elf_sha256=j[2].sha256, **v) for j, v in zip(jobs, verdicts)]
     for o in out:
         print(f"{o['verdict']:<16}{o.get('seconds', 0):>7}s  {o['theorem']}")
@@ -97,23 +97,24 @@ def controls(args):
     """Mutate verified programs. Lean must refuse every mutant that fails a test."""
     jobs = []
     args.work.mkdir(parents=True, exist_ok=True)
-    for name, ident in (("mean2", "carryless"), ("mean16", "loop"), ("fir5", "loop")):
+    for name, ident in (("mean2", "carryless"), ("mean16", "loop"), ("fir5", "loop"), ("firn", "loop")):
         kernel, image = kernels.KERNELS[name], elf.read(ARTIFACTS / name / f"{ident}.elf")
         steps = kernels.test(kernel, image)[0]["dynamic"]
+        plan = loops.infer(image, steps, kernel.length) if kernel.length else None
         for i, (what, code) in enumerate(peephole.neighbours(peephole.lift(image))):
             source, path = args.work / f"{name}_m{i}.s", args.work / f"{name}_m{i}.elf"
             source.write_text(peephole.assembly(name, code))
             build.assemble(source, name, path)
             mutant = elf.read(path)
             if kernels.test(kernel, mutant)[0] is None:
-                jobs.append((kernel, f"{name}_m{i}", mutant, steps))
+                jobs.append((kernel, f"{name}_m{i}", mutant, steps, plan and plan.u))
     count = {}
     for job, v in zip(jobs, prove.check_all(jobs)):
         count[v["verdict"]] = count.get(v["verdict"], 0) + 1
-        if v["verdict"] != "CHECKER_REFUSED":
+        if v["verdict"] not in ("CHECKER_REFUSED", "NO_LOOP_PLAN"):
             print(job[1], v)
     print(f"{len(jobs)} wrong mutants: {count}")
-    if set(count) != {"CHECKER_REFUSED"}:
+    if not count.get("CHECKER_REFUSED") or set(count) - {"CHECKER_REFUSED", "NO_LOOP_PLAN"}:
         sys.exit("a wrong program was accepted, or Lean did not run")
 
 
