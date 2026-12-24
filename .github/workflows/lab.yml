@@ -22,9 +22,12 @@ jobs:
             ~/.elan
             .lake
           key: lean-${{ hashFiles('lean-toolchain', 'lakefile.toml') }}
-      - name: Install Lean
+      - name: Install elan
         run: |
-          [ -x "$HOME/.elan/bin/lake" ] || curl -fsSL --retry 5 --retry-all-errors https://raw.githubusercontent.com/leanprover/elan/a39a93da45933cf1244b1cda1a300b5804366a15/elan-init.sh | sh -s -- -y --default-toolchain none
+          curl -fsSL --retry 5 -o "$RUNNER_TEMP/elan.tar.gz" https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz
+          echo "797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4  $RUNNER_TEMP/elan.tar.gz" | sha256sum -c -
+          tar xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP"
+          "$RUNNER_TEMP/elan-init" -y --default-toolchain none
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - name: Check
         run: |
@@ -65,9 +68,12 @@ jobs:
             ~/.elan
             wasm/.lake
           key: wasm-${{ hashFiles('wasm/lean-toolchain', 'wasm/lakefile.toml') }}
-      - name: Install Lean
+      - name: Install elan
         run: |
-          [ -x "$HOME/.elan/bin/lake" ] || curl -fsSL --retry 5 --retry-all-errors https://raw.githubusercontent.com/leanprover/elan/a39a93da45933cf1244b1cda1a300b5804366a15/elan-init.sh | sh -s -- -y --default-toolchain none
+          curl -fsSL --retry 5 -o "$RUNNER_TEMP/elan.tar.gz" https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz
+          echo "797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4  $RUNNER_TEMP/elan.tar.gz" | sha256sum -c -
+          tar xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP"
+          "$RUNNER_TEMP/elan-init" -y --default-toolchain none
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - name: Check
         working-directory: wasm

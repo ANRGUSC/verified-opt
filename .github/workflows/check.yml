@@ -20,12 +20,15 @@ jobs:
       - uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25 # v5.1.0
         with:
           path: |
-            ~/.elan
+            ~/.elan/toolchains
             .lake/packages
           key: rv2lean-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}
-      - name: Install Lean
+      - name: Install elan
         run: |
-          [ -x "$HOME/.elan/bin/lake" ] || curl -fsSL --retry 5 --retry-all-errors https://raw.githubusercontent.com/leanprover/elan/a39a93da45933cf1244b1cda1a300b5804366a15/elan-init.sh | sh -s -- -y --default-toolchain none
+          curl -fsSL --retry 5 -o "$RUNNER_TEMP/elan.tar.gz" https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz
+          echo "797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4  $RUNNER_TEMP/elan.tar.gz" | sha256sum -c -
+          tar xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP"
+          "$RUNNER_TEMP/elan-init" -y --default-toolchain none
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - name: Digests and generated modules match the binaries
         run: |
@@ -67,3 +70,33 @@ jobs:
         run: PYTHONPATH=src python3 -m unittest discover -s tests -v
       - name: Rebuild every program and repeat the search without proofs
         run: PYTHONPATH=src python3 -m verified_opt reproduce
+  wasm:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25 # v5.1.0
+        with:
+          path: |
+            ~/.elan/toolchains
+            wasm/.lake
+          key: wasm-check-${{ hashFiles('wasm/lean-toolchain', 'wasm/lake-manifest.json') }}
+      - name: Install elan
+        run: |
+          curl -fsSL --retry 5 -o "$RUNNER_TEMP/elan.tar.gz" https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz
+          echo "797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4  $RUNNER_TEMP/elan.tar.gz" | sha256sum -c -
+          tar xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP"
+          "$RUNNER_TEMP/elan-init" -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Prove the WebAssembly binaries against the same specification
+        working-directory: wasm
+        run: |
+          lake build
+          ! grep -rnE '\b(sorry|admit|native_decide|axiom)\b' Wasm.lean Modules
+      - name: Rebuild and lift them again
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends clang-18 lld-18 >/dev/null
+          PATH="/usr/lib/llvm-18/bin:$PATH" wasm/build.sh --check
