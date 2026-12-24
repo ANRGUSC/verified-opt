@@ -45,8 +45,8 @@ theorem step_ok (pl : Placed C ρ s₀.memory) (h : Rel C ρ s₀ σ s) (lt : σ
       simp only [a, ↓reduceIte]
       exact r
     · contradiction
-  case beq a b d => exact ⟨_, rfl, h.branch lt (fun t q => eqV_ok q (R a) (R b)) e⟩
-  case bne a b d => exact ⟨_, rfl, h.branch lt (flip_ok fun t q => eqV_ok q (R a) (R b)) e⟩
+  case beq a b d => exact ⟨_, rfl, h.branch lt (fun t q => eqV_ok ok q (R a) (R b)) e⟩
+  case bne a b d => exact ⟨_, rfl, h.branch lt (flip_ok fun t q => eqV_ok ok q (R a) (R b)) e⟩
   case bltu a b d => exact ⟨_, rfl, h.branch lt (fun t q => ltuB_ok q (R a) (R b)) e⟩
   case bgeu a b d =>
     refine ⟨_, rfl, h.branch lt ?_ e⟩

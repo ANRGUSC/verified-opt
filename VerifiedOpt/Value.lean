@@ -492,28 +492,45 @@ theorem ltuV_ok (ok : ρ.Ok cap) (ha : a.Holds ρ x) (hb : b.Holds ρ y) :
     · exact atomV_ok (y := y) ok 2 (fun h => absurd rfl h) ha hb
         (show (if x < y then 1 else 0) ≤ 1 by split <;> decide)
 
-/-- Decide equality of two words from their difference. -/
-def eqV (a b : V) : Option Bool :=
-  match a.p.add (neg b.p) with
-  | .nil => some true
-  | .cons c .one .nil => if Nat.beq (c % 4294967296) 0 then none else some false
-  | _ => none
+/-- A positive constant term. -/
+def hasOne : E → Bool
+  | .cons c .one _ => Nat.ble 1 c
+  | .cons _ _ r => hasOne r
+  | _ => false
 
-theorem eqV_ok {t : Bool} (h : eqV a b = some t) (ha : a.Holds ρ x) (hb : b.Holds ρ y) :
-    (x = y) ↔ t = true := by
+theorem hasOne_ok {p : E} (h : hasOne p = true) : 1 ≤ p.val ρ := by
+  induction p with
+  | cons c a r _ ih =>
+    cases a with
+    | one => simp only [hasOne, Nat.ble_eq] at h; simp only [E.val]; omega
+    | _ => have := ih h; simp only [E.val] at this ⊢; omega
+  | _ => contradiction
+
+/-- Decide equality of two words from their difference. -/
+def eqV (cap : Caps) (a b : V) : Option Bool :=
+  let d := a.p.add (neg b.p)
+  if isNil d then some true
+  else if hasOne d && Nat.ble (d.hi cap) 4294967295 then some false
+  else none
+
+theorem eqV_ok (ok : ρ.Ok cap) {t : Bool} (h : eqV cap a b = some t)
+    (ha : a.Holds ρ x) (hb : b.Holds ρ y) : (x = y) ↔ t = true := by
   have e := E.val_add ρ a.p (neg b.p)
   have n := val_neg (ρ := ρ) b.p
   have := ha.1; have := hb.1
-  unfold eqV at h
+  simp only [eqV] at h
   split at h
-  next q => rw [q] at e; cases h; simp only [E.val] at e; simp; omega
-  next c q =>
-    rw [q] at e
-    simp only [E.val] at e
-    split at h
+  next q =>
+    have z : (a.p.add (neg b.p)).val ρ = 0 := by
+      cases r : a.p.add (neg b.p) <;> simp_all [isNil, E.val]
+    rw [z] at e; cases h; simp; omega
+  · split at h
+    next q =>
+      simp only [Bool.and_eq_true, Nat.ble_eq] at q
+      have l := hasOne_ok (ρ := ρ) q.1
+      have u := E.val_le ok (a.p.add (neg b.p))
+      cases h; simp; omega
     · contradiction
-    next z => rw [Nat.beq_eq] at z; cases h; simp; omega
-  · contradiction
 
 /-- Decide an unsigned comparison from constants and bounds. -/
 def ltuB (a b : V) : Option Bool :=
