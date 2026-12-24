@@ -86,7 +86,7 @@ theorem prove {rom : Image} {ops : List Instr} {fuel : Nat} (code : Code rom ops
       omega
     · cases he)
   refine ⟨t, n, le, r, ?_, cl.returned ?_ ?_⟩
-  · have v := firV_ok (C := shape) (s := s) (B := B) pl.ok (j := 0) weights 4 0 4095
+  · have v := firV_ok pl (j := 0) weights 4 0 4095
       (by decide) (by decide)
       (fun i hi => by rw [Nat.zero_add]; exact Nat.le_of_lt_succ (hs i hi)) (by decide)
     rw [res _ rfl, ← v.1]
