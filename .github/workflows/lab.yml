@@ -1,5 +1,5 @@
 name: Proof lab
-# Fast feedback on scratch branches: check lab/*.lean and print full goals.
+# Fast feedback on the scratch branch: check lab/*.lean and print full goals.
 on:
   push:
     branches: ["lab"]
@@ -9,28 +9,9 @@ concurrency:
   group: lab-${{ github.ref }}
   cancel-in-progress: true
 jobs:
-  list:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 5
-    outputs:
-      files: ${{ steps.f.outputs.files }}
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - id: f
-        run: |
-          echo "files=$(ls lab/*.lean | python3 -c 'import json,sys;print(json.dumps(sys.stdin.read().split()))')" >> "$GITHUB_OUTPUT"
-          git ls-remote --tags https://github.com/actions/cache 'v4*' 'v5*' | tail -5
-          git ls-remote --tags https://github.com/leanprover/elan 'v4*' | tail -3
   check:
-    needs: list
     runs-on: ubuntu-24.04
     timeout-minutes: 30
-    strategy:
-      fail-fast: false
-      matrix:
-        file: ${{ fromJSON(needs.list.outputs.files) }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -40,16 +21,27 @@ jobs:
           path: |
             ~/.elan
             .lake
-          key: lab-${{ hashFiles('lean-toolchain', 'lakefile.toml') }}-${{ hashFiles('VerifiedOpt/**') }}-${{ matrix.file }}
-          restore-keys: |
-            lab-${{ hashFiles('lean-toolchain', 'lakefile.toml') }}-
+          key: lean-${{ hashFiles('lean-toolchain', 'lakefile.toml') }}
       - name: Install Lean
         run: |
           [ -x "$HOME/.elan/bin/lake" ] || curl -fsSL https://raw.githubusercontent.com/leanprover/elan/a39a93da45933cf1244b1cda1a300b5804366a15/elan-init.sh | sh -s -- -y --default-toolchain none
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
-      - name: Build library
-        run: time lake build VerifiedOpt
       - name: Check
-        run: time lake env lean "${{ matrix.file }}"
-      - name: Print the dependency manifest
-        run: cat lake-manifest.json
+        run: |
+          echo BEGIN
+          lake build VerifiedOpt || exit 1
+          python3 - <<'PY'
+          import concurrent.futures as cf, glob, os, subprocess, sys, time
+          def check(f):
+              t = time.time()
+              r = subprocess.run(["lake", "env", "lean", f], capture_output=True, text=True, timeout=900)
+              return f, r.returncode, time.time() - t, r.stdout + r.stderr
+          bad = 0
+          with cf.ThreadPoolExecutor(os.cpu_count()) as pool:
+              for f, code, t, out in pool.map(check, sorted(glob.glob("lab/*.lean"))):
+                  bad += code != 0
+                  print(f"{'ok  ' if code == 0 else 'FAIL'} {t:6.1f}s {f}")
+                  if out: print(out[:6000])
+          sys.exit(bad != 0)
+          PY
+          echo END
