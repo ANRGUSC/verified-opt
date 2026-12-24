@@ -52,3 +52,26 @@ jobs:
           echo BEGIN
           PYTHONPATH=src bash lab/extra.sh
           echo END
+  wasm:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25 # v5.1.0
+        with:
+          path: |
+            ~/.elan
+            wasm/.lake
+          key: wasm-${{ hashFiles('wasm/lean-toolchain', 'wasm/lakefile.toml') }}
+      - name: Install Lean
+        run: |
+          [ -x "$HOME/.elan/bin/lake" ] || curl -fsSL --retry 5 --retry-all-errors https://raw.githubusercontent.com/leanprover/elan/a39a93da45933cf1244b1cda1a300b5804366a15/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Check
+        working-directory: wasm
+        run: |
+          echo BEGIN
+          lake build Modules SharedSpec Wasm; cat lake-manifest.json
+          echo END
