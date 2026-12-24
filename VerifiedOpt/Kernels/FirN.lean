@@ -402,7 +402,7 @@ theorem iterate (code : Code rom ops) (hu : p.u = 1 ∨ p.u = 2 ∨ p.u = 4) (sm
     have z : (N - U) / p.u - 1 = 0 := by
       rw [show N - U = p.u by omega, Nat.div_self (by omega)]
     simp only [z, ↓reduceIte]
-    exact ⟨last ▸ mid _, rfl⟩
+    exact ⟨last ▸ mid _, trivial⟩
 
 theorem loop_ok (code : Code rom ops) (hu : p.u = 1 ∨ p.u = 2 ∨ p.u = 4) (small : c.small = true)
     {σp σb : Sym}
@@ -528,8 +528,8 @@ theorem prove {c : Params} {p : Plan} {rom : Image} {ops : List Instr} (code : C
       obtain ⟨t', k', hk', go', M, pct'⟩ := loop_ok code hu small runb ok P (N / p.u - 1) 0 t I
         (Nat.zero_mod _) (by rw [Nat.sub_zero] at eN; rw [Nat.mul_succ]; omega)
       have pl' : Placed [] (envOf [] t' (fun _ => 0)) t'.memory :=
-        placed_of (fun _ => by decide) (fun _ => Nat.zero_le _) (fun _ => by decide)
-          (fun _ => rfl) (fun _ _ _ w => by cases w) (fun _ _ h => by cases h)
+        placed_of (fun _ => by decide) (fun _ => Nat.zero_le _)
+          (fun _ => show 0 + 0 ≤ 4294967296 by decide) (fun _ => rfl) (fun _ _ _ w => by cases w) (fun _ _ h => by cases h)
       obtain ⟨w, n, le, ret, cl, _, _⟩ := accepts_ok (rom := { rom with entry := p.back + 4 })
         (g := {}) ⟨code.decoded⟩ post pl'
         ⟨pct', M.live, M.link, P.call.aligned, P.call.outside⟩ (fun r => envOf_reg [] t' _ r)
