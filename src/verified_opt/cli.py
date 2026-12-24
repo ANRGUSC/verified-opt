@@ -1,6 +1,5 @@
 """Command line: `verified-opt <command>`."""
 import argparse
-import hashlib
 import json
 from pathlib import Path
 import shutil
@@ -80,7 +79,7 @@ def verify(args):
             sys.exit(f"{path}: {why}")
         jobs.append((kernel, f"{kernel.name}_{ident}", image, m["dynamic"]))
     verdicts = prove.check_all(jobs)
-    out = [dict(theorem=f"Binaries.{j[1]}.correct", statement=f"VerifiedOpt.{j[0].module}.Implements Binaries.{j[1]}.image",
+    out = [dict(theorem=f"Binaries.{j[1]}.correct", statement=f"VerifiedOpt.{j[0].module}.Implements Binaries.{j[1]}.image {j[3]}",
                 elf_sha256=j[2].sha256, **v) for j, v in zip(jobs, verdicts)]
     for o in out:
         print(f"{o['verdict']:<16}{o.get('seconds', 0):>7}s  {o['theorem']}")
@@ -91,6 +90,26 @@ def verify(args):
         args.output.write_text(json.dumps(out, indent=1) + "\n")
     if any(o["verdict"] != "PROVED" for o in out):
         sys.exit(1)
+
+
+def facts(report):
+    """The part of a report that does not depend on Lean or on timing."""
+    keep = ("id", "elf_sha256", "code_sha256", "metrics", "of", "reason")
+    return {e["id"]: {k: e.get(k) for k in keep} for e in report["baselines"] + report["candidates"]}
+
+
+def reproduce(args):
+    """Rebuild everything, repeat the search without proofs and compare with `results/`."""
+    for path in sorted(RESULTS.glob("*.json")):
+        old = json.loads(path.read_text())
+        new = search.Search(old["kernel"], args.work, with_proofs=False).run().report()
+        if old["tools"] != new["tools"]:
+            print(f"compiler versions differ: {old['tools']} and {new['tools']}")
+        a, b = facts(old), facts(new)
+        differ = [k for k in a.keys() | b.keys() if a.get(k) != b.get(k)]
+        if differ:
+            sys.exit(f"{path.name}: {len(differ)} entries differ, for example {sorted(differ)[:5]}")
+        print(f"{path.name}: {len(a)} entries reproduced")
 
 
 def report(args):
@@ -114,6 +133,9 @@ def main(argv=None):
     q = commands.add_parser("verify", help="prove every committed binary")
     q.add_argument("--output", type=Path)
     q.set_defaults(run=verify)
+    q = commands.add_parser("reproduce", help="repeat the recorded search and compare")
+    q.add_argument("--work", type=Path, default=build.ROOT / "build/reproduce")
+    q.set_defaults(run=reproduce)
     q = commands.add_parser("report", help="print the recorded results")
     q.add_argument("--results", type=Path, default=RESULTS)
     q.set_defaults(run=report)

@@ -5,12 +5,13 @@ open Machine.RiscV RV2Lean
 namespace VerifiedOpt.Mean16
 
 /-- Calling convention: a0 = x, result in a0. The buffer is word aligned, does
-not overlap the free stack, and every sample is below 4096. -/
-def Implements (rom : Image) : Prop :=
+not overlap the free stack, and every sample is below 4096. The function returns
+after at most `steps` instructions. -/
+def Implements (rom : Image) (steps : Nat) : Prop :=
   ∀ (s : State) (ra sp x : Nat), Called rom ra s → Stack s sp →
     Machine.RiscV.read s 10 = x → Buffer s x 32 →
     Apart x 32 (sp - stackBudget) stackBudget → (∀ i, i < 16 → half s x i < 4096) →
-    ∃ t, Returns rom ra s t ∧ Machine.RiscV.read t 10 = Spec.mean16 (half s x) ∧
+    ∃ t n, n ≤ steps ∧ ReturnsIn rom ra n s t ∧ Machine.RiscV.read t 10 = Spec.mean16 (half s x) ∧
       Returned ra [(x, 32)] [(sp - stackBudget, stackBudget)] s t
 
 def shape : Shape :=
@@ -23,7 +24,7 @@ def weights : List Nat := [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
 def expect : Expect := { result := some (firV shape.cap 0 weights 4 0).p }
 
 theorem prove {rom : Image} {ops : List Instr} {fuel : Nat} (code : Code rom ops)
-    (acc : accepts shape ops rom.base rom.entry fuel args expect = true) : Implements rom := by
+    (acc : accepts shape ops rom.base rom.entry fuel args expect = true) : Implements rom fuel := by
   intro s ra sp x call st hx bx axs hs
   have splt : sp < 4294967296 := st.reg ▸ read_small s 2
   have xlt : x < 4294967296 := hx ▸ read_small s 10
@@ -62,7 +63,7 @@ theorem prove {rom : Image} {ops : List Instr} {fuel : Nat} (code : Code rom ops
       | 1 => exact Nat.le_of_lt_succ (byteAt_lt ..)
       | j+2 => cases ho
   have regs := envOf_reg shape s B
-  obtain ⟨t, r, cl, res, _⟩ := accepts_ok code acc pl call regs (by
+  obtain ⟨t, n, le, r, cl, res, _⟩ := accepts_ok code acc pl call regs (by
     intro r e he
     unfold args at he
     split at he
@@ -84,7 +85,7 @@ theorem prove {rom : Image} {ops : List Instr} {fuel : Nat} (code : Code rom ops
       change sp = (1 * (sp - 256) + (256 * 1 + 0)) % 4294967296
       omega
     · cases he)
-  refine ⟨t, r, ?_, cl.returned ?_ ?_⟩
+  refine ⟨t, n, le, r, ?_, cl.returned ?_ ?_⟩
   · have v := firV_ok (C := shape) (s := s) (B := B) pl.ok (j := 0) weights 4 0 4095
       (by decide) (by decide)
       (fun i hi => by rw [Nat.zero_add]; exact Nat.le_of_lt_succ (hs i hi)) (by decide)

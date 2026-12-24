@@ -40,13 +40,14 @@ theorem witness_stack (rom : Image) (ra a0 a1 : Nat) : Stack (witness rom ra a0 
 
 /-- A program that reaches one address cannot meet a contract for all callers. -/
 theorem fixed_target_rejected (rom : Image) (out4 : Outside rom 4)
-    (stuck : ∀ t, ¬ Returns rom 4 (witness rom 4 0 0) t) : ¬ Mean2.Implements rom := by
+    (stuck : ∀ t, ¬ Returns rom 4 (witness rom 4 0 0) t) (steps : Nat) :
+    ¬ Mean2.Implements rom steps := by
   intro h
-  obtain ⟨t, r, _⟩ := h (witness rom 4 0 0) 4 4096 0 0
+  obtain ⟨t, _, _, r, _⟩ := h (witness rom 4 0 0) 4 4096 0 0
     (witness_called rom 4 0 0 rfl (by decide) out4) (witness_stack ..) rfl rfl
-  exact stuck t r
+  exact stuck t r.returns
 
-theorem hijack_rejected : ¬ Mean2.Implements hijack := by
+theorem hijack_rejected (steps : Nat) : ¬ Mean2.Implements hijack steps := by
   apply fixed_target_rejected _ (.inl (by decide))
   intro t r
   cases r with
@@ -61,7 +62,7 @@ theorem hijack_rejected : ¬ Mean2.Implements hijack := by
       | here _ _ h => exact absurd h (by decide)
       | step _ _ e _ => cases e
 
-theorem nullCall_rejected : ¬ Mean2.Implements nullCall := by
+theorem nullCall_rejected (steps : Nat) : ¬ Mean2.Implements nullCall steps := by
   apply fixed_target_rejected _ (.inl (by decide))
   intro t r
   cases r with

@@ -14,8 +14,9 @@ structure Params where
 def Params.inputs (c : Params) : Nat := c.N + c.h.length - 1
 
 /-- Calling convention: a0 = x, a1 = y. Both buffers are word aligned, do not
-overlap each other or the free stack, and every input is below 4096. -/
-def Implements (c : Params) (rom : Image) : Prop :=
+overlap each other or the free stack, and every input is below 4096. The function
+returns after at most `steps` instructions. -/
+def Implements (c : Params) (rom : Image) (steps : Nat) : Prop :=
   ∀ (s : State) (ra sp x y : Nat), Called rom ra s → Stack s sp →
     Machine.RiscV.read s 10 = x → Machine.RiscV.read s 11 = y →
     Buffer s x (2 * c.inputs) → Buffer s y (2 * c.N) →
@@ -23,7 +24,7 @@ def Implements (c : Params) (rom : Image) : Prop :=
     Apart x (2 * c.inputs) (sp - stackBudget) stackBudget →
     Apart y (2 * c.N) (sp - stackBudget) stackBudget →
     (∀ i, i < c.inputs → half s x i < 4096) →
-    ∃ t, Returns rom ra s t ∧
+    ∃ t n, n ≤ steps ∧ ReturnsIn rom ra n s t ∧
       (∀ n, n < c.N → half t y n = Spec.fir c.h c.k (half s x) n) ∧
       Returned ra [(x, 2 * c.inputs)] [(y, 2 * c.N), (sp - stackBudget, stackBudget)] s t
 
@@ -45,7 +46,7 @@ def Params.small (c : Params) : Bool :=
 theorem prove {c : Params} {rom : Image} {ops : List Instr} {fuel : Nat} (code : Code rom ops)
     (small : c.small = true)
     (acc : accepts (shape c) ops rom.base rom.entry fuel args (expect c) = true) :
-    Implements c rom := by
+    Implements c rom fuel := by
   intro s ra sp x y call st hx hy bx bY axy axs ays hs
   simp only [Params.small, Bool.and_eq_true, decide_eq_true_eq, List.all_eq_true] at small
   have splt : sp < 4294967296 := st.reg ▸ read_small s 2
@@ -97,7 +98,7 @@ theorem prove {c : Params} {rom : Image} {ops : List Instr} {fuel : Nat} (code :
       | 2 => exact Nat.le_of_lt_succ (byteAt_lt ..)
       | j+3 => cases ho
   have regs := envOf_reg (shape c) s B
-  obtain ⟨t, r, cl, _, outs⟩ := accepts_ok code acc pl call regs (by
+  obtain ⟨t, steps, le, r, cl, _, outs⟩ := accepts_ok code acc pl call regs (by
     intro r e he
     unfold args at he
     split at he
@@ -128,7 +129,7 @@ theorem prove {c : Params} {rom : Image} {ops : List Instr} {fuel : Nat} (code :
       change sp = (1 * (sp - 256) + (256 * 1 + 0)) % 4294967296
       omega
     · cases he)
-  refine ⟨t, r, ?_, cl.returned ?_ ?_⟩
+  refine ⟨t, steps, le, r, ?_, cl.returned ?_ ?_⟩
   · intro n hn
     have o := outs 1 (2*n) 2 _ (List.mem_map.mpr ⟨n, List.mem_range.mpr hn, rfl⟩)
     have hh : 2 * (n + c.h.length) ≤ ((shape c).at 0).size ∨ c.h = [] := by

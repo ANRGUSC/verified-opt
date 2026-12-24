@@ -5,11 +5,11 @@ open Machine.RiscV RV2Lean
 namespace VerifiedOpt.Mean2
 
 /-- For every pair of words, every caller and every machine state with a stack,
-the image returns the exact mean. -/
-def Implements (rom : Image) : Prop :=
+the image returns the exact mean after at most `steps` instructions. -/
+def Implements (rom : Image) (steps : Nat) : Prop :=
   ∀ (s : State) (ra sp a b : Nat), Called rom ra s → Stack s sp →
     Machine.RiscV.read s 10 = a → Machine.RiscV.read s 11 = b →
-    ∃ t, Returns rom ra s t ∧ Machine.RiscV.read t 10 = Spec.mean2 a b ∧
+    ∃ t n, n ≤ steps ∧ ReturnsIn rom ra n s t ∧ Machine.RiscV.read t 10 = Spec.mean2 a b ∧
       Returned ra [] [(sp - stackBudget, stackBudget)] s t
 
 def shape : Shape := [{ size := stackBudget, writable := true }]
@@ -18,7 +18,7 @@ def ab : E := E.addX (.cons 1 (.reg 10) .nil) (.cons 1 (.reg 11) .nil)
 def expect : Expect := { result := some (E.shift shape.cap ab 1) }
 
 theorem prove {rom : Image} {ops : List Instr} {fuel : Nat} (code : Code rom ops)
-    (acc : accepts shape ops rom.base rom.entry fuel args expect = true) : Implements rom := by
+    (acc : accepts shape ops rom.base rom.entry fuel args expect = true) : Implements rom fuel := by
   intro s ra sp a b call st ha hb
   have splt : sp < 4294967296 := st.reg ▸ read_small s 2
   have room := st.room
@@ -48,7 +48,7 @@ theorem prove {rom : Image} {ops : List Instr} {fuel : Nat} (code : Code rom ops
       | 0 => exact Nat.le_of_lt_succ (byteAt_lt ..)
       | j+1 => cases ho
   have regs := envOf_reg shape s B
-  obtain ⟨t, r, cl, res, _⟩ := accepts_ok code acc pl call regs (by
+  obtain ⟨t, n, le, r, cl, res, _⟩ := accepts_ok code acc pl call regs (by
     intro r e he
     unfold args at he
     split at he
@@ -62,7 +62,7 @@ theorem prove {rom : Image} {ops : List Instr} {fuel : Nat} (code : Code rom ops
       change sp = (1 * (sp - 256) + (256 * 1 + 0)) % 4294967296
       omega
     · cases he)
-  refine ⟨t, r, ?_, cl.returned ?_ ?_⟩
+  refine ⟨t, n, le, r, ?_, cl.returned ?_ ?_⟩
   · have ra' : (envOf shape s B).reg 10 = a := (regs 10).trans ha
     have rb' : (envOf shape s B).reg 11 = b := (regs 11).trans hb
     have la : a < 4294967296 := ha ▸ read_small s 10

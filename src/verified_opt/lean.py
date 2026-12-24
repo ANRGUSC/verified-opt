@@ -35,9 +35,9 @@ def ops : List Instr := [
 
 theorem decoded : Code image ops := ⟨by decide +kernel⟩
 
-/-- These exact bytes satisfy the contract. -/
-theorem correct : {kernel.module}.Implements image :=
-  {kernel.module}.prove (fuel := {steps + 1}) decoded (by decide +kernel)
+/-- These exact bytes satisfy the contract within {steps} instructions. -/
+theorem correct : {kernel.module}.Implements image {steps} :=
+  {kernel.module}.prove decoded (by decide +kernel)
 
 end Binaries.{name}
 """

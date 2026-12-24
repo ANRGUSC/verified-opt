@@ -161,8 +161,20 @@ theorem isRet_ok {i : Instr} (h : isRet i = true) : i = .jalr 0 1 0 := by
     rw [show rd = 0 from Fin.ext h.1, show r = 1 from Fin.ext h.2.1, h.2.2]
   · contradiction
 
-/-- Run until a return instruction or until the program counter reaches `cut`. -/
-def run (C : Shape) (ops : List Instr) (b cut : Nat) : Nat → Sym → Option Sym
+/-- `Returns` from RV2Lean with the number of executed instructions. -/
+inductive ReturnsIn (rom : Image) (stop : Nat) : Nat → State → State → Prop
+  | here (s) : (s.halted || s.trap.isSome) = false → s.pc = stop → ReturnsIn rom stop 0 s s
+  | step {n s t u} : (s.halted || s.trap.isSome) = false → s.pc ≠ stop →
+      machine rom s = some t → ReturnsIn rom stop n t u → ReturnsIn rom stop (n+1) s u
+
+theorem ReturnsIn.returns {rom : Image} {stop n : Nat} {s t : State}
+    (h : ReturnsIn rom stop n s t) : Returns rom stop s t := by
+  induction h with
+  | here s l p => exact .here s l p
+  | step l p m _ ih => exact .step l p m ih
+
+/-- Run until a return instruction, for at most as many instructions as the budget. -/
+def run (C : Shape) (ops : List Instr) (b : Nat) : Nat → Sym → Option Sym
   | 0, _ => none
   | n+1, σ =>
     match fetchI ops b σ.pc with
@@ -171,13 +183,13 @@ def run (C : Shape) (ops : List Instr) (b cut : Nat) : Nat → Sym → Option Sy
       if isRet i then some σ else
       match step C i σ with
       | none => none
-      | some σ' => if Nat.beq σ'.pc cut then some σ' else run C ops b cut n σ'
+      | some σ' => run C ops b n σ'
 
 theorem run_ok {C : Shape} {ρ : Env} {s₀ : State} {rom : Image} {ops : List Instr}
-    (code : Code rom ops) (pl : Placed C ρ s₀.memory) {cut : Nat} {σ' : Sym} :
-    ∀ n (σ : Sym) (s : State), Rel C ρ s₀ σ s → run C ops rom.base cut n σ = some σ' →
-    ∃ s', Rel C ρ s₀ σ' s' ∧
-      ∀ stop, Outside rom stop → ∀ u, Returns rom stop s' u → Returns rom stop s u := by
+    (code : Code rom ops) (pl : Placed C ρ s₀.memory) {σ' : Sym} :
+    ∀ n (σ : Sym) (s : State), Rel C ρ s₀ σ s → run C ops rom.base n σ = some σ' →
+    ∃ s' k, k < n ∧ Rel C ρ s₀ σ' s' ∧ ∀ stop, Outside rom stop → ∀ m u,
+      ReturnsIn rom stop m s' u → ReturnsIn rom stop (m + k) s u := by
   intro n
   induction n with
   | zero => intro σ s _ h; contradiction
@@ -188,7 +200,7 @@ theorem run_ok {C : Shape} {ρ : Env} {s₀ : State} {rom : Image} {ops : List I
     · contradiction
     next i hf =>
       split at h
-      · cases h; exact ⟨s, r, fun _ _ _ h => h⟩
+      · cases h; exact ⟨s, 0, Nat.succ_pos n, r, fun _ _ _ _ h => h⟩
       split at h
       · contradiction
       next τ hs =>
@@ -196,12 +208,9 @@ theorem run_ok {C : Shape} {ρ : Env} {s₀ : State} {rom : Image} {ops : List I
         obtain ⟨m, lt, out⟩ := fetchI_ok code hf
         rw [r.pc] at lt
         obtain ⟨t, he, rt⟩ := step_ok pl r lt hs
-        have one : ∀ stop, Outside rom stop → ∀ u, Returns rom stop t u → Returns rom stop s u :=
-          fun stop o u q => .step r.live (out stop o) (m.trans he) q
-        split at h
-        · cases h; exact ⟨t, rt, one⟩
-        · obtain ⟨s', r', go⟩ := ih τ t rt h
-          exact ⟨s', r', fun stop o u q => one stop o u (go stop o u q)⟩
+        obtain ⟨s', k, hk, r', go⟩ := ih τ t rt h
+        exact ⟨s', k + 1, Nat.succ_lt_succ hk, r', fun stop o j u q =>
+          .step r.live (out stop o) (m.trans he) (go stop o j u q)⟩
 
 /-! ## Whole functions -/
 
@@ -232,7 +241,7 @@ def finish (C : Shape) (ops : List Instr) (b : Nat) (σ₀ : Sym) (g : Expect) (
 
 def accepts (C : Shape) (ops : List Instr) (b entry fuel : Nat) (args : Nat → Option E)
     (g : Expect) : Bool :=
-  match run C ops b 1 fuel (start C entry args) with
+  match run C ops b fuel (start C entry args) with
   | some σ => finish C ops b (start C entry args) g σ
   | none => false
 
@@ -321,7 +330,7 @@ theorem accepts_ok {C : Shape} {ρ : Env} {s : State} {rom : Image} {ops : List 
     (regs : ∀ r : Reg, ρ.reg r.val = Machine.RiscV.read s r)
     (fixed : ∀ (r : Reg) e, args r.val = some e → r ≠ 0 ∧
       Machine.RiscV.read s r = e.val ρ % 4294967296) :
-    ∃ t, Returns rom ra s t ∧ Clean C ρ.base ra s t ∧
+    ∃ t n, n ≤ fuel ∧ ReturnsIn rom ra n s t ∧ Clean C ρ.base ra s t ∧
       (∀ e, g.result = some e → Machine.RiscV.read t 10 = e.val ρ % 4294967296) ∧
       (∀ j off w e, (j, off, w, e) ∈ g.outs →
         loadLE t (ρ.base j + off) w = some (e.val ρ % 4294967296)) := by
@@ -330,7 +339,7 @@ theorem accepts_ok {C : Shape} {ρ : Env} {s : State} {rom : Image} {ops : List 
   unfold accepts at acc
   split at acc
   next σ hr =>
-    obtain ⟨u, ru, go⟩ := run_ok code pl fuel _ _ r0 hr
+    obtain ⟨u, k, hk, ru, go⟩ := run_ok code pl fuel _ _ r0 hr
     simp only [finish, Bool.and_eq_true] at acc
     obtain ⟨a1, a2, a3, a4, a5⟩ := acc
     have same : ∀ r : Reg, E.eqb (σ.get r).p ((start C rom.entry args).get r).p = true →
@@ -343,7 +352,7 @@ theorem accepts_ok {C : Shape} {ρ : Env} {s : State} {rom : Image} {ops : List 
       obtain ⟨m, _, out⟩ := fetchI_ok code hf
       have link := (same 1 a2).trans call.link
       have ex := m.trans (ret_ok u ra link call.aligned)
-      refine ⟨{u with pc := ra}, go ra call.outside _
+      refine ⟨{u with pc := ra}, 1 + k, by omega, go ra call.outside 1 _
         (.step ru.live (out ra call.outside) ex (.here _ ru.live rfl)), ?_, ?_, ?_⟩
       · refine ⟨rfl, ru.live, ?_, ?_, ?_, ru.events.imp fun new h => ⟨h.1, fun e he => ?_⟩⟩
         · apply List.map_congr_left
