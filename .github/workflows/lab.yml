@@ -35,18 +35,21 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25 # v5.1.0
+        with:
+          path: |
+            ~/.elan
+            .lake
+          key: lab-${{ hashFiles('lean-toolchain', 'lakefile.toml') }}-${{ hashFiles('VerifiedOpt/**') }}-${{ matrix.file }}
+          restore-keys: |
+            lab-${{ hashFiles('lean-toolchain', 'lakefile.toml') }}-
       - name: Install Lean
         run: |
-          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          [ -x "$HOME/.elan/bin/lake" ] || curl -fsSL https://raw.githubusercontent.com/leanprover/elan/a39a93da45933cf1244b1cda1a300b5804366a15/elan-init.sh | sh -s -- -y --default-toolchain none
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
-      - name: Build dependencies
-        run: |
-          time lake build RV2Lean.Rules
-          cat lake-manifest.json
+      - name: Build library
+        run: time lake build VerifiedOpt
       - name: Check
         run: time lake env lean "${{ matrix.file }}"
-      - name: Search
-        if: always()
-        run: |
-          S="$(lean --print-prefix)/src/lean"
-          if [ -f lab/grep.txt ]; then while read -r p; do echo "### $p"; grep -rnE -A3 "$p" "$S/Init/Data/Nat" "$S/Init/Omega" "$S/Init/Data/List/Basic.lean" "$S/Init/Data/List/Lemmas.lean" "$S/Init/Data/List/Nat" | head -60; done < lab/grep.txt; fi
+      - name: Print the dependency manifest
+        run: cat lake-manifest.json
