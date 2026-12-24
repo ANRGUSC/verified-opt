@@ -111,7 +111,7 @@ class Graph:
                 continue
             if not free:
                 raise NoRegisters(name)
-            d = where[s] = free.pop(0)
+            d = where[s] = free.pop(free.index("a0") if s == result and "a0" in free else 0)
             op, *args = self.nodes[s]
             if op == "li":
                 lines.append(f"  li {d}, {args[0]:#x}")

@@ -1,3 +1,4 @@
+import Lean
 import VerifiedOpt.Kernels.Mean2
 import VerifiedOpt.Kernels.Mean16
 import VerifiedOpt.Kernels.Fir5

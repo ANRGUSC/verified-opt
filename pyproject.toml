@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "verified-opt"
+version = "0.1.0"
+description = "Optimised RV32IM machine code with Lean 4 proofs about the exact bytes"
+requires-python = ">=3.11"
+license = { text = "BSD-3-Clause" }
+
+[project.scripts]
+verified-opt = "verified_opt.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

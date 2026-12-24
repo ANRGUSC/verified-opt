@@ -58,12 +58,96 @@ theorem lit_ok {n : Nat} (h : a.lit = some n) (ha : a.Holds ρ x) : x = n := by
   next c q => rw [q] at e; cases h; simp only [E.val] at e; omega
   · contradiction
 
-def addV (cap : Caps) (a b : V) : V := mk cap (a.p.add b.p) (a.hi + b.hi)
+theorem xor_split (a b : Nat) : a ^^^ b = (a % 2 + b % 2) % 2 + 2 * ((a / 2) ^^^ (b / 2)) := by
+  have h1 := Nat.xor_div_two_pow (a := a) (b := b) (n := 1)
+  have h2 := Nat.xor_mod_two_pow (a := a) (b := b) (n := 1)
+  simp only [Nat.pow_one] at h1 h2
+  rw [← h1]
+  have h3 : (a ^^^ b) % 2 = (a % 2 + b % 2) % 2 := by
+    rw [h2]
+    rcases Nat.mod_two_eq_zero_or_one a with ha | ha <;>
+      rcases Nat.mod_two_eq_zero_or_one b with hb | hb <;> rw [ha, hb] <;> rfl
+  omega
+
+theorem and_split (a b : Nat) : a &&& b = (a % 2) * (b % 2) + 2 * ((a / 2) &&& (b / 2)) := by
+  have h1 := Nat.and_div_two (a := a) (b := b)
+  have h2 := Nat.and_mod_two_eq_one (a := a) (b := b)
+  rw [← h1]
+  have h3 : (a &&& b) % 2 = (a % 2) * (b % 2) := by
+    clear h1
+    rcases Nat.mod_two_eq_zero_or_one a with ha | ha <;>
+      rcases Nat.mod_two_eq_zero_or_one b with hb | hb <;>
+      rcases Nat.mod_two_eq_zero_or_one (a &&& b) with hc | hc <;> simp_all
+  omega
+
+/-- Addition as carry-free sum plus twice the common bits. -/
+theorem add_eq_xor_and (x y : Nat) : x + y = (x ^^^ y) + 2 * (x &&& y) := by
+  induction x using Nat.strongRecOn generalizing y with
+  | ind x ih =>
+    by_cases h : x = 0
+    · subst h; simp
+    · have e := ih (x/2) (by omega) (y/2)
+      rw [xor_split x y, and_split x y]
+      rcases Nat.mod_two_eq_zero_or_one x with ha | ha <;>
+        rcases Nat.mod_two_eq_zero_or_one y with hb | hb <;> rw [ha, hb] <;> omega
+
+/-- Recognise `(u & v) + ((u ^ v) >> 1)` as the exact mean `(u + v) >> 1`. -/
+def average (cap : Caps) : E → E → Option E
+  | .cons c (.bin t u v) .nil, .cons d (.shr (.cons e (.bin t' u' v') .nil) k) .nil =>
+    if Nat.beq c 1 && (Nat.beq d 1 && (Nat.beq e 1 && (Nat.beq t 0 && (Nat.beq t' 4 &&
+        (Nat.beq k 1 && (E.eqb u u' && (E.eqb v v' && (Nat.ble (u.hi cap) 4294967295 &&
+        Nat.ble (v.hi cap) 4294967295)))))))) then
+      some ((u.addX v).shift cap 1)
+    else none
+  | _, _ => none
+
+theorem average_ok (ok : ρ.Ok cap) {p q r : E} (h : average cap p q = some r) :
+    r.val ρ = p.val ρ + q.val ρ := by
+  unfold average at h
+  split at h
+  next c t u v d e t' u' v' k =>
+    split at h
+    next g =>
+      simp only [Bool.and_eq_true, Nat.beq_eq, Nat.ble_eq] at g
+      obtain ⟨rfl, rfl, rfl, rfl, rfl, rfl, e1, e2, b1, b2⟩ := g
+      cases h
+      have e1 := E.eqb_sound _ _ e1
+      have e2 := E.eqb_sound _ _ e2
+      subst e1; subst e2
+      have l1 := E.val_le ok u
+      have l2 := E.val_le ok v
+      rw [E.val_shift ok, E.val_addX]
+      simp only [E.val, Nat.one_mul, Nat.add_zero, Nat.pow_one]
+      rw [Nat.mod_eq_of_lt (show u.val ρ < 4294967296 by omega),
+        Nat.mod_eq_of_lt (show v.val ρ < 4294967296 by omega), add_eq_xor_and (u.val ρ) (v.val ρ)]
+      change _ = (u.val ρ &&& v.val ρ) + (u.val ρ ^^^ v.val ρ) / 2
+      omega
+    · contradiction
+  · contradiction
+
+def sum (cap : Caps) (p q : E) : E :=
+  match average cap p q with
+  | some r => r
+  | none =>
+    match average cap q p with
+    | some r => r
+    | none => p.add q
+
+theorem val_sum (ok : ρ.Ok cap) (p q : E) :
+    (sum cap p q).val ρ % 4294967296 = (p.val ρ + q.val ρ) % 4294967296 := by
+  unfold sum
+  split
+  next h => rw [average_ok ok h]
+  · split
+    next h => rw [average_ok ok h, Nat.add_comm]
+    · exact E.val_add ..
+
+def addV (cap : Caps) (a b : V) : V := mk cap (sum cap a.p b.p) (a.hi + b.hi)
 
 theorem addV_ok (ok : ρ.Ok cap) (ha : a.Holds ρ x) (hb : b.Holds ρ y) :
     (addV cap a b).Holds ρ ((x + y) % 4294967296) := by
   have := ha.1; have := ha.2; have := hb.1; have := hb.2
-  exact mk_ok ok (by rw [E.val_add]; omega) (by omega)
+  exact mk_ok ok (by rw [val_sum ok]; omega) (by omega)
 
 def neg (p : E) : E := p.smul 4294967295
 
@@ -214,17 +298,6 @@ def runs (cap : Caps) (p : E) (m : Nat) : Nat → Nat → Bool → E
     else
       if prev then ((p.shift cap i).smul (4294967296 - 2^i)).addX (runs cap p m f (i+1) false)
       else runs cap p m f (i+1) false
-
-theorem and_split (a b : Nat) : a &&& b = (a % 2) * (b % 2) + 2 * ((a / 2) &&& (b / 2)) := by
-  have h1 := Nat.and_div_two (a := a) (b := b)
-  have h2 := Nat.and_mod_two_eq_one (a := a) (b := b)
-  rw [← h1]
-  have h3 : (a &&& b) % 2 = (a % 2) * (b % 2) := by
-    clear h1
-    rcases Nat.mod_two_eq_zero_or_one a with ha | ha <;>
-      rcases Nat.mod_two_eq_zero_or_one b with hb | hb <;>
-      rcases Nat.mod_two_eq_zero_or_one (a &&& b) with hc | hc <;> simp_all
-  omega
 
 theorem runs_ok (ok : ρ.Ok cap) (p : E) (m : Nat) (hm : m < 4294967296) :
     ∀ f i prev, i + f = 32 →
