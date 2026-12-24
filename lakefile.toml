@@ -10,3 +10,8 @@ rev = "674022be51a0ec34b43f199c234813b130b8546e"
 [[lean_lib]]
 name = "VerifiedOpt"
 globs = ["VerifiedOpt.+"]
+
+# One generated module for each committed binary. Not part of the default build.
+[[lean_lib]]
+name = "Binaries"
+globs = ["Binaries.+"]

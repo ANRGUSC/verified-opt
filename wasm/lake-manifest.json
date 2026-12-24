@@ -1,0 +1,21 @@
+{
+ "version": "1.3.0",
+ "packagesDir": ".lake/packages",
+ "packages": [
+  {
+   "url": "https://github.com/ANRGUSC/wasm2lean.git",
+   "type": "git",
+   "subDir": "lean",
+   "scope": "",
+   "rev": "0283c5287cc8ce682a72b6ec3811c5e9fca9d93a",
+   "name": "wasm2lean",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "0283c5287cc8ce682a72b6ec3811c5e9fca9d93a",
+   "inherited": false,
+   "configFile": "lakefile.toml"
+  }
+ ],
+ "name": "verified_opt_wasm",
+ "lakeDir": ".lake",
+ "fixedToolchain": false
+}

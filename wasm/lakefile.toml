@@ -1,0 +1,22 @@
+name = "verified_opt_wasm"
+version = "0.1.0"
+defaultTargets = ["Wasm"]
+
+[[require]]
+name = "wasm2lean"
+git = "https://github.com/ANRGUSC/wasm2lean.git"
+rev = "0283c5287cc8ce682a72b6ec3811c5e9fca9d93a"
+subDir = "lean"
+
+# The same specification file as the RISC-V proofs.
+[[lean_lib]]
+name = "SharedSpec"
+srcDir = ".."
+roots = ["VerifiedOpt.Spec"]
+
+[[lean_lib]]
+name = "Modules"
+globs = ["Modules.+"]
+
+[[lean_lib]]
+name = "Wasm"
