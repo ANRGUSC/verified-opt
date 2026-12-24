@@ -78,16 +78,16 @@ theorem subV_ok (ok : ρ.Ok cap) (ha : a.Holds ρ x) (hb : b.Holds ρ y) :
   have := val_neg (ρ := ρ) b.p
   exact mk_ok ok (by rw [E.val_add]; omega) (by omega)
 
-def opaque (cap : Caps) (tag : Nat) (a b : V) (h : Nat) : V :=
+def atomV (cap : Caps) (tag : Nat) (a b : V) (h : Nat) : V :=
   if Nat.beq tag 2 || Nat.ble a.p.key b.p.key then mk cap (.cons 1 (.bin tag a.p b.p) .nil) h
   else mk cap (.cons 1 (.bin tag b.p a.p) .nil) h
 
-theorem opaque_ok (ok : ρ.Ok cap) (tag : Nat) {h : Nat}
+theorem atomV_ok (ok : ρ.Ok cap) (tag : Nat) {h : Nat}
     (comm : tag ≠ 2 → binop tag x y = binop tag y x)
     (ha : a.Holds ρ x) (hb : b.Holds ρ y) (hh : binop tag x y ≤ h) :
-    (opaque cap tag a b h).Holds ρ (binop tag x y) := by
+    (atomV cap tag a b h).Holds ρ (binop tag x y) := by
   have lt := binop_lt tag ha.lt hb.lt
-  unfold opaque
+  unfold atomV
   split
   · exact mk_ok ok (by
       simp only [E.val]
@@ -105,7 +105,7 @@ def mulV (cap : Caps) (a b : V) : V :=
   | none =>
     match b.lit with
     | some n => mk cap (a.p.smul n) (n * a.hi)
-    | none => opaque cap 1 a b (a.hi * b.hi)
+    | none => atomV cap 1 a b (a.hi * b.hi)
 
 theorem mulV_ok (ok : ρ.Ok cap) (ha : a.Holds ρ x) (hb : b.Holds ρ y) :
     (mulV cap a b).Holds ρ (x * y % 4294967296) := by
@@ -118,8 +118,9 @@ theorem mulV_ok (ok : ρ.Ok cap) (ha : a.Holds ρ x) (hb : b.Holds ρ y) :
   split
   next n h => rw [lit_ok h ha]; exact key n hb
   · split
-    next n h => rw [lit_ok h hb, Nat.mul_comm]; exact key n ha
-    · exact opaque_ok (y := y) ok 1 (fun _ => by simp only [binop, Nat.mul_comm]) ha hb
+    next n h => rw [lit_ok h hb, Nat.mul_comm x n]; exact key n ha
+    · exact atomV_ok (y := y) ok 1 (fun _ => by
+        change x * y % 4294967296 = y * x % 4294967296; rw [Nat.mul_comm]) ha hb
         (Nat.le_trans (Nat.mod_le ..) (Nat.mul_le_mul ha.2 hb.2))
 
 def shlV (cap : Caps) (a : V) (k : Nat) : V := mk cap (a.p.smul (2^k)) (a.hi * 2^k)
@@ -164,6 +165,7 @@ theorem shrV_ok (ok : ρ.Ok cap) (ha : a.Holds ρ x) (k : Nat) :
     rw [E.val_shift ok, show 2^32 = 4294967296 from rfl] at e3
     have lt : x / 2^k < 4294967296 := Nat.lt_of_le_of_lt (Nat.div_le_self ..) ha.lt
     rw [E.val_add, E.val_shift ok, e1]
+    generalize x / 2^k = d at lt ⊢
     omega
 
 def lowV (cap : Caps) (a : V) (n : Nat) : V :=
@@ -218,9 +220,10 @@ theorem and_split (a b : Nat) : a &&& b = (a % 2) * (b % 2) + 2 * ((a / 2) &&& (
   have h2 := Nat.and_mod_two_eq_one (a := a) (b := b)
   rw [← h1]
   have h3 : (a &&& b) % 2 = (a % 2) * (b % 2) := by
+    clear h1
     rcases Nat.mod_two_eq_zero_or_one a with ha | ha <;>
       rcases Nat.mod_two_eq_zero_or_one b with hb | hb <;>
-      rw [ha, hb] at h2 ⊢ <;> simp at h2 ⊢ <;> omega
+      rcases Nat.mod_two_eq_zero_or_one (a &&& b) with hc | hc <;> simp_all
   omega
 
 theorem runs_ok (ok : ρ.Ok cap) (p : E) (m : Nat) (hm : m < 4294967296) :
@@ -244,9 +247,9 @@ theorem runs_ok (ok : ρ.Ok cap) (p : E) (m : Nat) (hm : m < 4294967296) :
       intro z; rw [Nat.pow_succ, Nat.div_div_eq_div_mul]
     have dbl : ∀ z, 2^(i+1) * z = 2 * (2^i * z) := by
       intro z; rw [Nat.pow_succ, Nat.mul_comm (2^i) 2, Nat.mul_assoc]
-    simp only [half, dbl, if_true, Bool.false_eq_true, if_false, Nat.add_zero] at ihT ihF
+    simp only [half, dbl, ↓reduceIte, Bool.false_eq_true, Nat.add_zero] at ihT ihF
     have tle : 2^i ≤ 4294967296 :=
-      Nat.pow_le_pow_right (n := 2) (m := 32) (by decide) (by omega)
+      Nat.pow_le_pow_right (n := 2) (by decide) (show i ≤ 32 by omega)
     have s1 := E.val_smul ρ (2^i) (p.shift cap i)
     have s2 := E.val_smul ρ (4294967296 - 2^i) (p.shift cap i)
     rw [E.val_shift ok] at s1 s2
@@ -269,12 +272,12 @@ theorem runs_ok (ok : ρ.Ok cap) (p : E) (m : Nat) (hm : m < 4294967296) :
       rw [Nat.beq_eq] at h
       rw [h, Nat.mul_one]
       cases prev <;>
-        simp only [Bool.false_eq_true, if_false, if_true, E.val_addX, Nat.add_zero] <;> omega
+        simp only [Bool.false_eq_true, ↓reduceIte, E.val_addX, Nat.add_zero] <;> omega
     next h =>
       rw [Nat.beq_eq] at h
       rw [show m / 2^i % 2 = 0 by omega, Nat.mul_zero, Nat.zero_add]
       cases prev <;>
-        simp only [Bool.false_eq_true, if_false, if_true, E.val_addX, Nat.add_zero] <;> omega
+        simp only [Bool.false_eq_true, ↓reduceIte, E.val_addX, Nat.add_zero] <;> omega
 
 def maskV (cap : Caps) (a : V) (m : Nat) : V :=
   mk cap (E.reduce (runs cap a.p m 32 0 false)) (lo a.hi m)
@@ -283,7 +286,7 @@ theorem maskV_ok (ok : ρ.Ok cap) (ha : a.Holds ρ x) {m : Nat} (hm : m < 429496
     (maskV cap a m).Holds ρ (x &&& m) := by
   refine mk_ok ok ?_ (le_lo (Nat.le_trans Nat.and_le_left ha.2) Nat.and_le_right)
   have h := runs_ok ok a.p m hm 32 0 false rfl
-  simp only [Nat.pow_zero, Nat.div_one, Nat.one_mul, Bool.false_eq_true, if_false,
+  simp only [Nat.pow_zero, Nat.div_one, Nat.one_mul, Bool.false_eq_true, ↓reduceIte,
     Nat.add_zero] at h
   rw [E.val_reduce, h, ha.1]
   have e := Nat.and_mod_two_pow (a := a.p.val ρ) (b := m) (n := 32)
@@ -296,7 +299,7 @@ def andV (cap : Caps) (a b : V) : V :=
   | none =>
     match a.lit with
     | some m => maskV cap b m
-    | none => opaque cap 0 a b (lo a.hi b.hi)
+    | none => atomV cap 0 a b (lo a.hi b.hi)
 
 theorem andV_ok (ok : ρ.Ok cap) (ha : a.Holds ρ x) (hb : b.Holds ρ y) :
     (andV cap a b).Holds ρ (x &&& y) := by
@@ -308,7 +311,7 @@ theorem andV_ok (ok : ρ.Ok cap) (ha : a.Holds ρ x) (hb : b.Holds ρ y) :
       have := ha.lt
       rw [lit_ok h ha] at this ⊢
       rw [Nat.and_comm]; exact maskV_ok ok hb this
-    · exact opaque_ok (y := y) ok 0 (fun _ => Nat.and_comm ..) ha hb
+    · exact atomV_ok (y := y) ok 0 (fun _ => Nat.and_comm ..) ha hb
         (le_lo (Nat.le_trans Nat.and_le_left ha.2) (Nat.le_trans Nat.and_le_right hb.2))
 
 def isNil : E → Bool
@@ -340,7 +343,7 @@ def orV (cap : Caps) (a b : V) : V :=
   if isNil a.p then b
   else if isNil b.p then a
   else if below a b || below b a then addV cap a b
-  else opaque cap 3 a b 4294967295
+  else atomV cap 3 a b 4294967295
 
 theorem isNil_ok (h : isNil a.p = true) (ha : a.Holds ρ x) : x = 0 := by
   have e := ha.1
@@ -364,13 +367,13 @@ theorem orV_ok (ok : ρ.Ok cap) (ha : a.Holds ρ x) (hb : b.Holds ρ y) :
     have r := addV_ok ok ha hb
     rw [← e, Nat.mod_eq_of_lt lt] at r
     exact r
-  · exact opaque_ok (y := y) ok 3 (fun _ => Nat.or_comm ..) ha hb (by
-      change x ||| y ≤ _; omega)
+  · exact atomV_ok (y := y) ok 3 (fun _ => Nat.or_comm ..) ha hb 
+      (show x ||| y ≤ 4294967295 by omega)
 
 def xorV (cap : Caps) (a b : V) : V :=
   if isNil a.p then b
   else if isNil b.p then a
-  else opaque cap 4 a b 4294967295
+  else atomV cap 4 a b 4294967295
 
 theorem xorV_ok (ok : ρ.Ok cap) (ha : a.Holds ρ x) (hb : b.Holds ρ y) :
     (xorV cap a b).Holds ρ (x ^^^ y) := by
@@ -380,8 +383,8 @@ theorem xorV_ok (ok : ρ.Ok cap) (ha : a.Holds ρ x) (hb : b.Holds ρ y) :
   next h => rw [isNil_ok h ha, Nat.zero_xor]; exact hb
   split
   next h => rw [isNil_ok h hb, Nat.xor_zero]; exact ha
-  · exact opaque_ok (y := y) ok 4 (fun _ => Nat.xor_comm ..) ha hb (by
-      change x ^^^ y ≤ _; omega)
+  · exact atomV_ok (y := y) ok 4 (fun _ => Nat.xor_comm ..) ha hb 
+      (show x ^^^ y ≤ 4294967295 by omega)
 
 /-- Unsigned comparison. The carry of `b + r` is recognised as a quotient. -/
 def ltuV (cap : Caps) (a b : V) : V :=
@@ -391,7 +394,7 @@ def ltuV (cap : Caps) (a b : V) : V :=
     let r := a.p.add (neg b.p)
     if Nat.ble (r.hi cap) 4294967295 && Nat.ble (b.p.hi cap) 4294967295 then
       mk cap ((b.p.addX r).shift cap 32) 1
-    else opaque cap 2 a b 1
+    else atomV cap 2 a b 1
 
 theorem ltuV_ok (ok : ρ.Ok cap) (ha : a.Holds ρ x) (hb : b.Holds ρ y) :
     (ltuV cap a b).Holds ρ (if x < y then 1 else 0) := by
@@ -413,9 +416,8 @@ theorem ltuV_ok (ok : ρ.Ok cap) (ha : a.Holds ρ x) (hb : b.Holds ρ y) :
       refine mk_ok ok ?_ (by split <;> decide)
       rw [E.val_shift ok, E.val_addX, show 2^32 = 4294967296 from rfl]
       split <;> omega
-    · exact opaque_ok (y := y) ok 2 (fun h => absurd rfl h) ha hb (by
-        change (if x < y then 1 else 0) ≤ 1
-        split <;> decide)
+    · exact atomV_ok (y := y) ok 2 (fun h => absurd rfl h) ha hb
+        (show (if x < y then 1 else 0) ≤ 1 by split <;> decide)
 
 /-- Decide equality of two words from their difference. -/
 def eqV (a b : V) : Option Bool :=
