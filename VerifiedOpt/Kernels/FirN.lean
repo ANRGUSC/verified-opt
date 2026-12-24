@@ -335,7 +335,6 @@ theorem iterate (code : Code rom ops) (hu : p.u = 1 ∨ p.u = 2 ∨ p.u = 4) (sm
           have f := firV_ok pl (j := 0) c.h c.k d 4095 sm2
             (by change 2*(d + c.h.length) ≤ 2*(p.u + c.h.length - 1); omega)
             (fun i hi => by
-              have z := cap12_ok
               change half t (x + 2*U) (d + i) ≤ 4095
               rw [half_shift, half_same (s := s) (I.memory _ (by omega)) (I.memory _ (by omega))]
               exact Nat.le_of_lt_succ (P.samples _ (by omega))) sm1
