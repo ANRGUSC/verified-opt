@@ -108,8 +108,10 @@ def controls(args):
             if kernels.test(kernel, mutant)[0] is None:
                 jobs.append((kernel, f"{name}_m{i}", mutant, steps))
     count = {}
-    for v in prove.check_all(jobs):
+    for job, v in zip(jobs, prove.check_all(jobs)):
         count[v["verdict"]] = count.get(v["verdict"], 0) + 1
+        if v["verdict"] != "CHECKER_REFUSED":
+            print(job[1], v)
     print(f"{len(jobs)} wrong mutants: {count}")
     if set(count) != {"CHECKER_REFUSED"}:
         sys.exit("a wrong program was accepted, or Lean did not run")
