@@ -121,7 +121,7 @@ theorem replay_frame {C : Shape} {ρ : Env} {m : List Byte} (pl : Placed C ρ m)
 
 def bytesE (j off : Nat) : Nat → E
   | 0 => .nil
-  | n+1 => (bytesE j off n).insert (256^n) (.byte j (off+n))
+  | n+1 => E.insert (256^n) (.byte j (off+n)) (bytesE j off n)
 
 theorem val_bytesE (ρ : Env) (j off w : Nat) :
     (bytesE j off w).val ρ = bytes (fun i => ρ.byte j (off+i)) w := by
