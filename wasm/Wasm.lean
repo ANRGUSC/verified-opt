@@ -55,7 +55,7 @@ theorem pair (mem : Mem) (a : Nat) :
   have l2 := Mem.readLE_lt mem.bytes (a + 2) 2
   have e : Mem.readLE mem.bytes a 4 =
       Mem.readLE mem.bytes a 2 + 65536 * Mem.readLE mem.bytes (a + 2) 2 := by
-    simp only [Mem.readLE, Nat.add_assoc]
+    simp only [Mem.readLE, Nat.add_assoc, Nat.reduceAdd]
     omega
   simp only [Mem.read32, Mem.read16, Mem.readN, BitVec.toNat_ofNat, e]
   omega
@@ -77,7 +77,10 @@ theorem fold (s : BitVec 32) (a b : Nat) (hs : s.toNat = a + 65536 * b) (h : a +
   simp only [I32.shrU, show (20#32 &&& 31#32) = 20#32 from by decide, BitVec.ushiftRight_eq',
     BitVec.toNat_ushiftRight, BitVec.toNat_mul, BitVec.toNat_ofNat, Nat.shiftRight_eq_div_pow,
     Nat.reducePow, Nat.reduceMod, hs]
-  omega
+  rw [show (a + 65536 * b) * 65537 = 4294967296 * b + (65536 * (a + b) + a) by omega,
+    Nat.mul_add_mod, Nat.mod_eq_of_lt (show 65536 * (a + b) + a < 4294967296 by omega),
+    show 1048576 = 65536 * 16 from rfl, ← Nat.div_div_eq_div_mul, Nat.mul_add_div (by decide),
+    Nat.div_eq_of_lt (show a < 65536 by omega), Nat.add_zero]
 
 theorem mean16_packed_correct : Mean16 _root_.Mean16Packed.bytes := by
   refine ⟨_, _root_.Mean16Packed.decode_eq, ?_⟩
@@ -102,13 +105,28 @@ theorem mean16_packed_correct : Mean16 _root_.Mean16Packed.bytes := by
       (mem.read16 (p.toNat + k)).toNat + 65536 * (mem.read16 (p.toNat + (k + 2))).toNat := fun k => by
     rw [pair, Nat.add_assoc p.toNat k 2]
   have s0 := r 0
-  have s1 := two _ _ _ _ _ _ (r 4) s0 (by omega) (by omega)
-  have s2 := two _ _ _ _ _ _ (r 8) s1 (by omega) (by omega)
-  have s3 := two _ _ _ _ _ _ (r 12) s2 (by omega) (by omega)
-  have s4 := two _ _ _ _ _ _ (r 16) s3 (by omega) (by omega)
-  have s5 := two _ _ _ _ _ _ (r 20) s4 (by omega) (by omega)
-  have s6 := two _ _ _ _ _ _ (r 24) s5 (by omega) (by omega)
-  have s7 := two _ _ _ _ _ _ (r 28) s6 (by omega) (by omega)
+  simp only [Nat.reduceAdd] at s0
+  have r1 := r 4
+  simp only [Nat.reduceAdd] at r1
+  have s1 := two _ _ _ _ _ _ r1 s0 (by omega) (by omega)
+  have r2 := r 8
+  simp only [Nat.reduceAdd] at r2
+  have s2 := two _ _ _ _ _ _ r2 s1 (by omega) (by omega)
+  have r3 := r 12
+  simp only [Nat.reduceAdd] at r3
+  have s3 := two _ _ _ _ _ _ r3 s2 (by omega) (by omega)
+  have r4 := r 16
+  simp only [Nat.reduceAdd] at r4
+  have s4 := two _ _ _ _ _ _ r4 s3 (by omega) (by omega)
+  have r5 := r 20
+  simp only [Nat.reduceAdd] at r5
+  have s5 := two _ _ _ _ _ _ r5 s4 (by omega) (by omega)
+  have r6 := r 24
+  simp only [Nat.reduceAdd] at r6
+  have s6 := two _ _ _ _ _ _ r6 s5 (by omega) (by omega)
+  have r7 := r 28
+  simp only [Nat.reduceAdd] at r7
+  have s7 := two _ _ _ _ _ _ r7 s6 (by omega) (by omega)
   rw [fold _ _ _ s7 (by omega)]
   congr 1
   omega
