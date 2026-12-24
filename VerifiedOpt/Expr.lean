@@ -253,8 +253,8 @@ theorem val_le {cap : Nat → Nat → Nat} {ρ : Env} (ok : ρ.Ok cap) (p : E) :
     next z =>
       rw [Nat.beq_eq] at z
       subst z
-      simp only [binop]
-      split <;> simp
+      change (if _ < _ then 1 else 0) ≤ 1
+      split <;> decide
     · omega
 
 /-! Canonical exact shift. -/
