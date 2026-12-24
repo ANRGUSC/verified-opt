@@ -442,30 +442,49 @@ theorem eqV_ok {t : Bool} (h : eqV a b = some t) (ha : a.Holds ρ x) (hb : b.Hol
     next z => rw [Nat.beq_eq] at z; cases h; simp; omega
   · contradiction
 
+/-- Decide an unsigned comparison from constants and bounds. -/
 def ltuB (a b : V) : Option Bool :=
   match a.lit, b.lit with
   | some m, some n => some (Nat.blt m n)
-  | _, _ => none
+  | none, some n => if Nat.blt a.hi n then some true else none
+  | some m, none => if Nat.ble b.hi m then some false else none
+  | none, none => none
 
 theorem ltuB_ok {t : Bool} (h : ltuB a b = some t) (ha : a.Holds ρ x) (hb : b.Holds ρ y) :
     (x < y) ↔ t = true := by
+  have ea := ha.2; have eb := hb.2
   unfold ltuB at h
   split at h
   next m n h1 h2 => rw [lit_ok h1 ha, lit_ok h2 hb]; cases h; simp
+  next n h1 h2 =>
+    split at h
+    next q => rw [Nat.blt_eq] at q; have := lit_ok h2 hb; cases h; simp; omega
+    · contradiction
+  next m h1 h2 =>
+    split at h
+    next q => rw [Nat.ble_eq] at q; have := lit_ok h1 ha; cases h; simp; omega
+    · contradiction
   · contradiction
 
-/-- Signed comparison of constants. -/
+/-- Signed comparison of constants, or of words that are both nonnegative. -/
 def ltsB (a b : V) : Option Bool :=
   match a.lit, b.lit with
   | some m, some n => some (decide (Machine.RiscV.signed32 m < Machine.RiscV.signed32 n))
-  | _, _ => none
+  | _, _ => if Nat.blt a.hi 2147483648 && Nat.blt b.hi 2147483648 then ltuB a b else none
 
 theorem ltsB_ok {t : Bool} (h : ltsB a b = some t) (ha : a.Holds ρ x) (hb : b.Holds ρ y) :
     (Machine.RiscV.signed32 x < Machine.RiscV.signed32 y) ↔ t = true := by
   unfold ltsB at h
   split at h
   next m n h1 h2 => rw [lit_ok h1 ha, lit_ok h2 hb]; cases h; simp
-  · contradiction
+  · split at h
+    next q =>
+      simp only [Bool.and_eq_true, Nat.blt_eq] at q
+      rw [← ltuB_ok h ha hb,
+        RV2Lean.Stride.positive_signed (Nat.lt_of_le_of_lt ha.2 q.1),
+        RV2Lean.Stride.positive_signed (Nat.lt_of_le_of_lt hb.2 q.2)]
+      exact Int.ofNat_lt
+    · contradiction
 
 end
 end VerifiedOpt
