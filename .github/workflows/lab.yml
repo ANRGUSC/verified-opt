@@ -1,0 +1,52 @@
+name: Proof lab
+# Fast feedback on scratch branches: check lab/*.lean and print full goals.
+on:
+  push:
+    branches: ["lab"]
+permissions:
+  contents: read
+concurrency:
+  group: lab-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  list:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      files: ${{ steps.f.outputs.files }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - id: f
+        run: |
+          echo "files=$(ls lab/*.lean | python3 -c 'import json,sys;print(json.dumps(sys.stdin.read().split()))')" >> "$GITHUB_OUTPUT"
+          git ls-remote --tags https://github.com/actions/cache 'v4*' 'v5*' | tail -5
+          git ls-remote --tags https://github.com/leanprover/elan 'v4*' | tail -3
+  check:
+    needs: list
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        file: ${{ fromJSON(needs.list.outputs.files) }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install Lean
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build dependencies
+        run: |
+          time lake build RV2Lean.Rules
+          cat lake-manifest.json
+      - name: Check
+        run: time lake env lean "${{ matrix.file }}"
+      - name: Search
+        if: always()
+        run: |
+          S="$(lean --print-prefix)/src/lean"
+          if [ -f lab/grep.txt ]; then while read -r p; do echo "### $p"; grep -rnE -A3 "$p" "$S/Init/Data/Nat" "$S/Init/Omega" "$S/Init/Data/List/Basic.lean" "$S/Init/Data/List/Lemmas.lean" "$S/Init/Data/List/Nat" | head -60; done < lab/grep.txt; fi

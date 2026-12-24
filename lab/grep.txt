@@ -1,0 +1,8 @@
+theorem and_div
+theorem and_mod
+theorem .*two_pow_add_eq_or_of_lt
+theorem (mul_add_div|add_mul_div|div_div_eq|mul_div_mul|div_mul_div|div_le_div|mul_add_mod|add_mul_mod|mod_mod_of_dvd|mod_mul|mul_mod_mul|mod_pow)
+theorem (testBit_and|testBit_two_pow|testBit_lt|testBit_of_lt|testBit_succ|testBit_add_one|testBit_zero|eq_of_testBit_eq|testBit_xor)
+theorem (and_le|and_lt|or_lt|xor_lt|and_comm|xor_comm|or_comm|and_two_pow|xor_and|and_add|and_xor|and_or)
+theorem (eq_of_beq_eq_true|le_of_ble|ble_eq|beq_eq|blt_eq|le_of_not_ble)
+theorem (getElem\?_set|getElem\?_set_self|getD_|getElem\?_map|length_set|set_)
