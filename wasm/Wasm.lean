@@ -86,7 +86,8 @@ theorem mean16_correct : Mean16 _root_.Mean16.bytes := by
   simp only [sample, Nat.reduceMul] at small
   simp only [I32.shrU, show (4#32 &&& 31#32) = 4#32 from by decide, BitVec.ushiftRight_eq',
     BitVec.toNat_ushiftRight, BitVec.toNat_add, BitVec.toNat_setWidth, BitVec.toNat_ofNat,
-    Nat.shiftRight_eq_div_pow, Nat.reducePow, Nat.reduceMod, spec_sum, sample, Nat.reduceMul]
+    Nat.shiftRight_eq_div_pow, Nat.reducePow, Nat.reduceMod, Nat.add_mod_mod, Nat.mod_add_mod,
+    spec_sum, sample, Nat.reduceMul]
   omega
 
 theorem mean16_packed_correct : Mean16 _root_.Mean16Packed.bytes := by
@@ -103,8 +104,8 @@ theorem mean16_packed_correct : Mean16 _root_.Mean16Packed.bytes := by
   simp only [sample, Nat.reduceMul] at small
   simp only [I32.shrU, show (20#32 &&& 31#32) = 20#32 from by decide, BitVec.ushiftRight_eq',
     BitVec.toNat_ushiftRight, BitVec.toNat_add, BitVec.toNat_mul, BitVec.toNat_ofNat, pair,
-    Nat.shiftRight_eq_div_pow, Nat.reducePow, Nat.reduceMod, spec_sum, sample, Nat.reduceMul,
-    Nat.add_assoc, Nat.reduceAdd] at small ⊢
+    Nat.shiftRight_eq_div_pow, Nat.reducePow, Nat.reduceMod, Nat.add_mod_mod, Nat.mod_add_mod,
+    Nat.mod_mul_mod, spec_sum, sample, Nat.reduceMul, Nat.add_assoc, Nat.reduceAdd] at small ⊢
   omega
 
 /-! ## The contracts are satisfiable -/
