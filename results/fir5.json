@@ -1,0 +1,4026 @@
+{
+ "kernel": "fir5",
+ "title": "5-tap binomial filter, 16 outputs",
+ "contract": "VerifiedOpt.Fir5.Implements",
+ "tools": {
+  "gcc": "riscv64-unknown-elf-gcc (13.2.0-11ubuntu1+12) 13.2.0",
+  "clang": "Ubuntu clang version 18.1.3 (1ubuntu1)"
+ },
+ "baselines": [
+  {
+   "id": "gcc_O0",
+   "compiler": "gcc",
+   "level": "O0",
+   "elf_sha256": "6d4a73c116edcb5503041bdba9f7d387898a39bb37be818902557c544d2e90b1",
+   "code_sha256": "b9b0f5400989df52b272e96d72068544c44e780493e63f8395e5072b4f368f5e",
+   "metrics": {
+    "static": 75,
+    "code_bytes": 300,
+    "dynamic": 1455,
+    "loads": 482,
+    "stores": 132,
+    "input_dependent": false,
+    "memory_accesses": 614
+   },
+   "proof": {
+    "verdict": "PROVED",
+    "seconds": 8.7
+   }
+  },
+  {
+   "id": "gcc_O1",
+   "compiler": "gcc",
+   "level": "O1",
+   "elf_sha256": "7ae3550639b047057369782fe5384ee67fd05a9ffad4a7454082170c4c3c591e",
+   "code_sha256": "763ef631e455c6d802cb2db5b7bf65cd0ab735fd283593cb2c640e3dcc2a20dc",
+   "metrics": {
+    "static": 22,
+    "code_bytes": 88,
+    "dynamic": 307,
+    "loads": 80,
+    "stores": 16,
+    "input_dependent": false,
+    "memory_accesses": 96
+   },
+   "proof": {
+    "verdict": "PROVED",
+    "seconds": 4.14
+   }
+  },
+  {
+   "id": "gcc_O2",
+   "compiler": "gcc",
+   "level": "O2",
+   "elf_sha256": "2c21120b43bfcbb841ba83413ad7ced1b66a7adeb1505fd9745744fa3d7c8b22",
+   "code_sha256": "c0b71b83f51f8946dbcac42c724e175ee7f00091466de763c0c33a3ceec15161",
+   "metrics": {
+    "static": 26,
+    "code_bytes": 104,
+    "dynamic": 311,
+    "loads": 20,
+    "stores": 16,
+    "input_dependent": false,
+    "memory_accesses": 36
+   },
+   "proof": {
+    "verdict": "PROVED",
+    "seconds": 3.96
+   }
+  },
+  {
+   "id": "gcc_O3",
+   "compiler": "gcc",
+   "level": "O3",
+   "elf_sha256": "c696e69ed168c8c40aa0940bfe606882f41241ad15304c6432978b6a006d1ced",
+   "code_sha256": "b1511d834ed6535ed3e09653305b24d140ace8295d37018f4da253c9ce0cf8bb",
+   "metrics": {
+    "static": 353,
+    "code_bytes": 1412,
+    "dynamic": 353,
+    "loads": 104,
+    "stores": 62,
+    "input_dependent": false,
+    "memory_accesses": 166
+   },
+   "proof": {
+    "verdict": "PROVED",
+    "seconds": 9.99
+   }
+  },
+  {
+   "id": "gcc_Os",
+   "compiler": "gcc",
+   "level": "Os",
+   "elf_sha256": "918f7b854811670795ece4a840af5dfd12daf1ada04acb2b02b28d6d96c87978",
+   "code_sha256": "6a0282c52bb4a209951c1ab3ea6235727bd7b1abf97a8478989c121a7209eb3d",
+   "metrics": {
+    "static": 20,
+    "code_bytes": 80,
+    "dynamic": 275,
+    "loads": 80,
+    "stores": 16,
+    "input_dependent": false,
+    "memory_accesses": 96
+   },
+   "proof": {
+    "verdict": "PROVED",
+    "seconds": 3.6
+   }
+  },
+  {
+   "id": "clang_O0",
+   "compiler": "clang",
+   "level": "O0",
+   "elf_sha256": "f1bca134f39092b65811a7696fc82d6918bc7307cf10a626db3d30549234a437",
+   "code_sha256": "52b7004dff854238001929757e9c13a5807b28a42722afeec38237ecac94d67b",
+   "metrics": {
+    "static": 70,
+    "code_bytes": 280,
+    "dynamic": 2289,
+    "loads": 659,
+    "stores": 133,
+    "input_dependent": false,
+    "memory_accesses": 792
+   },
+   "proof": {
+    "verdict": "PROVED",
+    "seconds": 9.16
+   }
+  },
+  {
+   "id": "clang_O1",
+   "compiler": "clang",
+   "level": "O1",
+   "elf_sha256": "19fa1e1b9aaa6efd98d05b4f657202b79e2a9f97d3b56cf603e99782fafd5596",
+   "code_sha256": "3785cd956db8c8f2f4302aa581f1036a92f886bae3a71510e0c67e16d39b7df2",
+   "metrics": {
+    "static": 20,
+    "code_bytes": 80,
+    "dynamic": 260,
+    "loads": 80,
+    "stores": 16,
+    "input_dependent": false,
+    "memory_accesses": 96
+   },
+   "proof": {
+    "verdict": "PROVED",
+    "seconds": 3.67
+   }
+  },
+  {
+   "id": "clang_O2",
+   "compiler": "clang",
+   "level": "O2",
+   "elf_sha256": "6dd4a56905ab3801437241fed84ceea5a9d53e3997e009118a36fd601f31165b",
+   "code_sha256": "6663f3a29ddeb1c345d89e50dc3352f68586c0e7ee063406bfe2abe7a9b39444",
+   "metrics": {
+    "static": 22,
+    "code_bytes": 88,
+    "dynamic": 277,
+    "loads": 65,
+    "stores": 16,
+    "input_dependent": false,
+    "memory_accesses": 81
+   },
+   "proof": {
+    "verdict": "PROVED",
+    "seconds": 3.92
+   }
+  },
+  {
+   "id": "clang_O3",
+   "compiler": "clang",
+   "level": "O3",
+   "elf_sha256": "2ffb1a550b684c6cac93349cc3e272c400f34afc546a701856f03f5fd737e067",
+   "code_sha256": "7aefc697ecb7cbf1e30e2a4e2687839901008d8037b0c3b57f5e23d024bc87d9",
+   "metrics": {
+    "static": 150,
+    "code_bytes": 600,
+    "dynamic": 150,
+    "loads": 20,
+    "stores": 16,
+    "input_dependent": false,
+    "memory_accesses": 36
+   },
+   "proof": {
+    "verdict": "PROVED",
+    "seconds": 3.83
+   }
+  },
+  {
+   "id": "clang_Os",
+   "compiler": "clang",
+   "level": "Os",
+   "elf_sha256": "6dd4a56905ab3801437241fed84ceea5a9d53e3997e009118a36fd601f31165b",
+   "code_sha256": "6663f3a29ddeb1c345d89e50dc3352f68586c0e7ee063406bfe2abe7a9b39444",
+   "metrics": {
+    "static": 22,
+    "code_bytes": 88,
+    "dynamic": 277,
+    "loads": 65,
+    "stores": 16,
+    "input_dependent": false,
+    "memory_accesses": 81
+   },
+   "proof": {
+    "verdict": "PROVED",
+    "seconds": 3.24
+   }
+  }
+ ],
+ "candidates": [
+  {
+   "id": "scalar",
+   "generator": "structured",
+   "technique": "full unrolling, load reuse, strength reduction",
+   "parent": null,
+   "elf_sha256": "87d36a7270dacbdffe6080509192a7ff4abe3a873cbf795f8b959cafd85fa1dd",
+   "code_sha256": "83decd789ec79a7a5533aafbc96b8aadfc6b5381d9ff2bf90f83eba96c331357",
+   "metrics": {
+    "static": 167,
+    "code_bytes": 668,
+    "dynamic": 167,
+    "loads": 20,
+    "stores": 16,
+    "input_dependent": false,
+    "memory_accesses": 36
+   },
+   "proof": {
+    "verdict": "PROVED",
+    "seconds": 4.8
+   },
+   "outcome": "verified, no improvement"
+  },
+  {
+   "id": "packed",
+   "generator": "structured",
+   "technique": "two samples per word",
+   "parent": null,
+   "elf_sha256": "c14bb001854e1720e47870a896b495637d95b6f034d8ee2108dc99d487ac292b",
+   "code_sha256": "95c4f63317eaa4027d7a4b1beae58ec81f32b97ac8cdda8ee7dedf5d8702f65e",
+   "metrics": {
+    "static": 120,
+    "code_bytes": 480,
+    "dynamic": 120,
+    "loads": 10,
+    "stores": 8,
+    "input_dependent": false,
+    "memory_accesses": 18
+   },
+   "proof": {
+    "verdict": "PROVED",
+    "seconds": 4.99
+   },
+   "outcome": "verified, superseded"
+  },
+  {
+   "id": "scalar_mul",
+   "generator": "structured",
+   "technique": "full unrolling, load reuse, multiplications",
+   "parent": null,
+   "code_sha256": "83decd789ec79a7a5533aafbc96b8aadfc6b5381d9ff2bf90f83eba96c331357",
+   "metrics": null,
+   "outcome": "duplicate",
+   "of": "scalar"
+  },
+  {
+   "id": "packed_mul",
+   "generator": "structured",
+   "technique": "two samples per word, multiplications",
+   "parent": null,
+   "code_sha256": "95c4f63317eaa4027d7a4b1beae58ec81f32b97ac8cdda8ee7dedf5d8702f65e",
+   "metrics": null,
+   "outcome": "duplicate",
+   "of": "packed"
+  },
+  {
+   "id": "cascade",
+   "generator": "structured",
+   "technique": "binomial weights as repeated neighbour sums",
+   "parent": null,
+   "elf_sha256": "f0be648bbba9863005f8bccb61294cd98dd8c52f621cc7ec91456d530eb8c6c0",
+   "code_sha256": "f8221693772a03ff5a2db4c5d63e29740c3d6230e7e8448d48e52a13093f381d",
+   "metrics": {
+    "static": 123,
+    "code_bytes": 492,
+    "dynamic": 123,
+    "loads": 20,
+    "stores": 16,
+    "input_dependent": false,
+    "memory_accesses": 36
+   },
+   "proof": {
+    "verdict": "PROVED",
+    "seconds": 4.28
+   },
+   "outcome": "verified, no improvement"
+  },
+  {
+   "id": "factored",
+   "generator": "structured",
+   "technique": "two samples per word, shared pair sums",
+   "parent": null,
+   "elf_sha256": "5cd531cf158598b13665e8997cf81f721118e5e903369db732b1276f6e4256f8",
+   "code_sha256": "c86b87df6d17ef3c5beacad9b60e0facf09ecd456f5eb10146ed26597a8d340f",
+   "metrics": {
+    "static": 102,
+    "code_bytes": 408,
+    "dynamic": 102,
+    "loads": 10,
+    "stores": 8,
+    "input_dependent": false,
+    "memory_accesses": 18
+   },
+   "proof": {
+    "verdict": "PROVED",
+    "seconds": 4.58
+   },
+   "outcome": "verified, superseded"
+  },
+  {
+   "id": "funnel",
+   "generator": "structured",
+   "technique": "two samples per word, shared pair sums, multiply-merged shift",
+   "parent": null,
+   "elf_sha256": "e7a79946fd323847fab44092e5320d3523d3ab9b618f1006f6749918a363c20a",
+   "code_sha256": "906f1753ed99f3fd40201ac05ff48d1ffda967516c6b935e4272d4b9d05a692f",
+   "metrics": {
+    "static": 96,
+    "code_bytes": 384,
+    "dynamic": 96,
+    "loads": 10,
+    "stores": 8,
+    "input_dependent": false,
+    "memory_accesses": 18
+   },
+   "proof": {
+    "verdict": "PROVED",
+    "seconds": 2.92
+   },
+   "outcome": "verified, kept"
+  },
+  {
+   "id": "cascade_gcc_O1",
+   "generator": "external source, recompiled",
+   "technique": "AI-written C: binomial weights as four stages of neighbour sums",
+   "parent": null,
+   "elf_sha256": "38569391fb8aaa4ff4ab1dc788230bc189c6b9a832064cf4b46e0aa23c39937f",
+   "code_sha256": "571126b78c97f2ff07c0955b7bc4ad3c7751c55e3a816244c3801182b5f8ce47",
+   "metrics": {
+    "static": 27,
+    "code_bytes": 108,
+    "dynamic": 237,
+    "loads": 20,
+    "stores": 16,
+    "input_dependent": false,
+    "memory_accesses": 36
+   },
+   "proof": {
+    "verdict": "PROVED",
+    "seconds": 3.91
+   },
+   "outcome": "verified, superseded"
+  },
+  {
+   "id": "cascade_gcc_O2",
+   "generator": "external source, recompiled",
+   "technique": "AI-written C: binomial weights as four stages of neighbour sums",
+   "parent": null,
+   "elf_sha256": "857753f078e689aa70883371a1e7193da0cb000fa80437322bdb59dea041f7f5",
+   "code_sha256": "e4c8c91ce200fcd575898c7bd20c3e49ac89b45fc09d850f7b42a71956923615",
+   "metrics": {
+    "static": 27,
+    "code_bytes": 108,
+    "dynamic": 237,
+    "loads": 20,
+    "stores": 16,
+    "input_dependent": false,
+    "memory_accesses": 36
+   },
+   "proof": {
+    "verdict": "PROVED",
+    "seconds": 3.74
+   },
+   "outcome": "verified, no improvement"
+  },
+  {
+   "id": "cascade_gcc_O3",
+   "generator": "external source, recompiled",
+   "technique": "AI-written C: binomial weights as four stages of neighbour sums",
+   "parent": null,
+   "elf_sha256": "e047cbcefc13df718f32b74f23172c817be77c575f82a01ab964b266598e6da0",
+   "code_sha256": "a6de4521b2ca19bcf261fcf67a5f1376ddeb50b62de6941acc10ea4967d62d47",
+   "metrics": {
+    "static": 137,
+    "code_bytes": 548,
+    "dynamic": 137,
+    "loads": 26,
+    "stores": 22,
+    "input_dependent": false,
+    "memory_accesses": 48
+   },
+   "proof": {
+    "verdict": "PROVED",
+    "seconds": 4.46
+   },
+   "outcome": "verified, no improvement"
+  },
+  {
+   "id": "cascade_gcc_Os",
+   "generator": "external source, recompiled",
+   "technique": "AI-written C: binomial weights as four stages of neighbour sums",
+   "parent": null,
+   "elf_sha256": "805562fa89e7e8933aa5d59eb2546694e3658b74438b77a535b2ce8f96b3ed42",
+   "code_sha256": "ccd6fec0d666856004f55ad1e57aa90c08ecae5378898390d7ce06748cc7f116",
+   "metrics": {
+    "static": 28,
+    "code_bytes": 112,
+    "dynamic": 253,
+    "loads": 20,
+    "stores": 16,
+    "input_dependent": false,
+    "memory_accesses": 36
+   },
+   "proof": {
+    "verdict": "PROVED",
+    "seconds": 3.81
+   },
+   "outcome": "verified, no improvement"
+  },
+  {
+   "id": "cascade_clang_O1",
+   "generator": "external source, recompiled",
+   "technique": "AI-written C: binomial weights as four stages of neighbour sums",
+   "parent": null,
+   "elf_sha256": "1971e15d5efcd534cd00cf4020bc7cdaf3fc7e03047377ee281102e5aa26466f",
+   "code_sha256": "21e9b430d1593c362b78f8fa6f7ad231176ad775568882a798333a66dabb34c8",
+   "metrics": {
+    "static": 27,
+    "code_bytes": 108,
+    "dynamic": 237,
+    "loads": 20,
+    "stores": 16,
+    "input_dependent": false,
+    "memory_accesses": 36
+   },
+   "proof": {
+    "verdict": "PROVED",
+    "seconds": 3.78
+   },
+   "outcome": "verified, no improvement"
+  },
+  {
+   "id": "cascade_clang_O2",
+   "generator": "external source, recompiled",
+   "technique": "AI-written C: binomial weights as four stages of neighbour sums",
+   "parent": null,
+   "code_sha256": "21e9b430d1593c362b78f8fa6f7ad231176ad775568882a798333a66dabb34c8",
+   "metrics": null,
+   "outcome": "duplicate",
+   "of": "cascade_clang_O1"
+  },
+  {
+   "id": "cascade_clang_O3",
+   "generator": "external source, recompiled",
+   "technique": "AI-written C: binomial weights as four stages of neighbour sums",
+   "parent": null,
+   "elf_sha256": "c4ff70d589031a32272130c72555ad88e08ba0070c0e277d4b031dcafb5e02a1",
+   "code_sha256": "847510af2287a3cff175ed15f5238e7d0eff5fe9a0b96db301086862e9eb744a",
+   "metrics": {
+    "static": 123,
+    "code_bytes": 492,
+    "dynamic": 123,
+    "loads": 20,
+    "stores": 16,
+    "input_dependent": false,
+    "memory_accesses": 36
+   },
+   "proof": {
+    "verdict": "PROVED",
+    "seconds": 4.33
+   },
+   "outcome": "verified, no improvement"
+  },
+  {
+   "id": "cascade_clang_Os",
+   "generator": "external source, recompiled",
+   "technique": "AI-written C: binomial weights as four stages of neighbour sums",
+   "parent": null,
+   "code_sha256": "21e9b430d1593c362b78f8fa6f7ad231176ad775568882a798333a66dabb34c8",
+   "metrics": null,
+   "outcome": "duplicate",
+   "of": "cascade_clang_O1"
+  },
+  {
+   "id": "loop",
+   "generator": "external",
+   "technique": "AI-written: packed loop, two outputs per iteration, one register copy",
+   "parent": null,
+   "elf_sha256": "c46620908e8383cd088d23ab378cfece9d1aa72389513fc77a0a1ea6b9c9838d",
+   "code_sha256": "41374ba9c87d2190aeed9689f8298ee2366af5ae236dcc2588e85de7d8319345",
+   "metrics": {
+    "static": 24,
+    "code_bytes": 96,
+    "dynamic": 129,
+    "loads": 10,
+    "stores": 8,
+    "input_dependent": false,
+    "memory_accesses": 18
+   },
+   "proof": {
+    "verdict": "PROVED",
+    "seconds": 3.78
+   },
+   "outcome": "verified, kept"
+  },
+  {
+   "id": "loop2",
+   "generator": "external",
+   "technique": "AI-written: packed loop unrolled twice, register roles alternate instead of copies",
+   "parent": null,
+   "elf_sha256": "af932857d73b5e0e4671c305026e7469e80bd6fbc3ccd74b0de562330dc3ca7e",
+   "code_sha256": "9bc5b239ae0aa73740b8619da08b3128bfc54f4e20512e16b134fee78943a4b8",
+   "metrics": {
+    "static": 34,
+    "code_bytes": 136,
+    "dynamic": 109,
+    "loads": 10,
+    "stores": 8,
+    "input_dependent": false,
+    "memory_accesses": 18
+   },
+   "proof": {
+    "verdict": "PROVED",
+    "seconds": 3.47
+   },
+   "outcome": "verified, kept"
+  },
+  {
+   "id": "nomask",
+   "generator": "external",
+   "technique": "AI-written and wrong: packed loop without the lane mask, so bits leak between outputs",
+   "parent": null,
+   "elf_sha256": "214c295a187b7c99179fdf060d9f6dc2be411020f988752124c02694cb9a228e",
+   "code_sha256": "4bdb9c5a001372bc62e8ff42c0bacc5917d278a94d99d5c0039c3d7ef816b53c",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "packed_gcc_O1",
+   "generator": "external source, recompiled",
+   "technique": "AI-written C: two 12-bit samples per word, two outputs per iteration",
+   "parent": null,
+   "elf_sha256": "549c4a6a37207f64330ffad92463d63fdc35176136087ca2ffd6fc7deda0605a",
+   "code_sha256": "c9d1edb7f4c07b5e5a41948ab2ef13f298a7d7c50a3a1b0dfb6104e839c47390",
+   "metrics": {
+    "static": 25,
+    "code_bytes": 100,
+    "dynamic": 144,
+    "loads": 10,
+    "stores": 8,
+    "input_dependent": false,
+    "memory_accesses": 18
+   },
+   "proof": {
+    "verdict": "PROVED",
+    "seconds": 4.02
+   },
+   "outcome": "verified, no improvement"
+  },
+  {
+   "id": "packed_gcc_O2",
+   "generator": "external source, recompiled",
+   "technique": "AI-written C: two 12-bit samples per word, two outputs per iteration",
+   "parent": null,
+   "elf_sha256": "179568b93b6064d221986f259dbe47e2da0bbedb345ac704ddccb530d7470504",
+   "code_sha256": "a4f27c87387b6a36d058c1c0725692821d3ba9cc4e033905f12497d0f8f7d10d",
+   "metrics": {
+    "static": 25,
+    "code_bytes": 100,
+    "dynamic": 144,
+    "loads": 10,
+    "stores": 8,
+    "input_dependent": false,
+    "memory_accesses": 18
+   },
+   "proof": {
+    "verdict": "PROVED",
+    "seconds": 3.94
+   },
+   "outcome": "verified, no improvement"
+  },
+  {
+   "id": "packed_gcc_O3",
+   "generator": "external source, recompiled",
+   "technique": "AI-written C: two 12-bit samples per word, two outputs per iteration",
+   "parent": null,
+   "elf_sha256": "5be2c3d68c4e3d750cf49210228458ffb8381cd77e8ed2161ff4d3e65cd00406",
+   "code_sha256": "f1ee39edff2a58d3d0d91f3683ba0b1a6e5a2413bc65aa01e3d79db1c4c8213b",
+   "metrics": {
+    "static": 130,
+    "code_bytes": 520,
+    "dynamic": 130,
+    "loads": 22,
+    "stores": 20,
+    "input_dependent": false,
+    "memory_accesses": 42
+   },
+   "proof": {
+    "verdict": "PROVED",
+    "seconds": 4.88
+   },
+   "outcome": "verified, no improvement"
+  },
+  {
+   "id": "packed_gcc_Os",
+   "generator": "external source, recompiled",
+   "technique": "AI-written C: two 12-bit samples per word, two outputs per iteration",
+   "parent": null,
+   "elf_sha256": "4ada40ab4d0f7ee12390b6f0eac955778aa442c90e88dc56b101c0d456d4abb7",
+   "code_sha256": "332dfe8f101e5c1185d06278b8c6e5a22f74a538700edb1dc65015c095f5e132",
+   "metrics": {
+    "static": 26,
+    "code_bytes": 104,
+    "dynamic": 152,
+    "loads": 10,
+    "stores": 8,
+    "input_dependent": false,
+    "memory_accesses": 18
+   },
+   "proof": {
+    "verdict": "PROVED",
+    "seconds": 3.93
+   },
+   "outcome": "verified, no improvement"
+  },
+  {
+   "id": "packed_clang_O1",
+   "generator": "external source, recompiled",
+   "technique": "AI-written C: two 12-bit samples per word, two outputs per iteration",
+   "parent": null,
+   "elf_sha256": "21c2151b65937ff53e128e06ec1d5cc974b22fd8063ddd69994b1091b5122fd5",
+   "code_sha256": "a6f2496df7df0caa0ebb4b1a6978e1330023f88d60ef858b034ab277f7a98e2a",
+   "metrics": {
+    "static": 25,
+    "code_bytes": 100,
+    "dynamic": 144,
+    "loads": 10,
+    "stores": 8,
+    "input_dependent": false,
+    "memory_accesses": 18
+   },
+   "proof": {
+    "verdict": "PROVED",
+    "seconds": 3.02
+   },
+   "outcome": "verified, no improvement"
+  },
+  {
+   "id": "packed_clang_O2",
+   "generator": "external source, recompiled",
+   "technique": "AI-written C: two 12-bit samples per word, two outputs per iteration",
+   "parent": null,
+   "elf_sha256": "c935ac5d7916d6e2e93c77dcf4658e413560ffd3bf1408f035512e6cd7db76ce",
+   "code_sha256": "5755ce4a89d12298cac12a7417f304bc5457982255447e55da18354725510df8",
+   "metrics": {
+    "static": 102,
+    "code_bytes": 408,
+    "dynamic": 102,
+    "loads": 10,
+    "stores": 8,
+    "input_dependent": false,
+    "memory_accesses": 18
+   },
+   "proof": {
+    "verdict": "PROVED",
+    "seconds": 3.44
+   },
+   "outcome": "verified, no improvement"
+  },
+  {
+   "id": "packed_clang_O3",
+   "generator": "external source, recompiled",
+   "technique": "AI-written C: two 12-bit samples per word, two outputs per iteration",
+   "parent": null,
+   "code_sha256": "5755ce4a89d12298cac12a7417f304bc5457982255447e55da18354725510df8",
+   "metrics": null,
+   "outcome": "duplicate",
+   "of": "packed_clang_O2"
+  },
+  {
+   "id": "packed_clang_Os",
+   "generator": "external source, recompiled",
+   "technique": "AI-written C: two 12-bit samples per word, two outputs per iteration",
+   "parent": null,
+   "code_sha256": "a6f2496df7df0caa0ebb4b1a6978e1330023f88d60ef858b034ab277f7a98e2a",
+   "metrics": null,
+   "outcome": "duplicate",
+   "of": "packed_clang_O1"
+  },
+  {
+   "id": "clang_O1_p0",
+   "generator": "peephole",
+   "technique": "delete 0 (addi)",
+   "parent": "clang_O1",
+   "elf_sha256": "ee9ee77ca93799987bbd33918a2aafe2d0ef92adc034e58b9240adb7f5e93b7e",
+   "code_sha256": "20f0d30ac53759a216e824097a2ac71f023e0c546039d0e127e12780ffacef80",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "access of 2 bytes at 0x7a089ca8"
+  },
+  {
+   "id": "clang_O1_p1",
+   "generator": "peephole",
+   "technique": "bypass 0 (addi) with a0",
+   "parent": "clang_O1",
+   "elf_sha256": "3d8a974e1da1d38a5337c92da283086882998178393c92335fd18e7bd0c3b75d",
+   "code_sha256": "0c367f5b6c45ec5919e8babd7d386f7bd1135ac7f5d2ce89b8b694de3f66d2d7",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "clang_O1_p2",
+   "generator": "peephole",
+   "technique": "delete 1 (addi)",
+   "parent": "clang_O1",
+   "elf_sha256": "c3c29f472b9052f6b602decdc660e733ed3f3854b47bb026ba34540907a8224b",
+   "code_sha256": "6437d150af7fd4864dff16a5503ee43256e4eea6a0435fac61aa93dc36dab413",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "byte 0x50 outside the outputs changed"
+  },
+  {
+   "id": "clang_O1_p3",
+   "generator": "peephole",
+   "technique": "bypass 1 (addi) with a1",
+   "parent": "clang_O1",
+   "elf_sha256": "351e49bf6c0bed1effe7254ca5cd0fe944c98e5996b2ab6d2cdf9afca9b37764",
+   "code_sha256": "ef9e3efc217e6b47f5882cca2fde83aeec11df6a46f93ad40033dd072d7a56ad",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "clang_O1_p4",
+   "generator": "peephole",
+   "technique": "delete 2 (addi)",
+   "parent": "clang_O1",
+   "elf_sha256": "881fd839652ae7a98b91223c4aa7f8cbce6033d0fb012f5a23288eb06bdf1f15",
+   "code_sha256": "8ce242f804006bf079988364a02a4733232cdcc8aa9f4e247d7974503ed8821c",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "clang_O1_p5",
+   "generator": "peephole",
+   "technique": "delete 3 (lhu)",
+   "parent": "clang_O1",
+   "elf_sha256": "e618638bbbd0b849809acbf34b9d6d42df099df7002c38a463155c4607c3f5aa",
+   "code_sha256": "5e19f1816f8d42db0f61fe5014b7704b289b98f3a462212b3d5f1e6ad5909676",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "clang_O1_p6",
+   "generator": "peephole",
+   "technique": "bypass 3 (lhu) with a3",
+   "parent": "clang_O1",
+   "elf_sha256": "41b7f79a90a0c5f23725d9fbe5e13f7bc1d6095067350a78ec6a7966e6cb599a",
+   "code_sha256": "f2d87a6156afd0fe218c4de4a041695b15a2ec83c43aa8b867efd2d517cdb21c",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "clang_O1_p7",
+   "generator": "peephole",
+   "technique": "delete 4 (lhu)",
+   "parent": "clang_O1",
+   "elf_sha256": "c592722d210c5efb552852231ac4e4e97c401031c30f9d9ea821f1c6109514a6",
+   "code_sha256": "e7748902b8ffa88962e6f19ab89a0bda3eeb3da627ee72b999f78e6c92b5e829",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "clang_O1_p8",
+   "generator": "peephole",
+   "technique": "bypass 4 (lhu) with a3",
+   "parent": "clang_O1",
+   "elf_sha256": "475d6476458d4a9353a6ce1232d755c888de1dbd3f9c2dcd48d94c917baae207",
+   "code_sha256": "48cbaf993b09be1d2825828d41567ad28678e0106767465caf10c81b8199da6f",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "clang_O1_p9",
+   "generator": "peephole",
+   "technique": "delete 5 (lhu)",
+   "parent": "clang_O1",
+   "elf_sha256": "5a5f79950df0d9c1d943df93e21506b2e7b0f7f023262f08a5573b3f2f3028b1",
+   "code_sha256": "2a2775e5f56e042814ddd9991fd91f0c25d280c6feba28b627c94225a0fc9f76",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "clang_O1_p10",
+   "generator": "peephole",
+   "technique": "bypass 5 (lhu) with a3",
+   "parent": "clang_O1",
+   "elf_sha256": "7efba2cd3632c6b2f3d7e3ddafbdeb9e0f98a079a26728741818417cc6932600",
+   "code_sha256": "ceb364f7d34b6423829180d6c659fd87e642452263c9edd20a29cd5a55026492",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "clang_O1_p11",
+   "generator": "peephole",
+   "technique": "delete 6 (lhu)",
+   "parent": "clang_O1",
+   "elf_sha256": "9231443ceeae0efb39307d055e3a77c3fe9c13045f25e335e68d810d211fa18f",
+   "code_sha256": "ba0bbc882a59bbbd11f4f5ebc8d40ea83633b428dc1c1dcc4fc7788539861354",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "clang_O1_p12",
+   "generator": "peephole",
+   "technique": "bypass 6 (lhu) with a3",
+   "parent": "clang_O1",
+   "elf_sha256": "abdb92da750efa5e9d40be5124ab83468a6aee2a09eda185c1a59931488fa864",
+   "code_sha256": "8724b414b471ca8c3a731091076ecdef5f1dd98db0947a8f1079a6b44563670d",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "clang_O1_p13",
+   "generator": "peephole",
+   "technique": "delete 7 (mul)",
+   "parent": "clang_O1",
+   "elf_sha256": "83f4dd987ba2ddd75f02b139e5465b149a0289256ead832f22d77fc26e9fb98e",
+   "code_sha256": "6bbf67e47faf9d1294cb893d79ce40766708e3d22e9312433d95448a9d9899af",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "clang_O1_p14",
+   "generator": "peephole",
+   "technique": "bypass 7 (mul) with a2",
+   "parent": "clang_O1",
+   "elf_sha256": "d2e3ef9ff536ae087086134370b8e79795b38f6603e4dd3f5f1f3e131b5d9628",
+   "code_sha256": "bef0b949c6aef8f3c6c2f2783f41830894c7b2d66e25deb27015b08e2a39594e",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "clang_O1_p15",
+   "generator": "peephole",
+   "technique": "delete 8 (lhu)",
+   "parent": "clang_O1",
+   "elf_sha256": "8a9fc078d1689c7ecd70f975ffd7f657b5d38445f458a1aec20c09e98311b326",
+   "code_sha256": "1a90ce22633e92d97d1cb4a7dd36adedb93e1768d9155d012871f31339739993",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "clang_O1_p16",
+   "generator": "peephole",
+   "technique": "bypass 8 (lhu) with a3",
+   "parent": "clang_O1",
+   "elf_sha256": "7e5069a3a3b1b8e9860a84c2bf70be9cac1eb72e5a0e61f954449a4e9bbbd6b4",
+   "code_sha256": "9a979d6a49c38c28d941814a81cc09acf00a1e1867bb841a219f209d3bcb9b26",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "clang_O1_p17",
+   "generator": "peephole",
+   "technique": "delete 9 (addi)",
+   "parent": "clang_O1",
+   "elf_sha256": "89427fe13054982d7c9a3d34d47a0b781d401158ca3030026d2d549d5dc26cae",
+   "code_sha256": "d186de80df425f5944b54ddd275b91c743bfd8b33f66987b39505604d1017d48",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "clang_O1_p18",
+   "generator": "peephole",
+   "technique": "delete 10 (add)",
+   "parent": "clang_O1",
+   "elf_sha256": "72ca3dec4b3b9000ef709464a44e2780791b690e24bdba200505920621b1c08c",
+   "code_sha256": "c33eae60a4ac5bd65a91e1b872388610e3079e9e5179c55840e55cd90526b7b5",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "clang_O1_p19",
+   "generator": "peephole",
+   "technique": "bypass 10 (add) with a7",
+   "parent": "clang_O1",
+   "elf_sha256": "7dab26bb64b69366f33d2b47005b78bdaf2cfdee36bbeb8509a6026e6b87d5c2",
+   "code_sha256": "ddf5cb669e6005c0fb9151fee514848d73638def7249587d3c8c128b1b42c017",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "clang_O1_p20",
+   "generator": "peephole",
+   "technique": "delete 11 (slli)",
+   "parent": "clang_O1",
+   "elf_sha256": "046608c1b4d092d8f5a310d1a1deb06436c3c45812bcdbbb4d53699041732707",
+   "code_sha256": "1c028168e6b93bfd2f52120d6024de19d91e5d20abb7d9d3f8a28f3b07eba018",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "clang_O1_p21",
+   "generator": "peephole",
+   "technique": "delete 12 (add)",
+   "parent": "clang_O1",
+   "elf_sha256": "5035d0d06634b14a277bd68f4dadee6be342e63f52e7552c0bcb585806644bb4",
+   "code_sha256": "62aca24b8383862d1e66eb1809c74c87740eb775d5d5f633985d18382fc3ea22",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "clang_O1_p22",
+   "generator": "peephole",
+   "technique": "bypass 12 (add) with t0",
+   "parent": "clang_O1",
+   "elf_sha256": "b395565752ddc70cf50dd8282bc75d16f309ef6ebed51ba32689730591ccc067",
+   "code_sha256": "9acadfaa861b68ea63d37f091088308b35897de6a0c706d231252b8739be1b46",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "clang_O1_p23",
+   "generator": "peephole",
+   "technique": "delete 13 (add)",
+   "parent": "clang_O1",
+   "elf_sha256": "cbe399f3454d494dc565a4eab50049d7b351563b7afd92a927bcc13ba161e1b0",
+   "code_sha256": "c18d0a9a50c3f9df4cbe1f50f8c367d9be92d3b7fbcacd8743506f9b2bb60ce6",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "clang_O1_p24",
+   "generator": "peephole",
+   "technique": "bypass 13 (add) with a5",
+   "parent": "clang_O1",
+   "elf_sha256": "ab361c73a92ed6b956223705229e4107f4e35f749d7f1774a0cd52a03649e064",
+   "code_sha256": "1698c14cd2dc8f358bade04b237e603c0db3f1bdd12932b298991b25c6337ce6",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "clang_O1_p25",
+   "generator": "peephole",
+   "technique": "delete 14 (add)",
+   "parent": "clang_O1",
+   "elf_sha256": "acc58e8c715cb09a90527d1bec2c188bdaa365af084db3d917d50cd2dbc16871",
+   "code_sha256": "dacd10024d2be698f6b4ca160b7434ac43adf0d7fd1e7933b5de616dfa3bb823",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "clang_O1_p26",
+   "generator": "peephole",
+   "technique": "bypass 14 (add) with a6",
+   "parent": "clang_O1",
+   "elf_sha256": "b94bb0b99d9f1b6fa97f0948be8bde88d53a26b16260c4bf8bc22e6fe9f6d282",
+   "code_sha256": "ff9b38217293f1ad07f10c2ba2aa2945454ad60130a7ccfa71abc0f8496a6554",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "clang_O1_p27",
+   "generator": "peephole",
+   "technique": "delete 15 (srli)",
+   "parent": "clang_O1",
+   "elf_sha256": "fa65cac3142122f776e152150ee2b14cacf26530d7d3fe80bf555442eb283975",
+   "code_sha256": "94cc14989e938c5db5cb91e3c938f5310cc0240395a93c89f1bc5c8772267322",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "clang_O1_p28",
+   "generator": "peephole",
+   "technique": "delete 16 (sh)",
+   "parent": "clang_O1",
+   "elf_sha256": "3de99b81c29c4fb261a6919b1c19eef0730300c1b8353f1ffb1b60ac7cfba1c6",
+   "code_sha256": "81d0dfdc5157ed333e0b5f771774b22ca01211d13efbe426996654834d1d0720",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "clang_O1_p29",
+   "generator": "peephole",
+   "technique": "delete 17 (addi)",
+   "parent": "clang_O1",
+   "elf_sha256": "022e2750fc1fbb3633ee58b83c6ab18e909e96e382094d5ab4a01715e1fdb5b5",
+   "code_sha256": "829f8e5166edfa426412384ce120441088eb87ee7f86d185132a041685012ea2",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "access of 2 bytes at 0x1000"
+  },
+  {
+   "id": "clang_O1_p30",
+   "generator": "peephole",
+   "technique": "delete 18 (bne)",
+   "parent": "clang_O1",
+   "elf_sha256": "5f4581feb2e2702da7e2909aee7f9aa69b2c97ff43a9be615782a39245bb8c81",
+   "code_sha256": "76b98de801582e0b65292c04c05b1391c19710ecb63bd8b51e22066b1fdfaa37",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "clang_Os_p0",
+   "generator": "peephole",
+   "technique": "delete 0 (lhu)",
+   "parent": "clang_Os",
+   "elf_sha256": "ca4c07bf84070c3cc0c37ffd680ac2a2a07c597f2108e5689e386585a46f52f2",
+   "code_sha256": "c85d8ae637b391e3abc51d38ffa94c01e4de5f6200bb7888cf0c2f80d2abc492",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "clang_Os_p1",
+   "generator": "peephole",
+   "technique": "bypass 0 (lhu) with a0",
+   "parent": "clang_Os",
+   "elf_sha256": "d0fc03694890be38c4d2a2c0bc671b0d47c1460e1d6402c8c622dc28c592b8e8",
+   "code_sha256": "af5d5d3dcf78f8c1af76e17327a36582230ed8b7641adf100e04644f6173760e",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "clang_Os_p2",
+   "generator": "peephole",
+   "technique": "delete 1 (addi)",
+   "parent": "clang_Os",
+   "elf_sha256": "dad8f769d384165ad118c230cae22c7e8243afa900cf56e5e4ab6ced4ea2dc4b",
+   "code_sha256": "1d3ff12ac4f5544d5b7c7f5396a5fa42323a889e3016f865e064463e292dd491",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "clang_Os_p3",
+   "generator": "peephole",
+   "technique": "delete 2 (addi)",
+   "parent": "clang_Os",
+   "elf_sha256": "316a399fbd3aa2e27d50480f7ac2624ea178d92a9c383856608e4bcbfdba190b",
+   "code_sha256": "083e793317994bc77af0077d5c9b70aaadede06f6c4babe8f8647a4f13e2fc49",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "access of 2 bytes at 0x1000"
+  },
+  {
+   "id": "clang_Os_p4",
+   "generator": "peephole",
+   "technique": "bypass 2 (addi) with a1",
+   "parent": "clang_Os",
+   "elf_sha256": "f83f899a350c54163edf1129582bb9eb6269584957513cafaf5a561ee91d73d0",
+   "code_sha256": "399e94b631b6e1298061cbcec000d0107b4217cb00ac0d90b2f0d54765bcb482",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "clang_Os_p5",
+   "generator": "peephole",
+   "technique": "delete 3 (addi)",
+   "parent": "clang_Os",
+   "elf_sha256": "2bb9ffb93e099386d699fbaa084df074253eeb7aac0b7452df58c49b1d749949",
+   "code_sha256": "4b1fd9cc6e842126d888907c1b11c4fffe3fcae03e7a47f15072f1890905c751",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "clang_Os_p6",
+   "generator": "peephole",
+   "technique": "delete 4 (slli)",
+   "parent": "clang_Os",
+   "elf_sha256": "2bfcb78c79e644509e2fd892404489bf758c5c3ca17e8f46a98e804a5a77927e",
+   "code_sha256": "cf3ca852f00ddbf9a9d5b465a13074bc663858811b51cdfc4a31d8fafef71106",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "clang_Os_p7",
+   "generator": "peephole",
+   "technique": "bypass 4 (slli) with a3",
+   "parent": "clang_Os",
+   "elf_sha256": "d93c2a96749b3e7c24bc46fd86cf57c91fe99cac915ea0cedb3f43618ebf32eb",
+   "code_sha256": "2c74bb85d7bb71998225842c67045b9d8ab90f23e342f65f6638a6d536ee2b78",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "clang_Os_p8",
+   "generator": "peephole",
+   "technique": "delete 5 (lhu)",
+   "parent": "clang_Os",
+   "elf_sha256": "f8ef4a5155ca157dfece5a3e762faf32d118fd24accbb5c4d4cc1a246ae95da0",
+   "code_sha256": "06271d74d98b24cc876269271e6c9792b2838c8f4a9ed735d5f803083cb27e59",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "clang_Os_p9",
+   "generator": "peephole",
+   "technique": "bypass 5 (lhu) with a0",
+   "parent": "clang_Os",
+   "elf_sha256": "cde03ca4d1bbc3fe6952923a88437e3191c4d91955d0fa96e0a654d69af8f635",
+   "code_sha256": "60493e4c1eea8df0c94148577a5f67d59b12bb9e9550fb35ab93bf1523214b11",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "clang_Os_p10",
+   "generator": "peephole",
+   "technique": "delete 6 (lhu)",
+   "parent": "clang_Os",
+   "elf_sha256": "0610e5d54f53ead0f68394d6f811ee9c75b68e09d6b1bdb5970e2c274eae5abc",
+   "code_sha256": "d6f134a3fc287048c985cd8df07b5cc8fb98ee52ace0a97d76566fbfb2bb9716",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "clang_Os_p11",
+   "generator": "peephole",
+   "technique": "bypass 6 (lhu) with a0",
+   "parent": "clang_Os",
+   "elf_sha256": "0fb55cc5e135e61cc6673b1b7c036402554623ae812c5951d1167c8f2cc2492a",
+   "code_sha256": "3aeae1203d99afde41c95a862f9276a3d71a31d2cf1b4ff885730dd5a25d8dde",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "clang_Os_p12",
+   "generator": "peephole",
+   "technique": "delete 7 (lhu)",
+   "parent": "clang_Os",
+   "elf_sha256": "831e2e0bcba5b63880dac4c7edf4289625075aba7efcf525f52193e22a64c0f3",
+   "code_sha256": "d06a2c614591700e328729927ae4eca19e60ba616381c119812786b1efe5d24f",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "clang_Os_p13",
+   "generator": "peephole",
+   "technique": "bypass 7 (lhu) with a0",
+   "parent": "clang_Os",
+   "elf_sha256": "f22fdd17bb2899f4807e9ce5c79fabd18295d9a7a252e65348123d399c9a1219",
+   "code_sha256": "d2b914ee03a59aa7544455c0675fb713919e132c5c64b7c0a968425c824a335c",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "clang_Os_p14",
+   "generator": "peephole",
+   "technique": "delete 8 (srli)",
+   "parent": "clang_Os",
+   "elf_sha256": "18177a12892b7781966fe60bb87e6440a21d44c2ef2fb43ea22f2ed5f890596a",
+   "code_sha256": "6aab95aed6cdc4d237e491b7e12af29777c5706920e7cc11e2d1eb3d1a05e18e",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "clang_Os_p15",
+   "generator": "peephole",
+   "technique": "delete 9 (lhu)",
+   "parent": "clang_Os",
+   "elf_sha256": "1c63e1cad1f9bde13910302faf3c409d0946cd7272f2d7c21fb7abb62c34e69e",
+   "code_sha256": "ff76470f176af4929b825c942cc084140e2154a1b19e61832b26d643e4959f03",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "clang_Os_p16",
+   "generator": "peephole",
+   "technique": "bypass 9 (lhu) with a0",
+   "parent": "clang_Os",
+   "elf_sha256": "89aee56e8e71b8475ee9c755edf65cb454481884929e1a030d9d747994e14619",
+   "code_sha256": "84accf7aaf1a1225f2f64961a46801a0260dbacebfaaf872bb5b10f2d43e4665",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "clang_Os_p17",
+   "generator": "peephole",
+   "technique": "delete 10 (mul)",
+   "parent": "clang_Os",
+   "elf_sha256": "9056c7537500cec73b95fddff96ba59a5805b5f187e013f9cbff1aed90645846",
+   "code_sha256": "10dd50b58ac8f8079907a4eb9c94e3c74220ec2fe3483636c4cdede3ec21ad31",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "clang_Os_p18",
+   "generator": "peephole",
+   "technique": "bypass 10 (mul) with a4",
+   "parent": "clang_Os",
+   "elf_sha256": "c69868c87c0b01a03c75f72346cdfdd512edaa55a862d9118cde52b2987a6834",
+   "code_sha256": "6113b094befba129d5d008b72216ba4682960d76eb6f11bad08460c83cae000d",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "clang_Os_p19",
+   "generator": "peephole",
+   "technique": "delete 11 (add)",
+   "parent": "clang_Os",
+   "elf_sha256": "59f41c4340f76742abc3d5718b05fea632f7a9f9a9defbd2df9434211c929dec",
+   "code_sha256": "6364d5ce6cbff3442d381362fd807d6d278f41ceffbeb61af117f2e4f9c7a7c3",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "clang_Os_p20",
+   "generator": "peephole",
+   "technique": "bypass 11 (add) with a3",
+   "parent": "clang_Os",
+   "elf_sha256": "e7bcc832b8b36b4b4d69af1c667c824e03b19462129dca2c8718ed7ad79e7f9b",
+   "code_sha256": "45b802c14792220c11c195e57daa349181b46e6d2718a6c76e50b7c4d1504faa",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "clang_Os_p21",
+   "generator": "peephole",
+   "technique": "delete 12 (slli)",
+   "parent": "clang_Os",
+   "elf_sha256": "e3381f5ea55b0669f4762cf937d3f33a57782dc9bbf6aab61c8ea744e3321a91",
+   "code_sha256": "e4d84e58afed4069db11ce798af52ff34bc9ea880b307b7afe05d41271b5f7bb",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "clang_Os_p22",
+   "generator": "peephole",
+   "technique": "delete 13 (add)",
+   "parent": "clang_Os",
+   "elf_sha256": "4981d3d4791f5f7293e14aaca22f77bb771de312ac4cc0725d2b674765c1ee64",
+   "code_sha256": "e21b804d5591a4130d0d9e7b27e574ba5fb4d3e511610515a5ad087390cbdcae",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "clang_Os_p23",
+   "generator": "peephole",
+   "technique": "bypass 13 (add) with t0",
+   "parent": "clang_Os",
+   "elf_sha256": "e73be112498a61316bdf4ef481c1b597c1b5cf6fe50708444ea3ece78312de41",
+   "code_sha256": "2c86133fad5cca08f2f31c14b4e2c5c03cca74cbdc78e4f8319e11dcc775d30b",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "clang_Os_p24",
+   "generator": "peephole",
+   "technique": "delete 14 (add)",
+   "parent": "clang_Os",
+   "elf_sha256": "4829f6167326b113a07913e0a486d1e8f20751c7677f054b276e11db603ec1bc",
+   "code_sha256": "b5008de43b805a86c2e2f3dc8b7abddf855a223a96f357ead8841efef7c1fe68",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "clang_Os_p25",
+   "generator": "peephole",
+   "technique": "bypass 14 (add) with a6",
+   "parent": "clang_Os",
+   "elf_sha256": "a30b77521bf7d5ae5b184ff9e0ec9b5f0bcfc714f848c4e1ceaf520f6e04dcf1",
+   "code_sha256": "f9d55861adedb398ca54d929698f547e93a58c89f0be05514faa77e1984315f8",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "clang_Os_p26",
+   "generator": "peephole",
+   "technique": "delete 15 (add)",
+   "parent": "clang_Os",
+   "elf_sha256": "a8c955c1da11d9bfdfbf87f93eaf9609e971501215bf6ef95b5b1be86bd64889",
+   "code_sha256": "be6069d7f74147af3d8a6e09ee390a31c5a6e5208a6a11db7d2ee9a49267f3a7",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "clang_Os_p27",
+   "generator": "peephole",
+   "technique": "bypass 15 (add) with a7",
+   "parent": "clang_Os",
+   "elf_sha256": "105034a0e08d2b6a96dec3496f1ee6e60473456a6004c837df20b0108685826c",
+   "code_sha256": "16cef3967959cc4401783ee03ac118195938b109b3c54253baec17b27b127596",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "clang_Os_p28",
+   "generator": "peephole",
+   "technique": "delete 16 (srli)",
+   "parent": "clang_Os",
+   "elf_sha256": "17ee288c7fcc9d93c672c28acdbfc12e59245470439fdbf3976b7cedf6d53cad",
+   "code_sha256": "00120ad85f823015fef1ab3a753b2de32835cb4620069e833cb0c8014387d97a",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "clang_Os_p29",
+   "generator": "peephole",
+   "technique": "delete 17 (sh)",
+   "parent": "clang_Os",
+   "elf_sha256": "26276b7fcd27c57c53fa8d09dbe0841971a21df1e86d69096293818ffc583922",
+   "code_sha256": "2918d1925a02daa5d7bc4f5d2a69f54ceab1d268d96b74d02f94ac416e664b12",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "clang_Os_p30",
+   "generator": "peephole",
+   "technique": "delete 18 (addi)",
+   "parent": "clang_Os",
+   "elf_sha256": "85b94b984ef687f7714cdb33346b52e703739064e1cac3c09c9ce70941ed6175",
+   "code_sha256": "0944dcd63d7932450ec1a48dea107daeeb7a8511ab7aa7fefd5c4f13dab0df43",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "access of 2 bytes at 0x1000"
+  },
+  {
+   "id": "clang_Os_p31",
+   "generator": "peephole",
+   "technique": "delete 19 (addi)",
+   "parent": "clang_Os",
+   "elf_sha256": "fff689ed344594e5134d3938f002b05cc1d58dd8fa6dd852de69c2d3644e5a28",
+   "code_sha256": "4e7f9e5dbe243c3010bca7b4dde5888d01da9d853107bc9cdf966bbf09d17bce",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "clang_Os_p32",
+   "generator": "peephole",
+   "technique": "delete 20 (bne)",
+   "parent": "clang_Os",
+   "elf_sha256": "3ab7bb1ffddff06f5f280e440369f60b5078db0ab69f6479b02f25a16590bad7",
+   "code_sha256": "c7dd053e3945981624bb6555ab435f22022565fe1b4e743ceb74b45d36535f94",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "loop_p0",
+   "generator": "peephole",
+   "technique": "delete 0 (lw)",
+   "parent": "loop",
+   "elf_sha256": "19207341862911f9fdf8e371882c316f53dd0dae6dadc758f04ab56c64f22ed9",
+   "code_sha256": "879ba7e882e412e02641647ee41c1de98f5f008ca77b09a80bec31f567a2a2fd",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "loop_p1",
+   "generator": "peephole",
+   "technique": "bypass 0 (lw) with a0",
+   "parent": "loop",
+   "elf_sha256": "54a17f00c9012838df513ec487dda546df331eb8d50dab8215cc8131cc01a0ec",
+   "code_sha256": "f1f9df45cdbccf4d95e519a0231241223b33f55b5fbab5b93d8b0e0a42ec835d",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "loop_p2",
+   "generator": "peephole",
+   "technique": "delete 1 (lw)",
+   "parent": "loop",
+   "elf_sha256": "4a53b1586e668e6ff1019238fca71523470088b06d44a5e0ab022434ea35ab67",
+   "code_sha256": "38c651760919ff6b870e5a1d0f629973aad9d5f5792d83f1cf45e4e0bf29cb6e",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "loop_p3",
+   "generator": "peephole",
+   "technique": "bypass 1 (lw) with a0",
+   "parent": "loop",
+   "elf_sha256": "6ff5aadc933d9603f098bc5110d6d0c4c03dbb996695227336af3a8c0a68fb98",
+   "code_sha256": "1ba5dedba5d83f85ef3bf37da9e6a4e1a983776f40f13ee122ecd1c73314da1d",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "loop_p4",
+   "generator": "peephole",
+   "technique": "delete 2 (lui)",
+   "parent": "loop",
+   "elf_sha256": "1133b13dd89fdb4e215be477efa886a1c728e36500c6d322242c8c65f1f953a9",
+   "code_sha256": "f7a66bd434aaebdf3ae49c4c09e5ed4950bda9d11cb5cc8d051f5fc5c8f6b276",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "loop_p5",
+   "generator": "peephole",
+   "technique": "delete 3 (addi)",
+   "parent": "loop",
+   "elf_sha256": "32dce64746765afcbd2159039958fb31a9dd11bdc3e7d4dc3504c1d18330749a",
+   "code_sha256": "d471144b5efef32e8b9878821b13bb44cdea258afaf8a38ec1beedeb65e8347d",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "loop_p6",
+   "generator": "peephole",
+   "technique": "delete 4 (lui)",
+   "parent": "loop",
+   "elf_sha256": "502dbfbe31941f00ffe6cc7b6fe8eb0e6f9fc0bf5a022b96a547da8da40fe355",
+   "code_sha256": "b090aac16e6444293d14453e711498294cb6e466c25d7f19a98eb9f7c2995bcb",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "loop_p7",
+   "generator": "peephole",
+   "technique": "delete 5 (addi)",
+   "parent": "loop",
+   "elf_sha256": "68bd77bf983307e9c512084ee168f6cf92bc7cdba703261d923555240fd5b24b",
+   "code_sha256": "4b816ecff80b23b4cf442fc75e30539a3bd4811b7ebe93d283e3d339487390a2",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "loop_p8",
+   "generator": "peephole",
+   "technique": "delete 6 (add)",
+   "parent": "loop",
+   "elf_sha256": "12c143dba90e690e27d93c1d00c655feaca8ab32fdf5ae561bd8bb75457fc8de",
+   "code_sha256": "f0e0173140ddbf010cefdd2c70e3cc5fe9b3803e99d7784cabcede93a69d662a",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "loop_p9",
+   "generator": "peephole",
+   "technique": "bypass 6 (add) with a3",
+   "parent": "loop",
+   "elf_sha256": "3be80a7a04fc8ff4bc2a44de69dd4b7d0ba72ddfea77bdfc64ce44c7660d62b2",
+   "code_sha256": "fdc58b1537bd93422b2d38d440a8baf45f925e528400b427cce1a6c78b210f73",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "loop_p10",
+   "generator": "peephole",
+   "technique": "delete 7 (addi)",
+   "parent": "loop",
+   "elf_sha256": "2ae4160e170fca53fe182f7471969581db6413a8b24d9408d2be7d5f4c1e58ff",
+   "code_sha256": "ffdbfed805b571ea13da60523bbed8b6ffd56c18a5600148e7976a3ba57c84ab",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "access of 4 bytes at 0x1000"
+  },
+  {
+   "id": "loop_p11",
+   "generator": "peephole",
+   "technique": "bypass 7 (addi) with a1",
+   "parent": "loop",
+   "elf_sha256": "1fce5b4d270b22f63ca5720aaef26a9ca2f9e8a565963ae17d0714ae8b4e2126",
+   "code_sha256": "7f9fc01877249a91dc961408afbc0e46cb14cc1d4bc7294a6b68754baa86d714",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "loop_p12",
+   "generator": "peephole",
+   "technique": "delete 8 (lw)",
+   "parent": "loop",
+   "elf_sha256": "3d7404944f722498e31f35fb12615d0d232cdf2ed402b394446ced48b7f68bdd",
+   "code_sha256": "d7374705d124638c2acd55b752c869bd88116ab9182ebeda1a662ac95417bebb",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "loop_p13",
+   "generator": "peephole",
+   "technique": "bypass 8 (lw) with a0",
+   "parent": "loop",
+   "elf_sha256": "f2dc0bfa270dc835a734c3fcff94712443d94c81f44b2c607903b69f63eb727c",
+   "code_sha256": "0eae02881f451fcb5089e834c29dd938a5967989ee15888ff2447f7c04a61307",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "loop_p14",
+   "generator": "peephole",
+   "technique": "coalesce 8 with the copy at 15",
+   "parent": "loop",
+   "elf_sha256": "c2ab569b3887a2876d9b56d3eaf0306fd0afbe9a3f897a0dcf3c80e0dcf4872e",
+   "code_sha256": "967fc63df440835d6041c13f6930993709580c478cf7d5edeb6f61ad733ee415",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "loop_p15",
+   "generator": "peephole",
+   "technique": "delete 9 (addi)",
+   "parent": "loop",
+   "elf_sha256": "ff43536b46ef4bc5445864b224115a91ac0a7cf33396dc481d24b6a689e917e4",
+   "code_sha256": "4e984f0ac277adfb74cfe3ae25cdf7794adc25492f3ece7805dfcb10529650da",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "loop_p16",
+   "generator": "peephole",
+   "technique": "delete 10 (srli)",
+   "parent": "loop",
+   "elf_sha256": "ea4f3ad74d4ea73570123778000baf846a628b8ce38af736dc11b57d278c6997",
+   "code_sha256": "c1a1774457206f828641a9b9b37c1d67d507fd16da135500f398ba82d15b5417",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "loop_p17",
+   "generator": "peephole",
+   "technique": "bypass 10 (srli) with a2",
+   "parent": "loop",
+   "elf_sha256": "4e2961802948b8bd4635b43628659f189d89a5d6c8ba165e96845f6ca1c02ea6",
+   "code_sha256": "11f378a06f204327afffa11976ee888b3ca2b81c86c58deb5969ed046d88375b",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "loop_p18",
+   "generator": "peephole",
+   "technique": "delete 11 (add)",
+   "parent": "loop",
+   "elf_sha256": "9db9da1555429b70f4c02529323a18b046f90b5be4d852bb5fdf0107c31b81c3",
+   "code_sha256": "7e6a726d6390dc30162826f7233f317355dfd1fcc148e26b4b7a4b9ed4079919",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "loop_p19",
+   "generator": "peephole",
+   "technique": "bypass 11 (add) with a3",
+   "parent": "loop",
+   "elf_sha256": "4c5d6474cfbeeb168c1403080f29ed9bb300a19f7306639fa457edc6b1cb108e",
+   "code_sha256": "0fdb802156223cec0c1620c595fee5a578315d508f08db5c56631fb9dfd0f4b0",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "loop_p20",
+   "generator": "peephole",
+   "technique": "delete 12 (slli)",
+   "parent": "loop",
+   "elf_sha256": "ded52e237afc27b0e44b13c29e3e2e749f1b6c8ef06c5710c84a07260270894a",
+   "code_sha256": "2d6a47e492af8fcc9fa5dd719745e0f780db38a2e6b845b9ad00da3f90f2bcd8",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "loop_p21",
+   "generator": "peephole",
+   "technique": "delete 13 (add)",
+   "parent": "loop",
+   "elf_sha256": "2b748a3935f8f2665738e13172d461999936b8babbfcf2f6af9d13c2b20b965e",
+   "code_sha256": "39daa80d7572c162bc99fa31871997b05e34128615a886c298f6e29e6eae0eee",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "loop_p22",
+   "generator": "peephole",
+   "technique": "bypass 13 (add) with a2",
+   "parent": "loop",
+   "elf_sha256": "ed1ac6b29411f82b56f0c6ef1431d46ee108a256c3b55838280d3dfa15a2d39e",
+   "code_sha256": "43845a48efef2474c2958e2d72ed2c74ea54aded1d65afc6289cdb3fbbf06c7e",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "loop_p23",
+   "generator": "peephole",
+   "technique": "delete 14 (add)",
+   "parent": "loop",
+   "elf_sha256": "fe8a4d283944e016f4b6add821eb829d0cd3d0aae225dc4d4cf33aa597bf06cc",
+   "code_sha256": "7d63cd91f200f0f4af2a2afab6ee44cba917342dcd584e7154593a3e4024e42b",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "loop_p24",
+   "generator": "peephole",
+   "technique": "bypass 14 (add) with a3",
+   "parent": "loop",
+   "elf_sha256": "534bf5bb9a4da764e8af006bf5b583d38e166965b5a6dca58a6df7944ea3be07",
+   "code_sha256": "57418eaab9c2b5150c9321fd8fc956d22340edb0ad04f950863ca753b843c767",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "loop_p25",
+   "generator": "peephole",
+   "technique": "bypass 14 (add) with a7",
+   "parent": "loop",
+   "elf_sha256": "32b4ffa42ee9595cb8a60af138a4d98260bfd587fd98fad8e5fdfe8cdbc7b9c0",
+   "code_sha256": "c947509bad3c20b07932768e08a4f6c1947e3b958d79285bffa56b15d9a594e2",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "loop_p26",
+   "generator": "peephole",
+   "technique": "delete 15 (addi)",
+   "parent": "loop",
+   "elf_sha256": "548270990e2bd9f99318ee9928bcbfc6aabdc9db6acb0ed86300d8fc26b37a0d",
+   "code_sha256": "b7f3baf9357301b75633afc10485ac33251040782cb3838ac84a502b194509af",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "loop_p27",
+   "generator": "peephole",
+   "technique": "bypass 15 (addi) with a7",
+   "parent": "loop",
+   "code_sha256": "b7f3baf9357301b75633afc10485ac33251040782cb3838ac84a502b194509af",
+   "metrics": null,
+   "outcome": "duplicate",
+   "of": "loop_p26"
+  },
+  {
+   "id": "loop_p28",
+   "generator": "peephole",
+   "technique": "delete 16 (mul)",
+   "parent": "loop",
+   "elf_sha256": "ddb5eda20329de4307228fe33bf3ff7fc228cf662fb7d1c71de7da2b08d095f8",
+   "code_sha256": "2fdb0ffd60b169ad83845ebc326fce3948279c69115e1dd9cc82c4964f73e2cf",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "loop_p29",
+   "generator": "peephole",
+   "technique": "bypass 16 (mul) with a2",
+   "parent": "loop",
+   "elf_sha256": "95c505299e0df6ec07fcb9056a37430442ea25e081e016b5bb4fd7886051506f",
+   "code_sha256": "64d17c0a3324b71133311dcd0558eecd0f68cb2e77b04f04d628f2e75fde9293",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "loop_p30",
+   "generator": "peephole",
+   "technique": "bypass 16 (mul) with a5",
+   "parent": "loop",
+   "elf_sha256": "079faa6f0c7fd775438d1190ba638ec5c98776b1ff8d465ad1cd61bb0bd12a7f",
+   "code_sha256": "b0226912b6040c9ff9b6726003867f9649db343eb73cfed53f5b4bc383957c75",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "loop_p31",
+   "generator": "peephole",
+   "technique": "delete 17 (add)",
+   "parent": "loop",
+   "elf_sha256": "1efbbf92981b007d47e864b1a1d4581fcaaa9d6f1e2a1031f500e1940c07c7af",
+   "code_sha256": "39eeabff5b14efb6e21f4ac5910f57fd5ea34e957a8d0b6045718417193b5f32",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "loop_p32",
+   "generator": "peephole",
+   "technique": "bypass 17 (add) with t1",
+   "parent": "loop",
+   "elf_sha256": "b8999e3cb91b8274110510feb171c006c00a020f9bf00e1a884af353b6d779c1",
+   "code_sha256": "de0e5b4c44c3a8b57b1f1cb0f1618a92f1954009551c3401ff4e584271b2e1c5",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "loop_p33",
+   "generator": "peephole",
+   "technique": "delete 18 (srli)",
+   "parent": "loop",
+   "elf_sha256": "09dc9e96810c55a805f4ebe9b7a0819ee0c5122fa2459690d323a7035db7e699",
+   "code_sha256": "da32cd35d8c6dc1baf2085acdc264be53d294ac1351d698cff5e5ca5193bb603",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "loop_p34",
+   "generator": "peephole",
+   "technique": "delete 19 (and)",
+   "parent": "loop",
+   "elf_sha256": "2b5d0d6510039939ac55ab562d65005f2027a15a65e8dfc4565e01eeb9dad663",
+   "code_sha256": "c3561bdae34ff6cb99f62481a632b8162add0a35069b64200ca83a6ad59a36ed",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "loop_p35",
+   "generator": "peephole",
+   "technique": "bypass 19 (and) with a4",
+   "parent": "loop",
+   "elf_sha256": "431b644fe5a400e76d68a1c8fe4f30b0db879efea9428d5a3b1df16e7ce2eed4",
+   "code_sha256": "03c69e43cae30921923cbfd31718f04fa8b47b48c8811078592385c718ebd483",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "loop_p36",
+   "generator": "peephole",
+   "technique": "delete 20 (sw)",
+   "parent": "loop",
+   "elf_sha256": "79efdbd628b00ed366d2f5eee96c181585d03565471aff666f44f9820860a7bf",
+   "code_sha256": "1e560f5b0714c4438aa5fbe47c858d3632da48501e9d0f858881cbc458da0c29",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "loop_p37",
+   "generator": "peephole",
+   "technique": "delete 21 (addi)",
+   "parent": "loop",
+   "elf_sha256": "d58e918f436b5a1dd7b86c490e4bdd680b5e51a1f60a447d3a8f168a3f3d406a",
+   "code_sha256": "cb99dff3c46cd68784429b8b6cc0b266b9d161bd02a891cd30f158f6b3c854d8",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "access of 4 bytes at 0x1000"
+  },
+  {
+   "id": "loop_p38",
+   "generator": "peephole",
+   "technique": "delete 22 (bne)",
+   "parent": "loop",
+   "elf_sha256": "3b457fd62a63dbe920cd22e2603e7d29dd8620f1c4e1045cb6a65c8fa553b313",
+   "code_sha256": "e37598cf4b71574196efb82896966497ec8df24200230eb3c5ca4775eaa1e6ef",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "loop2_p0",
+   "generator": "peephole",
+   "technique": "delete 0 (lw)",
+   "parent": "loop2",
+   "elf_sha256": "bc29296a63182547ad2d91c7a5fbff79cc2afe3e3fb9bdbe748f19f99d3281e4",
+   "code_sha256": "8414529a45b7dbcc849a164c5d867080222f5dc8802cde5edc3c320666824e32",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "loop2_p1",
+   "generator": "peephole",
+   "technique": "bypass 0 (lw) with a0",
+   "parent": "loop2",
+   "elf_sha256": "21f8c976537385efbdf4522a6a39e3cab8d6fc2dcf7b911c4701fb5b33e98da0",
+   "code_sha256": "118063d3fe9bc1bfabb849e059cd559aba6378ca0e2894536a02d7058f6641b2",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "loop2_p2",
+   "generator": "peephole",
+   "technique": "delete 1 (lw)",
+   "parent": "loop2",
+   "elf_sha256": "1950e0d6417a5535d7192c96d336f868341c5ac73b5f5fcd683b1a05dc09171d",
+   "code_sha256": "bf6842929c9b8d06470e6c40863d555be1ad63cd99ad37f8f98d811acdc20549",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "loop2_p3",
+   "generator": "peephole",
+   "technique": "bypass 1 (lw) with a0",
+   "parent": "loop2",
+   "elf_sha256": "ba506be188ead7a512002fe770c9e126d517e3275e6abead4af233af5ffd77e8",
+   "code_sha256": "d7f162dd827a3928d357db771a27dcfe94ddc879db08868bfaff0a07f62cccbe",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "loop2_p4",
+   "generator": "peephole",
+   "technique": "delete 2 (lui)",
+   "parent": "loop2",
+   "elf_sha256": "284bad54b9caa12979bcfe01cd058f77b0816e155e6f12a7b541dc3ad8665065",
+   "code_sha256": "b4754bd0f0e2b651b8b29d2134e9bf4abc78f62c775717fa3fc5494af354e326",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "loop2_p5",
+   "generator": "peephole",
+   "technique": "delete 3 (addi)",
+   "parent": "loop2",
+   "elf_sha256": "7df02286a507a2c90327e95d0bb71f94f6d4d3ff8120c948202db2d54844c1a7",
+   "code_sha256": "a79c718b4fccb1159f446038678c87bb64c32d24ccfdedc487b5b02cae179a8a",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "loop2_p6",
+   "generator": "peephole",
+   "technique": "delete 4 (lui)",
+   "parent": "loop2",
+   "elf_sha256": "8288c3d279582feebf92adefb99165d4932cb781cbbe6ce77b6dcd24a0c835ea",
+   "code_sha256": "0a84f8b9739665fc2559c0cf362fdab9983df62f97c900d18daaf0d32c9f3e0d",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "loop2_p7",
+   "generator": "peephole",
+   "technique": "delete 5 (addi)",
+   "parent": "loop2",
+   "elf_sha256": "e8931520889a3ee0702316869671f00d33a4c662e733f08028e8f98c4250b6bc",
+   "code_sha256": "ef9ec637d8d0397db82ad302916d5136f7eb841639c7992b76db43d681558eb1",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "loop2_p8",
+   "generator": "peephole",
+   "technique": "delete 6 (add)",
+   "parent": "loop2",
+   "elf_sha256": "d2406276144b0eda299c92ecf8aac1bd312215f0ab7990dba14d0a36a4110fef",
+   "code_sha256": "6e320e0e6e5e709afd3dcba3145a410ad619150869c7a4d4c994ebdb7590c102",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "loop2_p9",
+   "generator": "peephole",
+   "technique": "bypass 6 (add) with a3",
+   "parent": "loop2",
+   "elf_sha256": "25de0ea945d94396959120340d10717f62ac348f01d1b97fe6271f7e2f27aa08",
+   "code_sha256": "370684f216a878d21097d775efcf52c5e971fed8cb3848c7fdbdbc0d6dafbfb7",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "loop2_p10",
+   "generator": "peephole",
+   "technique": "delete 7 (addi)",
+   "parent": "loop2",
+   "elf_sha256": "f56a1c5ce0cf2fe056ba0e8c0d344c2f2948f84a2d1bdb4e9e27a397e0ad3e07",
+   "code_sha256": "072f5fb55503572f544f765a0187a9fbc0019287120a8910c6bda8fd6260e106",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "access of 4 bytes at 0x1000"
+  },
+  {
+   "id": "loop2_p11",
+   "generator": "peephole",
+   "technique": "bypass 7 (addi) with a1",
+   "parent": "loop2",
+   "elf_sha256": "0b8e7213a0f8b0d704fc4cc22ba7ad94fa396accd8b3069f1dee7810b0a1f37f",
+   "code_sha256": "d92ad5a1ea2132da8d7e00c789fa4001bd8ba56ca67aaaffc9520cd3cb2399c6",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "loop2_p12",
+   "generator": "peephole",
+   "technique": "delete 8 (lw)",
+   "parent": "loop2",
+   "elf_sha256": "e40e114126f524c32aaf898c0d39c9773c7cf30d61e3bd9802d211e04be41e07",
+   "code_sha256": "9a7aa498c5d15a23f781bde99ab6b4c6d7830bd1633339fb526702c2f6479b22",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "loop2_p13",
+   "generator": "peephole",
+   "technique": "bypass 8 (lw) with a0",
+   "parent": "loop2",
+   "elf_sha256": "564d8a80a682c97289488077bc7e876b2f844781c2417ce927b0e67e97615139",
+   "code_sha256": "82916b14f1e8103a30850c0a79fa61e44605c72096a5d3576d03eb78050cd569",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "loop2_p14",
+   "generator": "peephole",
+   "technique": "delete 9 (srli)",
+   "parent": "loop2",
+   "elf_sha256": "a6aface94ad808693c2170b94b1ec552bae05ed7e680c176e4e29f6ae636aab2",
+   "code_sha256": "1e2592f3f5492c27304d5a2cd10d6f9b8bd1dcb92b5ac4debc834d0bd7e66a30",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "loop2_p15",
+   "generator": "peephole",
+   "technique": "bypass 9 (srli) with a2",
+   "parent": "loop2",
+   "elf_sha256": "a196ed5b64b456d0be3f170151f5fc0c973b06afa38ef5d47e4cd0c3835f58be",
+   "code_sha256": "58ce0fc9c122c374c19c4470362bdc1ebf3b41765376d1bb3a6ccbd404b7a731",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "loop2_p16",
+   "generator": "peephole",
+   "technique": "delete 10 (add)",
+   "parent": "loop2",
+   "elf_sha256": "44a3eb8d310e9b58a02cc0145a7c6dd875d0ba8a513c45aeac47ddc9b49da4ab",
+   "code_sha256": "97a00bd3712708e07acccc7452c977d877b6ce80eb519c35b852726e77f90f39",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "loop2_p17",
+   "generator": "peephole",
+   "technique": "bypass 10 (add) with a3",
+   "parent": "loop2",
+   "elf_sha256": "fa62e62e5142d4cbd3b8db9f09d38c3761d4372f0709ca297a1857c7fb85a108",
+   "code_sha256": "966f3b7d54760a39658f6e3056a9c72e6421b69201e2c733ea8352035bbd99f1",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "loop2_p18",
+   "generator": "peephole",
+   "technique": "delete 11 (slli)",
+   "parent": "loop2",
+   "elf_sha256": "06702903597fb15433ac8e8aa7d2eb87e652edea6be7bd22aac013e90d5ef8a8",
+   "code_sha256": "c6edb70ff056e913c1761d7a02a68248f907401796274a6497262ea910d5c849",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "loop2_p19",
+   "generator": "peephole",
+   "technique": "delete 12 (add)",
+   "parent": "loop2",
+   "elf_sha256": "fda37c29522674706f8228d232a2903ac4b3a0714c24110174506d52e8bc4894",
+   "code_sha256": "eafd2346c42b4e93e7a72382b612b81119b99676320dddc42b4126c30af5e0fe",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "loop2_p20",
+   "generator": "peephole",
+   "technique": "bypass 12 (add) with a2",
+   "parent": "loop2",
+   "elf_sha256": "705063d224b58d451ec9dd24b997603feb5df6565ae56674dcad5d13f9de0a65",
+   "code_sha256": "0c308aa4c4f1759e1f68a1199f63d24a8bd6b10b9c097aa02010056b20a8c87c",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "loop2_p21",
+   "generator": "peephole",
+   "technique": "delete 13 (add)",
+   "parent": "loop2",
+   "elf_sha256": "35263fab0ab77a62bc4ff5de4ceee3c75ec2b8824bf0d5e251d35244b5af00fa",
+   "code_sha256": "5f694f0e88ad38daa25f9b19446802ef404808418f61aafbba970b079bf4aea2",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "loop2_p22",
+   "generator": "peephole",
+   "technique": "bypass 13 (add) with a3",
+   "parent": "loop2",
+   "elf_sha256": "69e12cb81849cc6943dbb05f3b2a1986f9adc84bbb7157e2faa5d72562fc547b",
+   "code_sha256": "6ce4afce7d3490423256ecf94655e2cf89bbe62cbbd0ed90e6118dfc0d7c5b87",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "loop2_p23",
+   "generator": "peephole",
+   "technique": "bypass 13 (add) with a7",
+   "parent": "loop2",
+   "elf_sha256": "2bafe49dfd2a8c06e3214a10aed162cff4f3d6f8aa82454385206780ef570851",
+   "code_sha256": "040041739682b3c47d3346293a3dcd119ea58639df6d7ba11256e5f4ec9fee64",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "loop2_p24",
+   "generator": "peephole",
+   "technique": "delete 14 (mul)",
+   "parent": "loop2",
+   "elf_sha256": "45d2192745a0cd56114139c995ba2a960d92af5b2407eb3ac36a96c58fa967af",
+   "code_sha256": "71e39b5692c225a3ca45adcfa7868040d5cb318da8780ee84fd8072ec55586a9",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "loop2_p25",
+   "generator": "peephole",
+   "technique": "bypass 14 (mul) with a2",
+   "parent": "loop2",
+   "elf_sha256": "f35314eb1be29b8c69c9e37b9ad9d1b01d3149b8d7fcb65816fb5b39d46f6a32",
+   "code_sha256": "72af5306c163ea847f77ef16ac64ee099e2a81b6289f42afd28796d8094c75f7",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "loop2_p26",
+   "generator": "peephole",
+   "technique": "bypass 14 (mul) with a5",
+   "parent": "loop2",
+   "elf_sha256": "4801d43cbe2f73839ec88351aaa648f2016c5ae74a3ddfd220fe6a001112bcbf",
+   "code_sha256": "d8067c003c656268a1068e6aba2de71ee8f2435f8a2c906c4282fede3ad16653",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "loop2_p27",
+   "generator": "peephole",
+   "technique": "delete 15 (add)",
+   "parent": "loop2",
+   "elf_sha256": "6b18fffc69e3c1cf1a155ce86c7a517b4ed8175c9666924939bebdcb500884d9",
+   "code_sha256": "08ee83856a8fc8699e822898cbab83157138d74e6475dc38cc5fa342c04f377e",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "loop2_p28",
+   "generator": "peephole",
+   "technique": "bypass 15 (add) with t1",
+   "parent": "loop2",
+   "elf_sha256": "61660c7a42a4846f2d5c99f7246554f522b901c5fa3c5e4bca63fdaeef8dcc61",
+   "code_sha256": "cca52fa9ecc034cc1c076d487b6da57304594d5cca34acacbbd64e82708e424d",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "loop2_p29",
+   "generator": "peephole",
+   "technique": "delete 16 (srli)",
+   "parent": "loop2",
+   "elf_sha256": "cf7f55bad602df438b692e17b54b1f981d0a1aa815b741eac3118e82ca3f93ff",
+   "code_sha256": "0cca1a3e7370c06ed707ed2a7d0fcb18cf9d34db599495648175589a4b79072a",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "loop2_p30",
+   "generator": "peephole",
+   "technique": "delete 17 (and)",
+   "parent": "loop2",
+   "elf_sha256": "bfedc71c60855d7db19d9eff8c07a4829170d381246d5950c8e2608db1a70f34",
+   "code_sha256": "1ee53268c97691f93b12c23953db30bf22e06a1cfb7ab44972f3c6b5afaf68ed",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "loop2_p31",
+   "generator": "peephole",
+   "technique": "bypass 17 (and) with a4",
+   "parent": "loop2",
+   "elf_sha256": "9a478e928446b0c9300de136c800acd6e864ff9eb69cc41e98240125151911a8",
+   "code_sha256": "00a8e3b37e60d25cec77995da0da30ab3b2616d055b501a37323485a46fccffe",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "loop2_p32",
+   "generator": "peephole",
+   "technique": "delete 18 (sw)",
+   "parent": "loop2",
+   "elf_sha256": "30bf9ddb1c74b78b03a1e2179f447947d906a8df82827adad6ce9de87730d995",
+   "code_sha256": "9e64d5d9340e768b3a86effcd13cb3eed4e0fe29e389638c7eed39a820c589aa",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "loop2_p33",
+   "generator": "peephole",
+   "technique": "delete 19 (lw)",
+   "parent": "loop2",
+   "elf_sha256": "33270a28392fe73193caea80b57788396c7deebc674a6e94097cbc631246e955",
+   "code_sha256": "1f087706c23225a0569ba785918c6cef8e415713145ccddbc6ccaf2305128abc",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "loop2_p34",
+   "generator": "peephole",
+   "technique": "bypass 19 (lw) with a0",
+   "parent": "loop2",
+   "elf_sha256": "ab6a9ba713d3126e6c9dfeb0e746a9f4da4bb8ff9314d548d093edcdae5b0820",
+   "code_sha256": "e96c2871f7f1c643a29c1cdbf022747ba18552775df7955aa014ffb395a08cda",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "loop2_p35",
+   "generator": "peephole",
+   "technique": "delete 20 (addi)",
+   "parent": "loop2",
+   "elf_sha256": "262bc1d6f8904272490bb1d0f1e025e55f536ec86c65ff507274d7ef8e8ba87e",
+   "code_sha256": "5d66cd946fc63e9575caef0a315cab8feb34996eb1105fe80107892193dfefd4",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "loop2_p36",
+   "generator": "peephole",
+   "technique": "delete 21 (srli)",
+   "parent": "loop2",
+   "elf_sha256": "f57b55f8a35c17468b30e0fc14c8ba085787e30a2de801d8a46438559dea4719",
+   "code_sha256": "3d3c2eff57718fa52a3357706fcfac9314c68d9b0371c1d2fd8822a5d4e1ccab",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "loop2_p37",
+   "generator": "peephole",
+   "technique": "bypass 21 (srli) with a2",
+   "parent": "loop2",
+   "elf_sha256": "b6f3511c2e92ee81a80dc225cf0708a539bb7eb659fa8550d85abfe49f897586",
+   "code_sha256": "34b508968d66c391e199a13f55fca758073c3a4d8862416c055790d1bbcc41d1",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "loop2_p38",
+   "generator": "peephole",
+   "technique": "delete 22 (add)",
+   "parent": "loop2",
+   "elf_sha256": "29c4bbe583a0fc174737b32b300b818f433bdc9b4daea9d1dab7e041e880b2d3",
+   "code_sha256": "428efa5fafdfce10b1437920f58b06899c294b449d8d763764effbc081e8dc2a",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "loop2_p39",
+   "generator": "peephole",
+   "technique": "bypass 22 (add) with a7",
+   "parent": "loop2",
+   "elf_sha256": "1cb87d7db7d0929278ee0c286aa80d9bd53030498670c14ac0d6caaa2925ecda",
+   "code_sha256": "76ea5627d3d83f7d1eb005b8f8fb17fc1a0d5d1628fc875f265e00b824ecc88a",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "loop2_p40",
+   "generator": "peephole",
+   "technique": "delete 23 (slli)",
+   "parent": "loop2",
+   "elf_sha256": "29912714786263e3be5d7ad7c6ac3f26fbe19340800fbd22dc5045a41be6696a",
+   "code_sha256": "ea4eda12ec7ec7bc315250c500eceaa026de94b6f32bbaefdcd36d093089924e",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "loop2_p41",
+   "generator": "peephole",
+   "technique": "delete 24 (add)",
+   "parent": "loop2",
+   "elf_sha256": "87d589aa750894f321e945ed6a9a2e98ba260eaa49f3c4c4650e13641b269f26",
+   "code_sha256": "c7cfbaa9279e9d1ebb8405f7f7b14c9a5111b89cf92d49c449ff45119f71699e",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "loop2_p42",
+   "generator": "peephole",
+   "technique": "bypass 24 (add) with a2",
+   "parent": "loop2",
+   "elf_sha256": "bcd78f0ce598fa02d6c86b7f80c41e734492310f1ede6fd68464c759edbcf8ba",
+   "code_sha256": "7208593515aa59a89a38f34b00ec1e5ea2cc0147c7cf06bbdefe9d7e8ba80215",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "loop2_p43",
+   "generator": "peephole",
+   "technique": "delete 25 (add)",
+   "parent": "loop2",
+   "elf_sha256": "2e2d118ffdb0c3b16da65552a644c2b963a7eb6fe83534e295ec891351656f23",
+   "code_sha256": "e30db63f49b081d6f26f855f205bad8cd4188567787768c2aecec8e1465685e1",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "loop2_p44",
+   "generator": "peephole",
+   "technique": "bypass 25 (add) with a7",
+   "parent": "loop2",
+   "elf_sha256": "a98d395d4483dc4aa5fa53652f881e10d37e00dd8da52c70f967a614a2eee870",
+   "code_sha256": "4b668a12bb1ce7500eeeb01ba4d0b4768dacd9314ff5d7a6963a904b99c8d4b1",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "loop2_p45",
+   "generator": "peephole",
+   "technique": "bypass 25 (add) with a3",
+   "parent": "loop2",
+   "elf_sha256": "95694cf669ffa12ae040e53d903b8a0022e567b0e2c2a4e922754be05effba2c",
+   "code_sha256": "0b9d76fbc3762ea430178be641333a8b29d3e8024669cdd1e4377a49a460d4f4",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "loop2_p46",
+   "generator": "peephole",
+   "technique": "delete 26 (mul)",
+   "parent": "loop2",
+   "elf_sha256": "34d676b8f8ddff90d66e007154a893c5edc0adfdb7c9552d41402f26e20d97b8",
+   "code_sha256": "eea5efb97eae35c48543690e708a87a2e2a661b13a323c25c233694cb452895f",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "loop2_p47",
+   "generator": "peephole",
+   "technique": "bypass 26 (mul) with a2",
+   "parent": "loop2",
+   "elf_sha256": "6c2dcaa436002665d5d78c7d5360a9d20b26d4dbc1b74d800a7336e8925bd9c9",
+   "code_sha256": "61077df909c90ff9d39bf0830f5859488864e077c2a89ef018ab60db230bd184",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "loop2_p48",
+   "generator": "peephole",
+   "technique": "bypass 26 (mul) with a5",
+   "parent": "loop2",
+   "elf_sha256": "1dd1c4b0afd291caae1e03412f82c65d5007efa5a66245bc2edb2f5082c3d9d8",
+   "code_sha256": "24d2be9f8f6058bc5f3676b316e9db1991012379e28ecde2856e61560fba52af",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "loop2_p49",
+   "generator": "peephole",
+   "technique": "delete 27 (add)",
+   "parent": "loop2",
+   "elf_sha256": "8e648d74efc78337d1326ba879747d729da988ff842f4488df5699477eb1420c",
+   "code_sha256": "9ee834fd1af5371ace46d73ecdd892e8eeb926b3b304b5039e9f8f8e4a662c99",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "loop2_p50",
+   "generator": "peephole",
+   "technique": "bypass 27 (add) with t1",
+   "parent": "loop2",
+   "elf_sha256": "2695d44cd0ad2de46993e69d94ceced88d646f3141424be9d0c25b309fde36fc",
+   "code_sha256": "15177882023dc2112254c32bb46f239252e96ebea4b50353f19d442dc64fc305",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "loop2_p51",
+   "generator": "peephole",
+   "technique": "delete 28 (srli)",
+   "parent": "loop2",
+   "elf_sha256": "1806861221df3060a74b20618706f501567aee6ebc051b517211b00de64167e2",
+   "code_sha256": "120e97d9e93d2d11f7ed846b8b81fadd537af2fc9570383100ad3018e1d568b7",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "loop2_p52",
+   "generator": "peephole",
+   "technique": "delete 29 (and)",
+   "parent": "loop2",
+   "elf_sha256": "350799f683143dd9c3f398a562cc97598d2c08cc6f2e6c94d58ab948befe64c5",
+   "code_sha256": "e2c8241553911b808b7b581bfe5ae0ed94d5cc7f248af866c4571210dd79a4c5",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "loop2_p53",
+   "generator": "peephole",
+   "technique": "bypass 29 (and) with a4",
+   "parent": "loop2",
+   "elf_sha256": "bbb16383138e965e374fecac7826a909e65ef4599384733d74a28f60ed544404",
+   "code_sha256": "674def3050763c20041b3a9a8322099a4c64b057520f03a9493b850981ee417f",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "loop2_p54",
+   "generator": "peephole",
+   "technique": "delete 30 (sw)",
+   "parent": "loop2",
+   "elf_sha256": "3fbc6dcaeac2c1c9ee1c0b21579b2e487bd415f436f34dc13e9f92bee6675f82",
+   "code_sha256": "7240c86af3a0b725e95f2c91f06a90e578c30ecf8f438effd12a87a85923a5cc",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "loop2_p55",
+   "generator": "peephole",
+   "technique": "delete 31 (addi)",
+   "parent": "loop2",
+   "elf_sha256": "4436c7df52b5029b3704c2438db96181eb672085b497a70fd8f7640a53e6f235",
+   "code_sha256": "5b735e5d8809575e91c416c57d45186db3f420a14fa0829453e6c221783ae952",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "access of 4 bytes at 0x1000"
+  },
+  {
+   "id": "loop2_p56",
+   "generator": "peephole",
+   "technique": "delete 32 (bne)",
+   "parent": "loop2",
+   "elf_sha256": "1cbe8a0a8fe48316458b3b00a5d01c61631288eba36ae56e9a1ea68821da6b8a",
+   "code_sha256": "f7aeab154caffbc654368fbcbde8bf0b4a2769ccaec976c0bfa059a0dd6f9c92",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "gcc_O1_p0",
+   "generator": "peephole",
+   "technique": "delete 0 (addi)",
+   "parent": "gcc_O1",
+   "elf_sha256": "35afe89a49cf14f4e05d0423e69abbd28a88d77ddbeee19e42a7a13ae0313cc7",
+   "code_sha256": "bc421caa2887e9e215ee0e9ac83c26bfb472cfa7fe936c0e970f93fe43280fed",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "access of 2 bytes at 0x582dd974"
+  },
+  {
+   "id": "gcc_O1_p1",
+   "generator": "peephole",
+   "technique": "bypass 0 (addi) with a0",
+   "parent": "gcc_O1",
+   "elf_sha256": "2c7681e4e62d13bb7bfeda2c62d3b24be69f55b1d59eaaa6592017c788aaff97",
+   "code_sha256": "2b927b2737137e533099ec519d62f853d7c8103c4eefca64ecc62f71c19d019e",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "access of 2 bytes at 0x1000"
+  },
+  {
+   "id": "gcc_O1_p2",
+   "generator": "peephole",
+   "technique": "delete 1 (addi)",
+   "parent": "gcc_O1",
+   "elf_sha256": "d569ea0e4250e630a5f138a576dfd9e388d6604b67163a1fae44ffda3496d8d0",
+   "code_sha256": "293a3c2044118577430a0764133e482b2361e628b9aaeb728f722db92268cd92",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "access of 2 bytes at 0x1000"
+  },
+  {
+   "id": "gcc_O1_p3",
+   "generator": "peephole",
+   "technique": "delete 2 (lhu)",
+   "parent": "gcc_O1",
+   "elf_sha256": "563506ee9f7a2e8522031237b15dc6a9d22467043aca4784a12cfca9e1abeae2",
+   "code_sha256": "a0dacbb90b385f2b06db8864607771cb96c7db42851679b8c28e96bf58a54dfd",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "gcc_O1_p4",
+   "generator": "peephole",
+   "technique": "bypass 2 (lhu) with a4",
+   "parent": "gcc_O1",
+   "elf_sha256": "9a7fc7501dfc71ab16dd9f4c86e9c7159114f1691772db1014a41f70c3517f4b",
+   "code_sha256": "dab5291481fd276e7851f01d2ddbfd7dddd602777da261d9e63818dd40da9926",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "gcc_O1_p5",
+   "generator": "peephole",
+   "technique": "delete 3 (slli)",
+   "parent": "gcc_O1",
+   "elf_sha256": "dd7bfd6d156d17f04bad4155229c2c1066bd8a3743fb69d74b826d2aafb962c3",
+   "code_sha256": "a936640490b172aa79746b7fd92b3a4656e2bf39c66a31971a6f175bc224573c",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "gcc_O1_p6",
+   "generator": "peephole",
+   "technique": "delete 4 (lhu)",
+   "parent": "gcc_O1",
+   "elf_sha256": "beb56bf4810cd89d1ae5d3046abd0d5653cf5608570d56c0727d64063bcfb7aa",
+   "code_sha256": "66b2e3571374cc7a2479bcd7c0327789f245400c00af8c18f9f9f86cf13f8fde",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "gcc_O1_p7",
+   "generator": "peephole",
+   "technique": "bypass 4 (lhu) with a4",
+   "parent": "gcc_O1",
+   "elf_sha256": "8d9bcb3587a51589a1e0cfbec70b4fd48a48eb89952b998ea0d0f265555f86c8",
+   "code_sha256": "67333308a0cb0a998917d8509e08e569b304036d2b99928e1e13f034a0736f0a",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "gcc_O1_p8",
+   "generator": "peephole",
+   "technique": "delete 5 (add)",
+   "parent": "gcc_O1",
+   "elf_sha256": "a9f42de8e81009b3ec940c4c98f5aaa54680502705ee247a4003e75238b2f10b",
+   "code_sha256": "bfe5b50163ece445bdd7bcb159a7f612ed4e6286b645326b7ed12a6d779ab5c0",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "gcc_O1_p9",
+   "generator": "peephole",
+   "technique": "bypass 5 (add) with a3",
+   "parent": "gcc_O1",
+   "elf_sha256": "7d5755a15570fe97b99144ff701f2b8b720d1ce30b818ca92e328bd5384edc6a",
+   "code_sha256": "886467b06de1b835d22b3e834e80397eae5f05dc4861cc0ee0fc56a98fbff9da",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "gcc_O1_p10",
+   "generator": "peephole",
+   "technique": "delete 6 (lhu)",
+   "parent": "gcc_O1",
+   "elf_sha256": "eb9f6b2bece90a25dd0a6033bbba2d343aebd877e3f2792504ef8391bf085a90",
+   "code_sha256": "14b8d71c5cee6899ed46e65469559e8462e29630740a650a8bc4d8c470fb0c4c",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "gcc_O1_p11",
+   "generator": "peephole",
+   "technique": "bypass 6 (lhu) with a4",
+   "parent": "gcc_O1",
+   "elf_sha256": "52a13d8f45a3130161dfff99b3b8015e26a6c1f9cdaa7f3e8c6222f8ee9c1c31",
+   "code_sha256": "86412cb7e9ce2eb5ce99d3e69b469699ca583619929534e23c3cf7d1d54100a7",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "gcc_O1_p12",
+   "generator": "peephole",
+   "technique": "delete 7 (slli)",
+   "parent": "gcc_O1",
+   "elf_sha256": "7dc19e7cefd3ea5c9ca394a6b56c9fe80dfecb6747b8a8b0b3ce46a68523383f",
+   "code_sha256": "ed3897c100defc742e97871afddce4cfefa841bf2fa8850fb7969161dbbf5706",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "gcc_O1_p13",
+   "generator": "peephole",
+   "technique": "bypass 7 (slli) with a2",
+   "parent": "gcc_O1",
+   "elf_sha256": "020ca4964d35fb338703d64cdedb2e6aa2e2d5716fbd5432164589a0d1d36468",
+   "code_sha256": "2c8619282da8789fa4567a06ca2a2da2449ad5896b6cced24055ad6213082a6e",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "gcc_O1_p14",
+   "generator": "peephole",
+   "technique": "delete 8 (add)",
+   "parent": "gcc_O1",
+   "elf_sha256": "493a5ac1fc56c95dd479707cc2e4c7683a5297e149258a9f7f3f7daff212d946",
+   "code_sha256": "31d8732e21ab1508b2f1d5eb1b5fedd50e1c123c631bd20af6930ce9b8c72468",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "gcc_O1_p15",
+   "generator": "peephole",
+   "technique": "bypass 8 (add) with a2",
+   "parent": "gcc_O1",
+   "elf_sha256": "703c13f5694c8a6e6b23045fe039859b8ed34ae0308e81489f00c4865da80361",
+   "code_sha256": "6f5ce03db8ffec6cb406080f17a7aad4d3b4e7c99da9cb98296e893cc6d7a058",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "gcc_O1_p16",
+   "generator": "peephole",
+   "technique": "delete 9 (slli)",
+   "parent": "gcc_O1",
+   "elf_sha256": "b8fc62f012a3db28ada94c2fda6ec90baad9fe5e07b1cb45c3a3332bb481df6c",
+   "code_sha256": "60741fc4c8cb840829cc7c2476a2f93259100a0c9ef832328dbde81c432fdc3b",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "gcc_O1_p17",
+   "generator": "peephole",
+   "technique": "delete 10 (add)",
+   "parent": "gcc_O1",
+   "elf_sha256": "9c1995e8d1fa0dda551aa08440895bbca765238001d926b024f02a87454d61da",
+   "code_sha256": "de28c20321b3db3710c7655dfd5c9ac27df90a4df21b9c36c5fa88bda19fc0e9",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "gcc_O1_p18",
+   "generator": "peephole",
+   "technique": "bypass 10 (add) with a3",
+   "parent": "gcc_O1",
+   "elf_sha256": "c1ec52a251210474e0b22d0e309d757860a26d451cdfe3bb3b99d0408519a071",
+   "code_sha256": "60c68c3e92587da7b141c549f4c738060d78cbbf96d483b9ac94ce90420b34ff",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "gcc_O1_p19",
+   "generator": "peephole",
+   "technique": "delete 11 (lhu)",
+   "parent": "gcc_O1",
+   "elf_sha256": "2166990fd23db227a71352cfa49db018d4acf663f322a0bce3c5b03faf145e6c",
+   "code_sha256": "13ef2d20fd581903aa36d6f84e043a1207aea38e83388c4006527bfb53bbcac7",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "gcc_O1_p20",
+   "generator": "peephole",
+   "technique": "bypass 11 (lhu) with a4",
+   "parent": "gcc_O1",
+   "elf_sha256": "f6ed49d025d75aabc7383f0fe2288380a976c953365dd515a1673cee82631ead",
+   "code_sha256": "b3c1a46477e49f96e80488ec465bd27d8ae2c43c89e3fa8634f837550a9feeb3",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "gcc_O1_p21",
+   "generator": "peephole",
+   "technique": "delete 12 (slli)",
+   "parent": "gcc_O1",
+   "elf_sha256": "b3ec2240e7b82c6187ea5f80c2329d441a96c73db018acab57aa3705e2aebef1",
+   "code_sha256": "e62208465292cdb0c3a35482a33bf47aab242e42ecda6f842300b15c5cc1f943",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "gcc_O1_p22",
+   "generator": "peephole",
+   "technique": "delete 13 (add)",
+   "parent": "gcc_O1",
+   "elf_sha256": "3943d7dddefdbd933bac738a3d82d1a54b0eeeba2763ba533f637a2516cb7934",
+   "code_sha256": "c9b6a3cf470f26c43e5096e18298359feea357a0f84c341a42e510186a29b8e0",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "gcc_O1_p23",
+   "generator": "peephole",
+   "technique": "bypass 13 (add) with a3",
+   "parent": "gcc_O1",
+   "elf_sha256": "1f711958152119e6f097540e4d492a2c926e356b4c4b9907b5e9c66ae0c112f7",
+   "code_sha256": "ab3d77ab1ba3501e15d067219d81aa78256f0e8da9cbcac8184dc5a068793a97",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "gcc_O1_p24",
+   "generator": "peephole",
+   "technique": "delete 14 (lhu)",
+   "parent": "gcc_O1",
+   "elf_sha256": "71cf02c18934d72efd89fb7fba3ab3eeda1ee1aaf5a8c36417632c63c91bf70e",
+   "code_sha256": "38cff7dddb8078af43ba9d8e823b936a2ec66ae4cb425146361eeef6455e3057",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "gcc_O1_p25",
+   "generator": "peephole",
+   "technique": "bypass 14 (lhu) with a4",
+   "parent": "gcc_O1",
+   "elf_sha256": "c23432fd040a2b50496c67c14fb4a57cb0ee41cd6b424bf5cb03eb1d49a78d9e",
+   "code_sha256": "e89faa61301cba4540522279faf1451b2e952db1d68afc6f404f794756cfc0ee",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "gcc_O1_p26",
+   "generator": "peephole",
+   "technique": "delete 15 (add)",
+   "parent": "gcc_O1",
+   "elf_sha256": "42c147e20d520bb27f29cdd5a632d59c3bbd7220985563795119bec396f4abbf",
+   "code_sha256": "03238dfee0695004869e97e7a1fcb9ffb9adaf178870ae1745d612e437bc021a",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "gcc_O1_p27",
+   "generator": "peephole",
+   "technique": "bypass 15 (add) with a3",
+   "parent": "gcc_O1",
+   "elf_sha256": "20e33eb32f9acabedce0b70809cbcc6709a0c60166ce7604a0fd2f63dfeac990",
+   "code_sha256": "14d9dfcf676d6a1f8ad9d52a8711f487c61e247531d20e9a9a8b123db5ab5b4f",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "gcc_O1_p28",
+   "generator": "peephole",
+   "technique": "delete 16 (srai)",
+   "parent": "gcc_O1",
+   "elf_sha256": "a70195e27ff53e81167aa6ac35bc48bc4d394b406671548b772fbffd9ee67589",
+   "code_sha256": "14bc5967dd837c49e024a8b892efb8ed9d166db62fc9f42968184c9122b834f1",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "gcc_O1_p29",
+   "generator": "peephole",
+   "technique": "delete 17 (sh)",
+   "parent": "gcc_O1",
+   "elf_sha256": "b0a1ecf94ba880a59d07c489ab601da0022801a59d3e42cd5b8f3599c860239c",
+   "code_sha256": "bee56693d946279ef60a4dd1cdaf9d2a2a6d0b270fecab8161d314b1b5cc6227",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "gcc_O1_p30",
+   "generator": "peephole",
+   "technique": "delete 18 (addi)",
+   "parent": "gcc_O1",
+   "elf_sha256": "eeeb19820ef49d3965d3eae16a04f81d560a9cf230005fb16320b126f7ccbfaa",
+   "code_sha256": "165b5c2363c90a6c50b5a1bfc35d128bf61f8140e859738628a75a9c822e8001",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "access of 2 bytes at 0x1000"
+  },
+  {
+   "id": "gcc_O1_p31",
+   "generator": "peephole",
+   "technique": "delete 19 (addi)",
+   "parent": "gcc_O1",
+   "elf_sha256": "36381644915be96030dbcc42263456f3e4397fcac94644aaf85108228c24e805",
+   "code_sha256": "67c0288bb35034591266ae9a69bf306e7f6c6813f53c99352548d30e52c9c563",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "gcc_O1_p32",
+   "generator": "peephole",
+   "technique": "delete 20 (bne)",
+   "parent": "gcc_O1",
+   "elf_sha256": "3c734ea6dbbe55d38daa1a46d6da93c80261e28293ec556e06db52389a21c085",
+   "code_sha256": "ebc32510a33215eaa888ae51a7c3c3bd81f0444f962f6330ed649686dab5e7eb",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "gcc_O2_p0",
+   "generator": "peephole",
+   "technique": "delete 0 (lhu)",
+   "parent": "gcc_O2",
+   "elf_sha256": "f28eacaf9979bcd9672a2f5ada43a0bac7ad574a59d61086443be73a2510953d",
+   "code_sha256": "cfa9b4514f777183fd29fb2ac9be27a3bfe70db67f55989b684a6fa5c1a4800f",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "gcc_O2_p1",
+   "generator": "peephole",
+   "technique": "bypass 0 (lhu) with a0",
+   "parent": "gcc_O2",
+   "elf_sha256": "135113e60089445c51f01656bc3f3a23cb4ff1f54cf923e13ea7224c88bd0c98",
+   "code_sha256": "d495cfa2ab123a4fc77bccac658f8de395ed4a7ce5e08136b9a216a73e9be32c",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "gcc_O2_p2",
+   "generator": "peephole",
+   "technique": "delete 1 (lhu)",
+   "parent": "gcc_O2",
+   "elf_sha256": "271fd5dbbb1eea4de3bd7c9662e12d006e73ca895eef88efeae4a05ec1a578b9",
+   "code_sha256": "4c3db9a4eae0f462487c72bd9def4e632ffed5cb10460391bbb4342e509b0fa4",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "gcc_O2_p3",
+   "generator": "peephole",
+   "technique": "bypass 1 (lhu) with a0",
+   "parent": "gcc_O2",
+   "elf_sha256": "3d1c565d3bad1bb8531167253ca973aa79370ccf57ce8d06166467fa6aadadba",
+   "code_sha256": "3950e3b5e43fc7502006b815da8df63a4fc40acb2654515d8be6db599fa19e46",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "gcc_O2_p4",
+   "generator": "peephole",
+   "technique": "coalesce 1 with the copy at 20",
+   "parent": "gcc_O2",
+   "elf_sha256": "4cd9fce3d5bc3bf3f28a54638b79c51cac6812b3f1df5960b28c7c752193376a",
+   "code_sha256": "ce94d60a168adc5a802e8f2ee7de0c539b02feba1cd0b5b2d9554757642918d2",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "gcc_O2_p5",
+   "generator": "peephole",
+   "technique": "delete 2 (lhu)",
+   "parent": "gcc_O2",
+   "elf_sha256": "00c460f7413c6a09b170dc7315099a1d9789d79f10bfc4e599988d8feb41247a",
+   "code_sha256": "6a23b630f96e2afbc364fa944f7225ed612a460413f88ae1835bf56fe2e02d10",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "gcc_O2_p6",
+   "generator": "peephole",
+   "technique": "bypass 2 (lhu) with a0",
+   "parent": "gcc_O2",
+   "elf_sha256": "88927e7d9486f4d93574d952a8523e90f1cbe194e49503d606cb99f5591107a3",
+   "code_sha256": "ad6c6592bdc416c7ebd00b4c881ce2ea3ea7a38db32034cbe6ec4e0143c25a1a",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "gcc_O2_p7",
+   "generator": "peephole",
+   "technique": "coalesce 2 with the copy at 22",
+   "parent": "gcc_O2",
+   "elf_sha256": "61f9993a8152fefe9070ad4d8be57a39f2857884ed889eb0158dfaa4ba3cadec",
+   "code_sha256": "4f5e4d8745f5f55b968a419b73ff12c443173277624a4de191c606ade39b08bd",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "gcc_O2_p8",
+   "generator": "peephole",
+   "technique": "delete 3 (lhu)",
+   "parent": "gcc_O2",
+   "elf_sha256": "fa744e16deecc6779f37b813ebadd34fe5aa10fd870efef4259cb3ea87b11092",
+   "code_sha256": "952fddf8c8e3eec9c6d6b89e5afe6b499d840e33ecc7f9cb9e34fe00f9046fe6",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "gcc_O2_p9",
+   "generator": "peephole",
+   "technique": "bypass 3 (lhu) with a0",
+   "parent": "gcc_O2",
+   "elf_sha256": "c65abb9833f3bd0cf34a513de1c57887b63b48819c7f7204687cddeeacd11c28",
+   "code_sha256": "6b68271eec18cb79c07988596d9f49499da2e6d4f543dac3eea8af07aab0c673",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "gcc_O2_p10",
+   "generator": "peephole",
+   "technique": "coalesce 3 with the copy at 10",
+   "parent": "gcc_O2",
+   "elf_sha256": "301bf37328269b0164ff519151ae4d267d72b35f448e965bd3a4cfb91cab82df",
+   "code_sha256": "032372765f4743a22f37a81f1b823850ed47a7d1f6961e8f1a9d0ed5a6a82d33",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "access of 2 bytes at 0x4bb"
+  },
+  {
+   "id": "gcc_O2_p11",
+   "generator": "peephole",
+   "technique": "delete 4 (addi)",
+   "parent": "gcc_O2",
+   "elf_sha256": "ee1ddb8956be2cbfe2d4440f2b52c9ee8a16a07db137ec6874cda70c2bff595d",
+   "code_sha256": "ab8589be14a75be84975114ed1c0de7668ee826e2cf7074287d37efe16c04b4f",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "access of 2 bytes at 0x7a089ca8"
+  },
+  {
+   "id": "gcc_O2_p12",
+   "generator": "peephole",
+   "technique": "bypass 4 (addi) with a0",
+   "parent": "gcc_O2",
+   "elf_sha256": "d2b02d4651cd21f19f1acfe6e9393ef1ed01ab996d4b7208de6de06398c98caa",
+   "code_sha256": "e9b7b44a1e8742438354861cb456a3e0fc2ccc47a909e885f54a7c5ab4330b24",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "access of 2 bytes at 0x4b3"
+  },
+  {
+   "id": "gcc_O2_p13",
+   "generator": "peephole",
+   "technique": "delete 5 (addi)",
+   "parent": "gcc_O2",
+   "elf_sha256": "f304b1cb33b5880cc60efacf35dba1a948a28406b508707ce9991fea746a57f3",
+   "code_sha256": "68efcee6949568e4c581a8d64e97f38379d91f1087573512441ddf25d11b19c9",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "access of 2 bytes at 0x1000"
+  },
+  {
+   "id": "gcc_O2_p14",
+   "generator": "peephole",
+   "technique": "bypass 5 (addi) with a0",
+   "parent": "gcc_O2",
+   "elf_sha256": "22da2dfb4449bc811c060a87b5ffd447f30a15e3ba90e68ad23b47b0151762df",
+   "code_sha256": "21b7cd622fde9764672f1992c8e10795a69b4b5d7c7eb5736c5bc27b34a722ca",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "access of 2 bytes at 0x1000"
+  },
+  {
+   "id": "gcc_O2_p15",
+   "generator": "peephole",
+   "technique": "delete 6 (slli)",
+   "parent": "gcc_O2",
+   "elf_sha256": "05a599ace1885f2a3d648140cee8b78371d28b4a3709d270a3a8058661f96add",
+   "code_sha256": "24efe76e3a3c6511278e6fc7502b8a60813538503752ac7ea174fd0551545846",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "gcc_O2_p16",
+   "generator": "peephole",
+   "technique": "bypass 6 (slli) with a6",
+   "parent": "gcc_O2",
+   "elf_sha256": "f72134a010f467706cdb31a0cbb855767109e3eb0f20f4a0239f2cb269e20498",
+   "code_sha256": "3cd57c73f65f80b551930b2bdd02329735201e5348f00559768db5cf5c5176de",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "gcc_O2_p17",
+   "generator": "peephole",
+   "technique": "delete 7 (slli)",
+   "parent": "gcc_O2",
+   "elf_sha256": "f518fa8df98ecb31759e16e7ca9d89cdfd122931bf3d3c1392793ae96ef916de",
+   "code_sha256": "d9eca1131dd78a5cf7280b678ccc7f74b911cb0ae98b774c768bfc89ffbd7da7",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "gcc_O2_p18",
+   "generator": "peephole",
+   "technique": "bypass 7 (slli) with a7",
+   "parent": "gcc_O2",
+   "elf_sha256": "5a969ceca567570ba7377a837dd870dff16787d865474d373652cb90be120ad9",
+   "code_sha256": "3e70509ed0c4ad39e3fb1096f9840d5d0ab8503ea38531fe82542f2db62d3258",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "gcc_O2_p19",
+   "generator": "peephole",
+   "technique": "delete 8 (add)",
+   "parent": "gcc_O2",
+   "elf_sha256": "1132b006475bd5aeead90d5b465ff0f337bdb898df472ba85a537d98378c40df",
+   "code_sha256": "738ec53a223ab98922c0204918036245e873d92e9428d3152c113471a66c5679",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "gcc_O2_p20",
+   "generator": "peephole",
+   "technique": "bypass 8 (add) with a6",
+   "parent": "gcc_O2",
+   "elf_sha256": "2c9e93e0bc5f82e638d2219ee6dc9996ef5d6ed6d670548589bb3b3d5f374ffa",
+   "code_sha256": "1c27852b318cdbe994858fbda8b137382e22d9e5d49b4fb8d895e96510fbfc84",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "gcc_O2_p21",
+   "generator": "peephole",
+   "technique": "delete 9 (add)",
+   "parent": "gcc_O2",
+   "elf_sha256": "c9638b4de5f0b489cb05bf9f2527d2bddee592183187c46b4cf753f22e347b15",
+   "code_sha256": "59a5fafd9bbb248c61940ab03fbcc3bf9adf41e090084c1fe5d90c3225272ec1",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "gcc_O2_p22",
+   "generator": "peephole",
+   "technique": "bypass 9 (add) with t1",
+   "parent": "gcc_O2",
+   "elf_sha256": "ea1baf436c4f49506873b11be089e1187db4ac75144b5d566be6341a0fc818c4",
+   "code_sha256": "4f8aebf205583c6cc8af5aea8688f7261b569b0c19b98dcb440df85cd5e939e8",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "gcc_O2_p23",
+   "generator": "peephole",
+   "technique": "delete 10 (addi)",
+   "parent": "gcc_O2",
+   "elf_sha256": "b7b3f6ddcb7351ad17e2047b0225d035dbadeb48799ec467298d9fb42cb04504",
+   "code_sha256": "39f582fdc6b54c8f333f9e388d1791269e6e0c6647ffdbdbe6a05af98a48b5de",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "gcc_O2_p24",
+   "generator": "peephole",
+   "technique": "bypass 10 (addi) with a2",
+   "parent": "gcc_O2",
+   "elf_sha256": "fc3d35758cc70324279aa21a47b58a3c5a607edce9f4dbd3395f4a6b0504055d",
+   "code_sha256": "11856b3b0cf81ff63320d064812406275928457669226465ef27b8576fb79ce0",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "gcc_O2_p25",
+   "generator": "peephole",
+   "technique": "coalesce 10 with the copy at 23",
+   "parent": "gcc_O2",
+   "elf_sha256": "102467e4e97bff6e73a14f9b868bfd0977413e93b9c0e981cdc1bdce202683be",
+   "code_sha256": "6ce07069626766c9a44d1f0a7da04a62683609635804e4ccc9cdde640eeee15c",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "gcc_O2_p26",
+   "generator": "peephole",
+   "technique": "delete 11 (slli)",
+   "parent": "gcc_O2",
+   "elf_sha256": "44615de8b6c00456795f2ea0c8a030919bc7b8d458e5a2ef4ec1ccaa284a0830",
+   "code_sha256": "33594f3ce643c80f02643b06559f0006b4679f29ce8e6e6f29425a8471aefa57",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "gcc_O2_p27",
+   "generator": "peephole",
+   "technique": "bypass 11 (slli) with a2",
+   "parent": "gcc_O2",
+   "elf_sha256": "4ea6966a5b8bab1359959405ea2177a649fede10f19dc35f3069a9e65193ba58",
+   "code_sha256": "3b53cfb386ad97c65ee71acf58db78f5a443b520f0a525c89e49a268dea2c153",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "gcc_O2_p28",
+   "generator": "peephole",
+   "technique": "delete 12 (slli)",
+   "parent": "gcc_O2",
+   "elf_sha256": "909aa452b33d15504660ef8c25c3532dc5077cffb465c78b37c426292c4c116e",
+   "code_sha256": "b852985e3c6ced11abaca7307c637aabf767846417088afd6fd459c40b0c275d",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "gcc_O2_p29",
+   "generator": "peephole",
+   "technique": "delete 13 (lhu)",
+   "parent": "gcc_O2",
+   "elf_sha256": "c1d3400bc431c303f6e0aba594d75db169d77cd161a5722bbd57832d57b172af",
+   "code_sha256": "4f27fc722d4cb5fba93a1140844b85e3ec56fce3e4e7eb95ad6794d2bbf376aa",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "gcc_O2_p30",
+   "generator": "peephole",
+   "technique": "bypass 13 (lhu) with a3",
+   "parent": "gcc_O2",
+   "elf_sha256": "7e9a1c2a7dc53d97114b72c901c3fc87d3e73b16dc63dca6233fab26e0e07bd8",
+   "code_sha256": "1c3346ce747a880d687bec4eecfd88bee0cc883ba6ed5003471e02c4b2d891b2",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "gcc_O2_p31",
+   "generator": "peephole",
+   "technique": "delete 14 (add)",
+   "parent": "gcc_O2",
+   "elf_sha256": "901133120352d0ec3cbbfb68ed5b50b0e1492dc87636b3e736a4ee056ed8e493",
+   "code_sha256": "7fe1c571bedd571cf472d4bf197df1fc66cbe48f612f0a7f887420a4b0f65547",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "gcc_O2_p32",
+   "generator": "peephole",
+   "technique": "bypass 14 (add) with a4",
+   "parent": "gcc_O2",
+   "elf_sha256": "3dabbe0b42f8f8d2be58bfeec3d50a50b731a2dcbf56d4f314154f215734fd31",
+   "code_sha256": "452681f9cd62fbd13541543998ed427ca68d8616af126e30beb89878a5fbce9d",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "gcc_O2_p33",
+   "generator": "peephole",
+   "technique": "delete 15 (add)",
+   "parent": "gcc_O2",
+   "elf_sha256": "775f079857835f8253d1088fe365a814f9fb7a2802d8ecccfb99ab327914587e",
+   "code_sha256": "0f2477aab7ac4c4f8fc8d13726fd4382ef9d484a11039dea69c98a8ee0683795",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "gcc_O2_p34",
+   "generator": "peephole",
+   "technique": "bypass 15 (add) with t1",
+   "parent": "gcc_O2",
+   "elf_sha256": "c2a4548aa02b7e11e9a4ad4086a4ea8d81cf433687a396b7a1a17820c316881b",
+   "code_sha256": "83d315fb1b2f13e15f69304c9e4f90f337ceacdad497b7cbce46ceb87a19b886",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "gcc_O2_p35",
+   "generator": "peephole",
+   "technique": "delete 16 (add)",
+   "parent": "gcc_O2",
+   "elf_sha256": "097bbe5bb71e636ffaa1ac29477ac49bf1ebb44c161e9615f4c3beb2c058f8db",
+   "code_sha256": "8fb5079192d7a62f6c9ff83974bcc7a09c8b09eb7819f199282e2051316df65c",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "gcc_O2_p36",
+   "generator": "peephole",
+   "technique": "bypass 16 (add) with a2",
+   "parent": "gcc_O2",
+   "elf_sha256": "251f1c0cf7a6978490ac7396fa2bebc56eadf394f2e70f5d7b787f2087f421dd",
+   "code_sha256": "5670c5d5294de65b518f453c6de0e8a6a91c6f26dcc8c3c29034916d2f67626d",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "gcc_O2_p37",
+   "generator": "peephole",
+   "technique": "delete 17 (srai)",
+   "parent": "gcc_O2",
+   "elf_sha256": "0064a77de00223ca861770a88d0d4e42d6cc19a97cec95b2e36bca551c0a2cef",
+   "code_sha256": "3dc08812e8291bc8209d3020feb86892dc63b31a403757d9b8deab46358d3602",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "gcc_O2_p38",
+   "generator": "peephole",
+   "technique": "delete 18 (sh)",
+   "parent": "gcc_O2",
+   "elf_sha256": "7094a93888830c41e5c1f84a43ce5ba0fa3c5dbb66d4e0462706eb3762830e59",
+   "code_sha256": "25202b23ec0949c645af8b2d80f272c7bd3ad984184bb75897927f69caa634f0",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "gcc_O2_p39",
+   "generator": "peephole",
+   "technique": "delete 19 (addi)",
+   "parent": "gcc_O2",
+   "elf_sha256": "dbe82a6c309f4b79a0ad30c446a65f929bf761901b9f9e4d718941809a4b6cd0",
+   "code_sha256": "56a5aae389b58b897f4406b4e746f81aab1f0f7e25c1600dafa33e622fbb7d2c",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "access of 2 bytes at 0x1000"
+  },
+  {
+   "id": "gcc_O2_p40",
+   "generator": "peephole",
+   "technique": "delete 20 (addi)",
+   "parent": "gcc_O2",
+   "elf_sha256": "8103bafd1cf8987a4a92ced9e8c68b6b134b22c448188d5702066329a18c01c4",
+   "code_sha256": "51f7e9b320bfafe851337833d58925d23a5711a3b42383d2f1028fc3b6bedcc5",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "gcc_O2_p41",
+   "generator": "peephole",
+   "technique": "bypass 20 (addi) with a7",
+   "parent": "gcc_O2",
+   "code_sha256": "51f7e9b320bfafe851337833d58925d23a5711a3b42383d2f1028fc3b6bedcc5",
+   "metrics": null,
+   "outcome": "duplicate",
+   "of": "gcc_O2_p40"
+  },
+  {
+   "id": "gcc_O2_p42",
+   "generator": "peephole",
+   "technique": "delete 21 (addi)",
+   "parent": "gcc_O2",
+   "elf_sha256": "4c0c19e804506e4c0ef07ca3b3242c702fa8be0134b498faaf99146c65618f03",
+   "code_sha256": "9c8944a22bda2bbe123a1344655bf3c2382d7f98f0e5a1a5dc3ad9e75a81c2e5",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "gcc_O2_p43",
+   "generator": "peephole",
+   "technique": "delete 22 (addi)",
+   "parent": "gcc_O2",
+   "elf_sha256": "a87ec2deac62d92b4aa5bf1445a1b587cf17f1144104f5e65f069ce1676e7a01",
+   "code_sha256": "b95d058d3f072b1f2970903c709294cb3c3f699f2898002cc4eaf9fa1b47dd1d",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "gcc_O2_p44",
+   "generator": "peephole",
+   "technique": "bypass 22 (addi) with a6",
+   "parent": "gcc_O2",
+   "code_sha256": "b95d058d3f072b1f2970903c709294cb3c3f699f2898002cc4eaf9fa1b47dd1d",
+   "metrics": null,
+   "outcome": "duplicate",
+   "of": "gcc_O2_p43"
+  },
+  {
+   "id": "gcc_O2_p45",
+   "generator": "peephole",
+   "technique": "delete 23 (addi)",
+   "parent": "gcc_O2",
+   "elf_sha256": "a53a8cd994c010153ac8d21042e4a96d888ba1f67f72886e93927ac1fda24561",
+   "code_sha256": "d2ec375a3cd47de1fe9a39510e524592de19252e3a20064aa7815069c5ee024a",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "gcc_O2_p46",
+   "generator": "peephole",
+   "technique": "bypass 23 (addi) with a0",
+   "parent": "gcc_O2",
+   "code_sha256": "d2ec375a3cd47de1fe9a39510e524592de19252e3a20064aa7815069c5ee024a",
+   "metrics": null,
+   "outcome": "duplicate",
+   "of": "gcc_O2_p45"
+  },
+  {
+   "id": "gcc_O2_p47",
+   "generator": "peephole",
+   "technique": "delete 24 (bne)",
+   "parent": "gcc_O2",
+   "elf_sha256": "3e7b7f16f078ac375f484347f53887096c2d18b029f22815b6f1999732b63a69",
+   "code_sha256": "abdf3ef982cc3dfcdf72645d2a5e85aa69a494b50ad0eb3ba7347120f8a1739c",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "gcc_Os_p0",
+   "generator": "peephole",
+   "technique": "delete 0 (addi)",
+   "parent": "gcc_Os",
+   "elf_sha256": "acad9fd5c57e832150703b4285897ec0531d5d0ccb24bcbbab827edac3a8db8e",
+   "code_sha256": "d84860687cbcc76ea45f2e8328acdd7ac0c7fcc1bd60c879a76b5e7b9cfe79aa",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "access of 2 bytes at 0x1000"
+  },
+  {
+   "id": "gcc_Os_p1",
+   "generator": "peephole",
+   "technique": "bypass 0 (addi) with a0",
+   "parent": "gcc_Os",
+   "elf_sha256": "bfb4ff9789ec3fc969625fbb4d6f994d38bc0c79ebaf88f2d0b81c8e6da23e5c",
+   "code_sha256": "7bd6829cb08d98ea5d838ab10fa978051060f718b01be602bc71ea5ada91791d",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "gcc_Os_p2",
+   "generator": "peephole",
+   "technique": "delete 1 (addi)",
+   "parent": "gcc_Os",
+   "elf_sha256": "571037a5d48b44791a0682454a6e5034611c1f4bcfb9ad1e29c9f734b09405e8",
+   "code_sha256": "fa71940a7a106e19524467a400b2cd588211e49cde8c3bd27c1f9fbbf76d2c2b",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "gcc_Os_p3",
+   "generator": "peephole",
+   "technique": "delete 2 (lhu)",
+   "parent": "gcc_Os",
+   "elf_sha256": "10d171d5439093e9af93d4100016a0a711dac2f01024ccd7de20fb77c080ea44",
+   "code_sha256": "dae74dc9dcfdde0b6ada43485ae8ed1206295ce881b357433d1d2801cd973e6f",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "gcc_Os_p4",
+   "generator": "peephole",
+   "technique": "bypass 2 (lhu) with a0",
+   "parent": "gcc_Os",
+   "elf_sha256": "ae6650564c1c182fdba8384e05940940c3062e47241f56a929e8d266c40df1e1",
+   "code_sha256": "2ec3b457f78d44418acbae51de84426fa407db70b1697edb7b24c0925d077d2c",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "gcc_Os_p5",
+   "generator": "peephole",
+   "technique": "delete 3 (lhu)",
+   "parent": "gcc_Os",
+   "elf_sha256": "7ee69a40c1c4405524d384d45c12672dcb51d248066974ed36ebc3bffd4fea4d",
+   "code_sha256": "4623ec78358dbfd9f8c14e626d27093a0c01030fbe2746538c272430f437672f",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "gcc_Os_p6",
+   "generator": "peephole",
+   "technique": "bypass 3 (lhu) with a0",
+   "parent": "gcc_Os",
+   "elf_sha256": "ce7ffaa02d6127865a38f63a97b82d27251293330f50ad2c9389c950bf534e07",
+   "code_sha256": "905e3bb233d775345951f08716355fb54e20b372325729f0fcb50ab3758d5cbe",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "gcc_Os_p7",
+   "generator": "peephole",
+   "technique": "delete 4 (addi)",
+   "parent": "gcc_Os",
+   "elf_sha256": "d8ddda23ce2774a0ea563842ed31d1c41890f4276310cfec461ccb7d134c77fc",
+   "code_sha256": "9dbc2a155c384f9ec37ff3645611f28e7590109aa5f28fca9bc92a98ab9b5ff0",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "access of 2 bytes at 0x1000"
+  },
+  {
+   "id": "gcc_Os_p8",
+   "generator": "peephole",
+   "technique": "delete 5 (slli)",
+   "parent": "gcc_Os",
+   "elf_sha256": "5ed5537561f7ac81bb2397856202720b7913ba835e7cedef136a214783ff7393",
+   "code_sha256": "6c7fedd16c86cc74b3e02b070ad76bb58f96a80940b3062d5b7bd80ea6b7e10a",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "gcc_Os_p9",
+   "generator": "peephole",
+   "technique": "delete 6 (add)",
+   "parent": "gcc_Os",
+   "elf_sha256": "37aa62bd9fe16773904d84591c910e40a645a33a108258e0e25a79a027562a84",
+   "code_sha256": "615f0c134e9d68ca0f2147709ab189d284f37f81be09e693bf6eedc3f218c25c",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "gcc_Os_p10",
+   "generator": "peephole",
+   "technique": "bypass 6 (add) with a4",
+   "parent": "gcc_Os",
+   "elf_sha256": "b3b913dcb71026e11fa9ccbd2d9af0ce452e21b07ae3391e709e36b9e5b6073b",
+   "code_sha256": "4dcaf6446021d055f2dc09c9ccbb83b31dd6a21948cd9ce35a7588e7d9c85f1b",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "gcc_Os_p11",
+   "generator": "peephole",
+   "technique": "delete 7 (lhu)",
+   "parent": "gcc_Os",
+   "elf_sha256": "a8b50baa7423c98357be4704a821ef8cf69fe2393fe8bafb6ed236decb01b9ca",
+   "code_sha256": "30be1ae2749e19ab1997ad974cd60ba93e1183fb41a99bd1c254e96cbbf11c9b",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "gcc_Os_p12",
+   "generator": "peephole",
+   "technique": "bypass 7 (lhu) with a0",
+   "parent": "gcc_Os",
+   "elf_sha256": "ba7737db64988fdbecc49207380d6923abbc897c64ec77903de0e00ab4477385",
+   "code_sha256": "4bb03c995fb0dc3a8e10b94062bc136ba3566053efa1670419d58554ee55578b",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "gcc_Os_p13",
+   "generator": "peephole",
+   "technique": "delete 8 (addi)",
+   "parent": "gcc_Os",
+   "elf_sha256": "5ca2a93f478937288fae374c37a47667fc90a900dd91b9b79b1a596320d7f9e6",
+   "code_sha256": "777f17d3c2e59ad6da027ac5a130e34bcb9c13572c3ff822e1355a65cbac780c",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "byte 0x2e outside the outputs changed"
+  },
+  {
+   "id": "gcc_Os_p14",
+   "generator": "peephole",
+   "technique": "delete 9 (mul)",
+   "parent": "gcc_Os",
+   "elf_sha256": "a8893c6fe0b70cdfc80e2d98472de20e2041dbe478cd067381dc174a43238584",
+   "code_sha256": "2b829cccb777edea513730f620a35977c8ce34a00c0de20b9a899ad52f9acce8",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "gcc_Os_p15",
+   "generator": "peephole",
+   "technique": "bypass 9 (mul) with a2",
+   "parent": "gcc_Os",
+   "elf_sha256": "ec957b1c6737af2ba9ce773769cc6e2ae41bb4604995af9cd37448f20d5b0c55",
+   "code_sha256": "6e2049a3689dacfff235ddcb1ba4a51f76374350f1dc681625f9606f1231ec7d",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "gcc_Os_p16",
+   "generator": "peephole",
+   "technique": "delete 10 (add)",
+   "parent": "gcc_Os",
+   "elf_sha256": "18d887e83512daf60f7be08f9f3b16eb19c400eb4431c7e3c90c461dbce2a520",
+   "code_sha256": "f8d41d48dea43bc14ae33b5a8b538b13e4b9c5bc2c6cd0470f6ebb3438775068",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "gcc_Os_p17",
+   "generator": "peephole",
+   "technique": "bypass 10 (add) with a4",
+   "parent": "gcc_Os",
+   "elf_sha256": "cd84d2ccd5a10b9d427ce09aacddd2a72e93423c83decc10bd8b2604390818e6",
+   "code_sha256": "d9e021bb1ea49c7ef5b3761d03479015d0a7473295f07cf9a5cd78d57d3477e9",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "gcc_Os_p18",
+   "generator": "peephole",
+   "technique": "delete 11 (lhu)",
+   "parent": "gcc_Os",
+   "elf_sha256": "016798636d57f156f1d92293e04a2e6f78b1e9da3e764e25add4c96b8d141520",
+   "code_sha256": "f8d30a0a03c380020bed22ca955bd94eb69d7f2871ce25a04ee1f866062aa54e",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "gcc_Os_p19",
+   "generator": "peephole",
+   "technique": "bypass 11 (lhu) with a0",
+   "parent": "gcc_Os",
+   "elf_sha256": "0be1c727de08962382e75d0f88d6d0fd4bbade6d60099a42d72424d645efbab8",
+   "code_sha256": "fe93496ee72be5e518f3509b1950fbe4cecec1080f6dcbd666753e6685dc5bb9",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "gcc_Os_p20",
+   "generator": "peephole",
+   "technique": "delete 12 (slli)",
+   "parent": "gcc_Os",
+   "elf_sha256": "4baa572ced05c4b87fb415d234c08d390b26386ab7e32927b7a93838dd814b0d",
+   "code_sha256": "93510cf21870e6ee7da71fbbcc0a37432d290d8ce8dd0f2c3ded2c7677aa1c4f",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "gcc_Os_p21",
+   "generator": "peephole",
+   "technique": "delete 13 (add)",
+   "parent": "gcc_Os",
+   "elf_sha256": "c2e8cc2dd43f8a262d367bc7e82b8f373afca226bab438a8ae8bf7d5547db023",
+   "code_sha256": "10835de768c6993f7b30011cfb19ffc4906ca80fbdb1570e68dd4e6e51bfee8c",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "gcc_Os_p22",
+   "generator": "peephole",
+   "technique": "bypass 13 (add) with a4",
+   "parent": "gcc_Os",
+   "elf_sha256": "9c2a6959037dd6b012b681ba3f817900e1461660d7b5b0853b019419d631a536",
+   "code_sha256": "9c33a6f71f08cce3e9015fdf18bc79253f287c30da644cdc52be179ed22a5235",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "gcc_Os_p23",
+   "generator": "peephole",
+   "technique": "delete 14 (lhu)",
+   "parent": "gcc_Os",
+   "elf_sha256": "0ef3c2dfdebeb22f1cbb2c8ac3bc619fb175042244541154a4077b2cbf4fd57e",
+   "code_sha256": "9582d87d9a4d88a83bb1ae058f8f18ddef92ce874fb27692a6719f9953f62265",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "gcc_Os_p24",
+   "generator": "peephole",
+   "technique": "bypass 14 (lhu) with a0",
+   "parent": "gcc_Os",
+   "elf_sha256": "95bdc7029a413ea15243934aa16049b0ed5d286b5bb24029c140b2f8b08d4ccd",
+   "code_sha256": "c8a9ee117789cec2025c5773971a57417908d0338c33be09f1a4a0082fe16903",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "gcc_Os_p25",
+   "generator": "peephole",
+   "technique": "delete 15 (add)",
+   "parent": "gcc_Os",
+   "elf_sha256": "375a2b1826b1ac3d8bf6036d35400b2098ff8292271ff12d7018ba5a0a155282",
+   "code_sha256": "d27a63d7192c836ae010785364ff997c8e215251a3099e418df2a668f8bda3a2",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "gcc_Os_p26",
+   "generator": "peephole",
+   "technique": "bypass 15 (add) with a4",
+   "parent": "gcc_Os",
+   "elf_sha256": "da143dfa23b5efffb3b4deca770ff85c90777ee81ce1b917ce6c2df565052d67",
+   "code_sha256": "4fac8bc43034219fc8d56331e6e6cd996876842a3e174040d6dba001e1803bed",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "gcc_Os_p27",
+   "generator": "peephole",
+   "technique": "delete 16 (srai)",
+   "parent": "gcc_Os",
+   "elf_sha256": "177bf474a9e9c4f60bd07cc93d49ff22257655865057bc84afca9a90562c6729",
+   "code_sha256": "3239f1f7ec7dec0be0cc0b1af5ae6c39e7b65df47a7e0be9554185bb93c506ec",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "gcc_Os_p28",
+   "generator": "peephole",
+   "technique": "delete 17 (sh)",
+   "parent": "gcc_Os",
+   "elf_sha256": "78e57bf3543f868f0cdc6c3a33b374e428b2c28c16c7d698953764bccc04d8dc",
+   "code_sha256": "3850f425ca2d135fd8a0e6389c80591e1be81baa6c6bf9bd0930b798eb543642",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "gcc_Os_p29",
+   "generator": "peephole",
+   "technique": "delete 18 (bne)",
+   "parent": "gcc_Os",
+   "elf_sha256": "5240fcd2a2e5f20572330acb15c2d5fd02ee12224b803bc8f8182cada68e9e02",
+   "code_sha256": "c214ed15d24f4980cb47bacf571c367df6d04c90b3039696f652434ebd805edc",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "clang_O2_p0",
+   "generator": "peephole",
+   "technique": "delete 0 (lhu)",
+   "parent": "clang_O2",
+   "code_sha256": "c85d8ae637b391e3abc51d38ffa94c01e4de5f6200bb7888cf0c2f80d2abc492",
+   "metrics": null,
+   "outcome": "duplicate",
+   "of": "clang_Os_p0"
+  },
+  {
+   "id": "clang_O2_p1",
+   "generator": "peephole",
+   "technique": "bypass 0 (lhu) with a0",
+   "parent": "clang_O2",
+   "code_sha256": "af5d5d3dcf78f8c1af76e17327a36582230ed8b7641adf100e04644f6173760e",
+   "metrics": null,
+   "outcome": "duplicate",
+   "of": "clang_Os_p1"
+  },
+  {
+   "id": "clang_O2_p2",
+   "generator": "peephole",
+   "technique": "delete 1 (addi)",
+   "parent": "clang_O2",
+   "code_sha256": "1d3ff12ac4f5544d5b7c7f5396a5fa42323a889e3016f865e064463e292dd491",
+   "metrics": null,
+   "outcome": "duplicate",
+   "of": "clang_Os_p2"
+  },
+  {
+   "id": "clang_O2_p3",
+   "generator": "peephole",
+   "technique": "delete 2 (addi)",
+   "parent": "clang_O2",
+   "code_sha256": "083e793317994bc77af0077d5c9b70aaadede06f6c4babe8f8647a4f13e2fc49",
+   "metrics": null,
+   "outcome": "duplicate",
+   "of": "clang_Os_p3"
+  },
+  {
+   "id": "clang_O2_p4",
+   "generator": "peephole",
+   "technique": "bypass 2 (addi) with a1",
+   "parent": "clang_O2",
+   "code_sha256": "399e94b631b6e1298061cbcec000d0107b4217cb00ac0d90b2f0d54765bcb482",
+   "metrics": null,
+   "outcome": "duplicate",
+   "of": "clang_Os_p4"
+  },
+  {
+   "id": "clang_O2_p5",
+   "generator": "peephole",
+   "technique": "delete 3 (addi)",
+   "parent": "clang_O2",
+   "code_sha256": "4b1fd9cc6e842126d888907c1b11c4fffe3fcae03e7a47f15072f1890905c751",
+   "metrics": null,
+   "outcome": "duplicate",
+   "of": "clang_Os_p5"
+  },
+  {
+   "id": "clang_O2_p6",
+   "generator": "peephole",
+   "technique": "delete 4 (slli)",
+   "parent": "clang_O2",
+   "code_sha256": "cf3ca852f00ddbf9a9d5b465a13074bc663858811b51cdfc4a31d8fafef71106",
+   "metrics": null,
+   "outcome": "duplicate",
+   "of": "clang_Os_p6"
+  },
+  {
+   "id": "clang_O2_p7",
+   "generator": "peephole",
+   "technique": "bypass 4 (slli) with a3",
+   "parent": "clang_O2",
+   "code_sha256": "2c74bb85d7bb71998225842c67045b9d8ab90f23e342f65f6638a6d536ee2b78",
+   "metrics": null,
+   "outcome": "duplicate",
+   "of": "clang_Os_p7"
+  },
+  {
+   "id": "clang_O2_p8",
+   "generator": "peephole",
+   "technique": "delete 5 (lhu)",
+   "parent": "clang_O2",
+   "code_sha256": "06271d74d98b24cc876269271e6c9792b2838c8f4a9ed735d5f803083cb27e59",
+   "metrics": null,
+   "outcome": "duplicate",
+   "of": "clang_Os_p8"
+  },
+  {
+   "id": "clang_O2_p9",
+   "generator": "peephole",
+   "technique": "bypass 5 (lhu) with a0",
+   "parent": "clang_O2",
+   "code_sha256": "60493e4c1eea8df0c94148577a5f67d59b12bb9e9550fb35ab93bf1523214b11",
+   "metrics": null,
+   "outcome": "duplicate",
+   "of": "clang_Os_p9"
+  },
+  {
+   "id": "clang_O2_p10",
+   "generator": "peephole",
+   "technique": "delete 6 (lhu)",
+   "parent": "clang_O2",
+   "code_sha256": "d6f134a3fc287048c985cd8df07b5cc8fb98ee52ace0a97d76566fbfb2bb9716",
+   "metrics": null,
+   "outcome": "duplicate",
+   "of": "clang_Os_p10"
+  },
+  {
+   "id": "clang_O2_p11",
+   "generator": "peephole",
+   "technique": "bypass 6 (lhu) with a0",
+   "parent": "clang_O2",
+   "code_sha256": "3aeae1203d99afde41c95a862f9276a3d71a31d2cf1b4ff885730dd5a25d8dde",
+   "metrics": null,
+   "outcome": "duplicate",
+   "of": "clang_Os_p11"
+  },
+  {
+   "id": "clang_O2_p12",
+   "generator": "peephole",
+   "technique": "delete 7 (lhu)",
+   "parent": "clang_O2",
+   "code_sha256": "d06a2c614591700e328729927ae4eca19e60ba616381c119812786b1efe5d24f",
+   "metrics": null,
+   "outcome": "duplicate",
+   "of": "clang_Os_p12"
+  },
+  {
+   "id": "clang_O2_p13",
+   "generator": "peephole",
+   "technique": "bypass 7 (lhu) with a0",
+   "parent": "clang_O2",
+   "code_sha256": "d2b914ee03a59aa7544455c0675fb713919e132c5c64b7c0a968425c824a335c",
+   "metrics": null,
+   "outcome": "duplicate",
+   "of": "clang_Os_p13"
+  },
+  {
+   "id": "clang_O2_p14",
+   "generator": "peephole",
+   "technique": "delete 8 (srli)",
+   "parent": "clang_O2",
+   "code_sha256": "6aab95aed6cdc4d237e491b7e12af29777c5706920e7cc11e2d1eb3d1a05e18e",
+   "metrics": null,
+   "outcome": "duplicate",
+   "of": "clang_Os_p14"
+  },
+  {
+   "id": "clang_O2_p15",
+   "generator": "peephole",
+   "technique": "delete 9 (lhu)",
+   "parent": "clang_O2",
+   "code_sha256": "ff76470f176af4929b825c942cc084140e2154a1b19e61832b26d643e4959f03",
+   "metrics": null,
+   "outcome": "duplicate",
+   "of": "clang_Os_p15"
+  },
+  {
+   "id": "clang_O2_p16",
+   "generator": "peephole",
+   "technique": "bypass 9 (lhu) with a0",
+   "parent": "clang_O2",
+   "code_sha256": "84accf7aaf1a1225f2f64961a46801a0260dbacebfaaf872bb5b10f2d43e4665",
+   "metrics": null,
+   "outcome": "duplicate",
+   "of": "clang_Os_p16"
+  },
+  {
+   "id": "clang_O2_p17",
+   "generator": "peephole",
+   "technique": "delete 10 (mul)",
+   "parent": "clang_O2",
+   "code_sha256": "10dd50b58ac8f8079907a4eb9c94e3c74220ec2fe3483636c4cdede3ec21ad31",
+   "metrics": null,
+   "outcome": "duplicate",
+   "of": "clang_Os_p17"
+  },
+  {
+   "id": "clang_O2_p18",
+   "generator": "peephole",
+   "technique": "bypass 10 (mul) with a4",
+   "parent": "clang_O2",
+   "code_sha256": "6113b094befba129d5d008b72216ba4682960d76eb6f11bad08460c83cae000d",
+   "metrics": null,
+   "outcome": "duplicate",
+   "of": "clang_Os_p18"
+  },
+  {
+   "id": "clang_O2_p19",
+   "generator": "peephole",
+   "technique": "delete 11 (add)",
+   "parent": "clang_O2",
+   "code_sha256": "6364d5ce6cbff3442d381362fd807d6d278f41ceffbeb61af117f2e4f9c7a7c3",
+   "metrics": null,
+   "outcome": "duplicate",
+   "of": "clang_Os_p19"
+  },
+  {
+   "id": "clang_O2_p20",
+   "generator": "peephole",
+   "technique": "bypass 11 (add) with a3",
+   "parent": "clang_O2",
+   "code_sha256": "45b802c14792220c11c195e57daa349181b46e6d2718a6c76e50b7c4d1504faa",
+   "metrics": null,
+   "outcome": "duplicate",
+   "of": "clang_Os_p20"
+  },
+  {
+   "id": "clang_O2_p21",
+   "generator": "peephole",
+   "technique": "delete 12 (slli)",
+   "parent": "clang_O2",
+   "code_sha256": "e4d84e58afed4069db11ce798af52ff34bc9ea880b307b7afe05d41271b5f7bb",
+   "metrics": null,
+   "outcome": "duplicate",
+   "of": "clang_Os_p21"
+  },
+  {
+   "id": "clang_O2_p22",
+   "generator": "peephole",
+   "technique": "delete 13 (add)",
+   "parent": "clang_O2",
+   "code_sha256": "e21b804d5591a4130d0d9e7b27e574ba5fb4d3e511610515a5ad087390cbdcae",
+   "metrics": null,
+   "outcome": "duplicate",
+   "of": "clang_Os_p22"
+  },
+  {
+   "id": "clang_O2_p23",
+   "generator": "peephole",
+   "technique": "bypass 13 (add) with t0",
+   "parent": "clang_O2",
+   "code_sha256": "2c86133fad5cca08f2f31c14b4e2c5c03cca74cbdc78e4f8319e11dcc775d30b",
+   "metrics": null,
+   "outcome": "duplicate",
+   "of": "clang_Os_p23"
+  },
+  {
+   "id": "clang_O2_p24",
+   "generator": "peephole",
+   "technique": "delete 14 (add)",
+   "parent": "clang_O2",
+   "code_sha256": "b5008de43b805a86c2e2f3dc8b7abddf855a223a96f357ead8841efef7c1fe68",
+   "metrics": null,
+   "outcome": "duplicate",
+   "of": "clang_Os_p24"
+  },
+  {
+   "id": "clang_O2_p25",
+   "generator": "peephole",
+   "technique": "bypass 14 (add) with a6",
+   "parent": "clang_O2",
+   "code_sha256": "f9d55861adedb398ca54d929698f547e93a58c89f0be05514faa77e1984315f8",
+   "metrics": null,
+   "outcome": "duplicate",
+   "of": "clang_Os_p25"
+  },
+  {
+   "id": "clang_O2_p26",
+   "generator": "peephole",
+   "technique": "delete 15 (add)",
+   "parent": "clang_O2",
+   "code_sha256": "be6069d7f74147af3d8a6e09ee390a31c5a6e5208a6a11db7d2ee9a49267f3a7",
+   "metrics": null,
+   "outcome": "duplicate",
+   "of": "clang_Os_p26"
+  },
+  {
+   "id": "clang_O2_p27",
+   "generator": "peephole",
+   "technique": "bypass 15 (add) with a7",
+   "parent": "clang_O2",
+   "code_sha256": "16cef3967959cc4401783ee03ac118195938b109b3c54253baec17b27b127596",
+   "metrics": null,
+   "outcome": "duplicate",
+   "of": "clang_Os_p27"
+  },
+  {
+   "id": "clang_O2_p28",
+   "generator": "peephole",
+   "technique": "delete 16 (srli)",
+   "parent": "clang_O2",
+   "code_sha256": "00120ad85f823015fef1ab3a753b2de32835cb4620069e833cb0c8014387d97a",
+   "metrics": null,
+   "outcome": "duplicate",
+   "of": "clang_Os_p28"
+  },
+  {
+   "id": "clang_O2_p29",
+   "generator": "peephole",
+   "technique": "delete 17 (sh)",
+   "parent": "clang_O2",
+   "code_sha256": "2918d1925a02daa5d7bc4f5d2a69f54ceab1d268d96b74d02f94ac416e664b12",
+   "metrics": null,
+   "outcome": "duplicate",
+   "of": "clang_Os_p29"
+  },
+  {
+   "id": "clang_O2_p30",
+   "generator": "peephole",
+   "technique": "delete 18 (addi)",
+   "parent": "clang_O2",
+   "code_sha256": "0944dcd63d7932450ec1a48dea107daeeb7a8511ab7aa7fefd5c4f13dab0df43",
+   "metrics": null,
+   "outcome": "duplicate",
+   "of": "clang_Os_p30"
+  },
+  {
+   "id": "clang_O2_p31",
+   "generator": "peephole",
+   "technique": "delete 19 (addi)",
+   "parent": "clang_O2",
+   "code_sha256": "4e7f9e5dbe243c3010bca7b4dde5888d01da9d853107bc9cdf966bbf09d17bce",
+   "metrics": null,
+   "outcome": "duplicate",
+   "of": "clang_Os_p31"
+  },
+  {
+   "id": "clang_O2_p32",
+   "generator": "peephole",
+   "technique": "delete 20 (bne)",
+   "parent": "clang_O2",
+   "code_sha256": "c7dd053e3945981624bb6555ab435f22022565fe1b4e743ceb74b45d36535f94",
+   "metrics": null,
+   "outcome": "duplicate",
+   "of": "clang_Os_p32"
+  }
+ ],
+ "summary": {
+  "candidates": 330,
+  "outcomes": {
+   "duplicate": 43,
+   "failed tests": 268,
+   "verified, kept": 3,
+   "verified, no improvement": 13,
+   "verified, superseded": 3
+  }
+ },
+ "front": [
+  "funnel",
+  "loop2",
+  "loop",
+  "clang_O1",
+  "clang_O2"
+ ]
+}

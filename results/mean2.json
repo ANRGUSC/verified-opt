@@ -1,0 +1,518 @@
+{
+ "kernel": "mean2",
+ "title": "33-bit mean of two words",
+ "contract": "VerifiedOpt.Mean2.Implements",
+ "tools": {
+  "gcc": "riscv64-unknown-elf-gcc (13.2.0-11ubuntu1+12) 13.2.0",
+  "clang": "Ubuntu clang version 18.1.3 (1ubuntu1)"
+ },
+ "baselines": [
+  {
+   "id": "gcc_O0",
+   "compiler": "gcc",
+   "level": "O0",
+   "elf_sha256": "6572645aced80bb800998600020f85f22ecd52a5a70ecca0e9c3513ad4494bf5",
+   "code_sha256": "d04f04081e9fd867b7bababb3aac62b16c97f2359cf78df80c60deeaaea65db0",
+   "metrics": {
+    "static": 26,
+    "code_bytes": 104,
+    "dynamic": 26,
+    "loads": 3,
+    "stores": 3,
+    "input_dependent": false,
+    "memory_accesses": 6
+   },
+   "proof": {
+    "verdict": "PROVED",
+    "seconds": 1.92
+   }
+  },
+  {
+   "id": "gcc_O1",
+   "compiler": "gcc",
+   "level": "O1",
+   "elf_sha256": "5de21870ff466a2d86805a68c15b67e2e1c022ecda89458f097c4b907155f86c",
+   "code_sha256": "f44a17d15bc8a52f3c39399c5ae4e396825f48ab45f14b10a0c9716fc3f2fbdd",
+   "metrics": {
+    "static": 6,
+    "code_bytes": 24,
+    "dynamic": 6,
+    "loads": 0,
+    "stores": 0,
+    "input_dependent": false,
+    "memory_accesses": 0
+   },
+   "proof": {
+    "verdict": "PROVED",
+    "seconds": 1.74
+   }
+  },
+  {
+   "id": "gcc_O2",
+   "compiler": "gcc",
+   "level": "O2",
+   "elf_sha256": "5de21870ff466a2d86805a68c15b67e2e1c022ecda89458f097c4b907155f86c",
+   "code_sha256": "f44a17d15bc8a52f3c39399c5ae4e396825f48ab45f14b10a0c9716fc3f2fbdd",
+   "metrics": {
+    "static": 6,
+    "code_bytes": 24,
+    "dynamic": 6,
+    "loads": 0,
+    "stores": 0,
+    "input_dependent": false,
+    "memory_accesses": 0
+   },
+   "proof": {
+    "verdict": "PROVED",
+    "seconds": 1.82
+   }
+  },
+  {
+   "id": "gcc_O3",
+   "compiler": "gcc",
+   "level": "O3",
+   "elf_sha256": "5de21870ff466a2d86805a68c15b67e2e1c022ecda89458f097c4b907155f86c",
+   "code_sha256": "f44a17d15bc8a52f3c39399c5ae4e396825f48ab45f14b10a0c9716fc3f2fbdd",
+   "metrics": {
+    "static": 6,
+    "code_bytes": 24,
+    "dynamic": 6,
+    "loads": 0,
+    "stores": 0,
+    "input_dependent": false,
+    "memory_accesses": 0
+   },
+   "proof": {
+    "verdict": "PROVED",
+    "seconds": 1.42
+   }
+  },
+  {
+   "id": "gcc_Os",
+   "compiler": "gcc",
+   "level": "Os",
+   "elf_sha256": "5de21870ff466a2d86805a68c15b67e2e1c022ecda89458f097c4b907155f86c",
+   "code_sha256": "f44a17d15bc8a52f3c39399c5ae4e396825f48ab45f14b10a0c9716fc3f2fbdd",
+   "metrics": {
+    "static": 6,
+    "code_bytes": 24,
+    "dynamic": 6,
+    "loads": 0,
+    "stores": 0,
+    "input_dependent": false,
+    "memory_accesses": 0
+   },
+   "proof": {
+    "verdict": "PROVED",
+    "seconds": 1.61
+   }
+  },
+  {
+   "id": "clang_O0",
+   "compiler": "clang",
+   "level": "O0",
+   "elf_sha256": "470966ff9a18047b2f033dd8293505b7a4b0f498f53cae14dcc3ede2bbe70eb8",
+   "code_sha256": "5732caac2aeb988d1307d6e28f24e95e2cab6617a34d7b98adf3215290af56e8",
+   "metrics": {
+    "static": 17,
+    "code_bytes": 68,
+    "dynamic": 17,
+    "loads": 4,
+    "stores": 4,
+    "input_dependent": false,
+    "memory_accesses": 8
+   },
+   "proof": {
+    "verdict": "PROVED",
+    "seconds": 1.54
+   }
+  },
+  {
+   "id": "clang_O1",
+   "compiler": "clang",
+   "level": "O1",
+   "elf_sha256": "dd921dfba5d2bb488110e871f9e9b1c85714769b54ead47b5254704442dd5d2f",
+   "code_sha256": "a93fec5d737a29ac642b6a0dd1f766119759a04bea95c458178b03d634e5bb5f",
+   "metrics": {
+    "static": 6,
+    "code_bytes": 24,
+    "dynamic": 6,
+    "loads": 0,
+    "stores": 0,
+    "input_dependent": false,
+    "memory_accesses": 0
+   },
+   "proof": {
+    "verdict": "PROVED",
+    "seconds": 1.73
+   }
+  },
+  {
+   "id": "clang_O2",
+   "compiler": "clang",
+   "level": "O2",
+   "elf_sha256": "dd921dfba5d2bb488110e871f9e9b1c85714769b54ead47b5254704442dd5d2f",
+   "code_sha256": "a93fec5d737a29ac642b6a0dd1f766119759a04bea95c458178b03d634e5bb5f",
+   "metrics": {
+    "static": 6,
+    "code_bytes": 24,
+    "dynamic": 6,
+    "loads": 0,
+    "stores": 0,
+    "input_dependent": false,
+    "memory_accesses": 0
+   },
+   "proof": {
+    "verdict": "PROVED",
+    "seconds": 1.53
+   }
+  },
+  {
+   "id": "clang_O3",
+   "compiler": "clang",
+   "level": "O3",
+   "elf_sha256": "dd921dfba5d2bb488110e871f9e9b1c85714769b54ead47b5254704442dd5d2f",
+   "code_sha256": "a93fec5d737a29ac642b6a0dd1f766119759a04bea95c458178b03d634e5bb5f",
+   "metrics": {
+    "static": 6,
+    "code_bytes": 24,
+    "dynamic": 6,
+    "loads": 0,
+    "stores": 0,
+    "input_dependent": false,
+    "memory_accesses": 0
+   },
+   "proof": {
+    "verdict": "PROVED",
+    "seconds": 1.12
+   }
+  },
+  {
+   "id": "clang_Os",
+   "compiler": "clang",
+   "level": "Os",
+   "elf_sha256": "dd921dfba5d2bb488110e871f9e9b1c85714769b54ead47b5254704442dd5d2f",
+   "code_sha256": "a93fec5d737a29ac642b6a0dd1f766119759a04bea95c458178b03d634e5bb5f",
+   "metrics": {
+    "static": 6,
+    "code_bytes": 24,
+    "dynamic": 6,
+    "loads": 0,
+    "stores": 0,
+    "input_dependent": false,
+    "memory_accesses": 0
+   },
+   "proof": {
+    "verdict": "PROVED",
+    "seconds": 1.04
+   }
+  }
+ ],
+ "candidates": [
+  {
+   "id": "carryless",
+   "generator": "external",
+   "technique": "AI-written: common bits plus half of the differing bits, so no carry is lost",
+   "parent": null,
+   "elf_sha256": "ce2011ceebc5bf3f1aec1e5b8d06b515674aadaab0302c65e2f3926331eded04",
+   "code_sha256": "beacc57b6bd8f27e0021635e8e153470d856fe6a7a2d8578e36622ebc8ed0b29",
+   "metrics": {
+    "static": 5,
+    "code_bytes": 20,
+    "dynamic": 5,
+    "loads": 0,
+    "stores": 0,
+    "input_dependent": false,
+    "memory_accesses": 0
+   },
+   "proof": {
+    "verdict": "PROVED",
+    "seconds": 0.91
+   },
+   "outcome": "verified, kept"
+  },
+  {
+   "id": "overflow",
+   "generator": "external",
+   "technique": "AI-written and wrong: loses the carry of the 32-bit sum",
+   "parent": null,
+   "elf_sha256": "c1bcdb02142b4f602fb3c28507aeaa91a8600ad43c82b41ad5450d2383af803d",
+   "code_sha256": "829c488460ff000b46cba90322e58c01cf4ee9e32dec576e5224c4f37134f2a7",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "carryless_p0",
+   "generator": "peephole",
+   "technique": "delete 0 (and)",
+   "parent": "carryless",
+   "elf_sha256": "f49ee5f1f81d6550b285a4f0a9cb06db591eed1a4cdba968d5d0d63558471917",
+   "code_sha256": "a0aeb345ed09676f950a6cdcf31d8729bfcf2bec703cd6dba94cfcdc0fb55a07",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "carryless_p1",
+   "generator": "peephole",
+   "technique": "bypass 0 (and) with a0",
+   "parent": "carryless",
+   "elf_sha256": "c7df3bf0a161daad70646ec18cb43310cebb9005e43c1ea673693d6e7657a2fd",
+   "code_sha256": "f277e59d6cd03535b105d2982fd8767428ce3170dafed9952ecbade68cc7945e",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "carryless_p2",
+   "generator": "peephole",
+   "technique": "bypass 0 (and) with a1",
+   "parent": "carryless",
+   "elf_sha256": "c16e1b9acde2f386d950c137beefb5f2048b11d694c7b22fb1dce4d28f65bd33",
+   "code_sha256": "df6a2b9be58fd4aab2a74e5fcb6d47ac2bf86e3f37e74604ae90b4483d3d685c",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "carryless_p3",
+   "generator": "peephole",
+   "technique": "delete 1 (xor)",
+   "parent": "carryless",
+   "elf_sha256": "7873c58439ec56da8ce789be586d94207636970a7d152aacce760afa48c06126",
+   "code_sha256": "41aae0a4b1f6f7c64cb6dcca35710161312cf648f96ac2f6f48eda06f336913c",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "carryless_p4",
+   "generator": "peephole",
+   "technique": "bypass 1 (xor) with a1",
+   "parent": "carryless",
+   "elf_sha256": "926344c35a745c2af55947c89d7c4ed446a3b4f857d2a6e516d8491769f3876c",
+   "code_sha256": "b1469b44b2d93442583b38c3e8197175d0dd523216391a7b6b4de787f85b5240",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "carryless_p5",
+   "generator": "peephole",
+   "technique": "delete 2 (srli)",
+   "parent": "carryless",
+   "elf_sha256": "465033a3a3f2f940369a43a43ccd7aee836f4150d87bd97de4132ec2bea2a795",
+   "code_sha256": "a4dec73cc05c774188f55e61b8f1171d20eec5c0197b9814a0f624b8e54106c8",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "carryless_p6",
+   "generator": "peephole",
+   "technique": "delete 3 (add)",
+   "parent": "carryless",
+   "elf_sha256": "0e2bfdf8ff3e2d34a22f1de9a995f0918b21f653f899a9d9cdb83d7641fba400",
+   "code_sha256": "7c5485e0c7e185e622401d27b5752f7b62c4c604acbbb50c08a503bab6592ee9",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "carryless_p7",
+   "generator": "peephole",
+   "technique": "bypass 3 (add) with a2",
+   "parent": "carryless",
+   "code_sha256": "7c5485e0c7e185e622401d27b5752f7b62c4c604acbbb50c08a503bab6592ee9",
+   "metrics": null,
+   "outcome": "duplicate",
+   "of": "carryless_p6"
+  },
+  {
+   "id": "gcc_Os_p0",
+   "generator": "peephole",
+   "technique": "delete 0 (add)",
+   "parent": "gcc_Os",
+   "elf_sha256": "7cebcf80a2d8fefe9f0152663fc7615147874cf57d0ea0a1bf7f455f2e66bbcf",
+   "code_sha256": "57249127af412aa489f3266afc2ab727283ca1ad093071baa0a0ef52ed5a5409",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "gcc_Os_p1",
+   "generator": "peephole",
+   "technique": "bypass 0 (add) with a0",
+   "parent": "gcc_Os",
+   "elf_sha256": "3b73311d6db6537900d4b169339505eeee2d650a831557a5b1e31c957f54b0ca",
+   "code_sha256": "c6c69fedff91ac37812464f339266cf753f7e1a6890f61a197c7a963460f02ee",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "gcc_Os_p2",
+   "generator": "peephole",
+   "technique": "delete 1 (sltu)",
+   "parent": "gcc_Os",
+   "elf_sha256": "7ea78fdcb2499c5b69ee20f3482aab8f0397402de97812107d86d78fd3c38e3e",
+   "code_sha256": "cffe313dab79565a7d9e6f690b7bd5a1563bab0d9e14d99c45066ff3bd90aba3",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "gcc_Os_p3",
+   "generator": "peephole",
+   "technique": "bypass 1 (sltu) with a1",
+   "parent": "gcc_Os",
+   "elf_sha256": "9b66c2f5aaf6bc614816b0eee88a75fa08ca71ed5925297ea6afe8e1336dd201",
+   "code_sha256": "de39e01fc8c803d4e003436d5c7055a1636b860d772e0ab556e139cb961dbd1c",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "gcc_Os_p4",
+   "generator": "peephole",
+   "technique": "delete 2 (slli)",
+   "parent": "gcc_Os",
+   "elf_sha256": "8bf4ea657dcf03368d2d97d6908e5f42c2676be7adba527081c1b91f098e0dc5",
+   "code_sha256": "d47d792d7ad303e1808b999fc0eb8cd86f3d636b48eae1dc1a15b1dc69d141b6",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "gcc_Os_p5",
+   "generator": "peephole",
+   "technique": "delete 3 (srli)",
+   "parent": "gcc_Os",
+   "elf_sha256": "98ddabe251645873c8a35e6ead33ef2cdcfa841bb8a73bdac121ee8a98e637a2",
+   "code_sha256": "e63d83cfaa90b1b0a078a6928b7fcd7c6091a26c7b646b65446bd14bc921b095",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "gcc_Os_p6",
+   "generator": "peephole",
+   "technique": "delete 4 (or)",
+   "parent": "gcc_Os",
+   "elf_sha256": "1dba3ef12ed6ae463d9ec4151c74ad2854fbc353757169573e21518f41de3b2d",
+   "code_sha256": "d5faad4fb7695d1f6c11f38d11715f9b51357c4edb9387a8f2cd827ce5a8fa0c",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "gcc_Os_p7",
+   "generator": "peephole",
+   "technique": "bypass 4 (or) with a1",
+   "parent": "gcc_Os",
+   "code_sha256": "d5faad4fb7695d1f6c11f38d11715f9b51357c4edb9387a8f2cd827ce5a8fa0c",
+   "metrics": null,
+   "outcome": "duplicate",
+   "of": "gcc_Os_p6"
+  },
+  {
+   "id": "clang_Os_p0",
+   "generator": "peephole",
+   "technique": "delete 0 (add)",
+   "parent": "clang_Os",
+   "elf_sha256": "d1a592a7f3ead37d511e6529e19d1688621cc01226d32e538b31ab7ddbca4a0f",
+   "code_sha256": "e31fa04f84b16862471f2938021b111467ae94add67027935bbd5c7e8b32fdd1",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "clang_Os_p1",
+   "generator": "peephole",
+   "technique": "bypass 0 (add) with a1",
+   "parent": "clang_Os",
+   "elf_sha256": "bd0375122efbe42e2ba978ea374492cd2314e8228846d60803e4cb174a3d0f07",
+   "code_sha256": "047458b5086595364db6d286a32e938fca9926ff51a5cb47e747f9bc91585c0d",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "clang_Os_p2",
+   "generator": "peephole",
+   "technique": "delete 1 (sltu)",
+   "parent": "clang_Os",
+   "elf_sha256": "8b4700d8b36cf6ecb3ac97ff77a9d100d51f3d38d4c7883f123422fd3ead696c",
+   "code_sha256": "fd415650da35c40bc366e7dd73a3416a03197fa31cb1b54e84042acdb4d25b12",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "clang_Os_p3",
+   "generator": "peephole",
+   "technique": "bypass 1 (sltu) with a0",
+   "parent": "clang_Os",
+   "elf_sha256": "d1e8a26f47c27670e89164ea913ffacb86c80f9a6471f51fb8a262851334cf55",
+   "code_sha256": "1040719ed4fcdad716d23d0192551da7354f55e4bab78043aea4f6009c85446a",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "clang_Os_p4",
+   "generator": "peephole",
+   "technique": "delete 2 (srli)",
+   "parent": "clang_Os",
+   "elf_sha256": "e446b1913234349e295bf8ee0549db5307aafc8eb54c76bd7f7215a7add74762",
+   "code_sha256": "db4a091463abde044254746b4b2d3465b9ae176223c66589aacd6090d692fc27",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "clang_Os_p5",
+   "generator": "peephole",
+   "technique": "delete 3 (slli)",
+   "parent": "clang_Os",
+   "elf_sha256": "f587c200ed274188f57ce27ce2e365947bb8ab944eb0a26920d186526bd89648",
+   "code_sha256": "e69e5f5760bebb00990ab45ec91b8f467100003c8aee0033d240e320b0c2c206",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "clang_Os_p6",
+   "generator": "peephole",
+   "technique": "delete 4 (or)",
+   "parent": "clang_Os",
+   "elf_sha256": "a1d0a15814d25ad0a00d3edcaa51524299d9c8756582b48b51ce3bdda3e461c7",
+   "code_sha256": "699473e5c13690fd6f4e079bf078c631ef44336ccf6409ebbd05056efa58fc5d",
+   "metrics": null,
+   "outcome": "failed tests",
+   "reason": "wrong result"
+  },
+  {
+   "id": "clang_Os_p7",
+   "generator": "peephole",
+   "technique": "bypass 4 (or) with a1",
+   "parent": "clang_Os",
+   "code_sha256": "699473e5c13690fd6f4e079bf078c631ef44336ccf6409ebbd05056efa58fc5d",
+   "metrics": null,
+   "outcome": "duplicate",
+   "of": "clang_Os_p6"
+  }
+ ],
+ "summary": {
+  "candidates": 26,
+  "outcomes": {
+   "duplicate": 3,
+   "failed tests": 22,
+   "verified, kept": 1
+  }
+ },
+ "front": [
+  "carryless"
+ ]
+}

@@ -1,0 +1,21 @@
+{
+ "version": "1.3.0",
+ "packagesDir": ".lake/packages",
+ "packages": [
+  {
+   "url": "https://github.com/ANRGUSC/rv2lean.git",
+   "type": "git",
+   "subDir": null,
+   "scope": "",
+   "rev": "674022be51a0ec34b43f199c234813b130b8546e",
+   "name": "rv2lean",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "674022be51a0ec34b43f199c234813b130b8546e",
+   "inherited": false,
+   "configFile": "lakefile.toml"
+  }
+ ],
+ "name": "verified_opt",
+ "lakeDir": ".lake",
+ "fixedToolchain": false
+}

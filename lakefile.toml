@@ -1,0 +1,12 @@
+name = "verified_opt"
+version = "0.1.0"
+defaultTargets = ["VerifiedOpt"]
+
+[[require]]
+name = "rv2lean"
+git = "https://github.com/ANRGUSC/rv2lean.git"
+rev = "674022be51a0ec34b43f199c234813b130b8546e"
+
+[[lean_lib]]
+name = "VerifiedOpt"
+globs = ["VerifiedOpt.+"]
