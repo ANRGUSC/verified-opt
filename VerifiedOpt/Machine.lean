@@ -124,8 +124,8 @@ def step (C : Shape) (i : Instr) (σ : Sym) : Option Sym :=
 
 /-- Memory events that a program may add to the trace. -/
 def Allowed (C : Shape) (ρ : Env) : Event → Prop
-  | .load a n => a % n = 0 ∧ ∃ j, ρ.base j ≤ a ∧ a + n ≤ ρ.base j + (C.at j).size
-  | .store a n _ => a % n = 0 ∧ ∃ j, (C.at j).writable = true ∧
+  | .load a n => 0 < n ∧ a % n = 0 ∧ ∃ j, ρ.base j ≤ a ∧ a + n ≤ ρ.base j + (C.at j).size
+  | .store a n _ => 0 < n ∧ a % n = 0 ∧ ∃ j, (C.at j).writable = true ∧
       ρ.base j ≤ a ∧ a + n ≤ ρ.base j + (C.at j).size
   | .fence .. => False
 
@@ -332,7 +332,7 @@ theorem Rel.load (pl : Placed C ρ s₀.memory) (h : Rel C ρ s₀ σ s) (lt : �
             rw [List.mem_append, List.mem_singleton] at hev
             rcases hev with hev | rfl
             · exact n2 ev hev
-            · exact ⟨width_cases hw _ _ (pl.aligned j) ha.2, j, by omega, by omega⟩
+            · exact ⟨wpos, width_cases hw _ _ (pl.aligned j) ha.2, j, by omega, by omega⟩
     · contradiction
 
 theorem Rel.store (pl : Placed C ρ s₀.memory) (h : Rel C ρ s₀ σ s) (lt : σ.pc + 4 < 4294967296)
@@ -372,7 +372,7 @@ theorem Rel.store (pl : Placed C ρ s₀.memory) (h : Rel C ρ s₀ σ s) (lt : 
         rw [List.mem_append, List.mem_singleton] at hev
         rcases hev with hev | rfl
         · exact n2 ev hev
-        · exact ⟨width_cases hw _ _ (pl.aligned j) h2, j, h3, by omega, by omega⟩
+        · exact ⟨by omega, width_cases hw _ _ (pl.aligned j) h2, j, h3, by omega, by omega⟩
     · contradiction
 
 theorem sext_small (n x : Nat) (h : x < 2^(n-1)) (hn : 0 < n) (h32 : n ≤ 32) :

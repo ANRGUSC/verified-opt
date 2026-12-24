@@ -258,8 +258,8 @@ structure Clean (C : Shape) (base : Nat → Nat) (ra : Nat) (s t : State) : Prop
   /-- every access is aligned and inside a declared region -/
   events : ∃ new, t.events = s.events ++ new ∧
     ∀ e ∈ new, match e with
-      | .load a n => a % n = 0 ∧ ∃ j, base j ≤ a ∧ a + n ≤ base j + (C.at j).size
-      | .store a n _ => a % n = 0 ∧ ∃ j, (C.at j).writable = true ∧
+      | .load a n => 0 < n ∧ a % n = 0 ∧ ∃ j, base j ≤ a ∧ a + n ≤ base j + (C.at j).size
+      | .store a n _ => 0 < n ∧ a % n = 0 ∧ ∃ j, (C.at j).writable = true ∧
           base j ≤ a ∧ a + n ≤ base j + (C.at j).size
       | .fence .. => False
 
