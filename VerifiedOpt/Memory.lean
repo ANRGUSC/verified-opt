@@ -55,7 +55,7 @@ theorem bytes_congr {f g : Nat → Nat} {w : Nat} (h : ∀ i, i < w → f i = g 
 theorem bytes_lt {f : Nat → Nat} {w : Nat} (h : ∀ i, i < w → f i < 256) :
     bytes f w < 256^w := by
   induction w with
-  | zero => decide
+  | zero => simp [bytes]
   | succ w ih =>
     have a := ih (fun i hi => h i (by omega))
     have b := Nat.mul_le_mul_right (256^w) (show f w ≤ 255 by have := h w (by omega); omega)
@@ -127,7 +127,7 @@ theorem val_bytesE (ρ : Env) (j off w : Nat) :
     (bytesE j off w).val ρ = bytes (fun i => ρ.byte j (off+i)) w := by
   induction w with
   | zero => rfl
-  | succ w ih => rw [bytesE, E.val_insert, ih, bytes, E.val, Nat.mul_comm, Nat.add_comm]
+  | succ w ih => rw [bytesE, E.val_insert, ih, bytes, E.val, Nat.mul_comm (256^w), Nat.add_comm]
 
 def lookup (cap : Caps) (j off w : Nat) : List Wr → Option V
   | [] => if Nat.ble w 4 then some (mk cap (bytesE j off w) 4294967295) else none
@@ -187,7 +187,7 @@ theorem lookup_ok {C : Shape} {ρ : Env} {m : List Byte} (pl : Placed C ρ m)
   | cons e t ih =>
     intro ok v h
     have a := ok e (List.mem_cons_self ..)
-    have rest := ih (fun e h => ok e (List.mem_cons_of_mem _ h))
+    have rest := @ih (fun e h => ok e (List.mem_cons_of_mem _ h))
     have eb := pl.below e.j
     have ei := pl.inside e.j
     have ef := a.fits
