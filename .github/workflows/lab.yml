@@ -50,12 +50,5 @@ jobs:
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends gcc-riscv64-unknown-elf binutils-riscv64-unknown-elf clang-18 >/dev/null
           echo BEGIN
-          time PYTHONPATH=src python3 -m verified_opt optimize --output out/results --ship
-          PYTHONPATH=src python3 -m verified_opt emit
+          time PYTHONPATH=src python3 -m verified_opt optimize --output build/results
           echo END
-          mv artifacts Binaries out/
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
-        if: always() && hashFiles('lab/search') != ''
-        with:
-          name: search
-          path: out

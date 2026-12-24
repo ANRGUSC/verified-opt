@@ -51,10 +51,10 @@ def dominated(m, others):
 
 
 class Search:
-    def __init__(self, name, work, with_proofs=True, log=print):
+    def __init__(self, name, work, with_proofs=True, verdicts=None, log=print):
         self.kernel, self.name = kernels.KERNELS[name], name
         self.work = Path(work) / name
-        self.with_proofs, self.log = with_proofs, log
+        self.with_proofs, self.verdicts, self.log = with_proofs, verdicts, log
         self.word = "verified" if with_proofs else "tested only"
         self.baselines, self.candidates, self.seen = [], [], {}
         self.work.mkdir(parents=True, exist_ok=True)
@@ -68,12 +68,18 @@ class Search:
         return image, digest, m, why
 
     def prove(self, entries):
-        """Attach verdicts to the entries that passed the tests."""
+        """Attach verdicts to the entries that passed the tests.
+
+        A recorded verdict counts only for the same program, by code digest."""
         todo = [e for e in entries if e["metrics"]]
-        if self.with_proofs:
+        if self.verdicts is not None:
+            for e in todo:
+                e["proof"] = self.verdicts.get((self.name, e["id"], e["code_sha256"]), dict(verdict="NOT_RUN"))
+        elif self.with_proofs:
             jobs = [(self.kernel, f"{self.name}_{e['id']}", e["_image"], e["metrics"]["dynamic"]) for e in todo]
             for e, v in zip(todo, prove.check_all(jobs)):
                 e["proof"] = v
+                self.log(prove.record(self.name, e["id"], e["code_sha256"], v))
         else:
             for e in todo:
                 e["proof"] = dict(verdict="NOT_RUN")

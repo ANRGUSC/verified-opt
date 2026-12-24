@@ -1,5 +1,6 @@
 """Ask Lean about candidate binaries."""
 from concurrent.futures import ThreadPoolExecutor
+import json
 import os
 from pathlib import Path
 import shutil
@@ -50,3 +51,17 @@ def check_all(jobs):
         return [dict(verdict="NOT_RUN") for _ in jobs]
     with ThreadPoolExecutor(os.cpu_count()) as pool:
         return list(pool.map(lambda j: check(*j), jobs))
+
+
+def record(kernel, ident, digest, verdict):
+    """One log line per verdict, so that a CI log is enough to rebuild the results."""
+    return "VERDICT " + json.dumps([kernel, ident, digest, verdict])
+
+
+def recorded(path):
+    out = {}
+    for line in Path(path).read_text().splitlines():
+        if line.startswith("VERDICT "):
+            kernel, ident, digest, verdict = json.loads(line[8:])
+            out[kernel, ident, digest] = verdict
+    return out

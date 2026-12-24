@@ -28,8 +28,9 @@ def table(report):
 
 
 def optimize(args):
+    verdicts = prove.recorded(args.verdicts) if args.verdicts else None
     for name in args.kernel or kernels.KERNELS:
-        s = search.Search(name, args.work, with_proofs=not args.no_proofs).run()
+        s = search.Search(name, args.work, with_proofs=not args.no_proofs, verdicts=verdicts).run()
         s.save(args.output / f"{name}.json")
         table(s.report())
         if args.ship:
@@ -123,6 +124,7 @@ def main(argv=None):
     q = commands.add_parser("optimize", help="run the search loop")
     q.add_argument("kernel", nargs="*")
     q.add_argument("--no-proofs", action="store_true", help="only build, test and measure")
+    q.add_argument("--verdicts", type=Path, help="take Lean verdicts from the log of an earlier run")
     q.add_argument("--work", type=Path, default=build.ROOT / "build/search")
     q.add_argument("--output", type=Path, default=RESULTS)
     q.add_argument("--ship", action="store_true", help="copy verified programs to artifacts/")
