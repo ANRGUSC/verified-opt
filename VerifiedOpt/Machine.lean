@@ -146,7 +146,9 @@ theorem read_write (s : State) (d r : Reg) (v : Nat) :
   · simp [hd]
   · by_cases hr : r = d
     · subst hr; simp [hd, mask_mask]
-    · by_cases h0 : r = 0 <;> simp [hd, hr, h0]
+    · by_cases h0 : r = 0
+      · subst h0; simp [hd, hr]
+      · simp [hd, hr, h0]
 
 theorem get_write {σ σ' : Sym} {d : Reg} {v : V} (e : σ.write d v = some σ')
     (len : σ.regs.length = 32) :
@@ -170,9 +172,9 @@ theorem get_write {σ σ' : Sym} {d : Reg} {v : V} (e : σ.write d v = some σ')
     · subst hr
       have a : Nat.beq r.val 0 = false := by
         apply Bool.eq_false_iff.mpr; rw [ne_eq, Nat.beq_eq]; exact z
-      simp [a, hd, List.getElem?_set, len]
+      simp [a, hd, len]
     · have ne : d.val ≠ r.val := fun h => hr (Fin.ext h.symm)
-      simp [hr, List.getElem?_set, ne]
+      simp [hr, ne]
 
 section
 variable {C : Shape} {ρ : Env} {s₀ s : State} {σ σ' : Sym}
@@ -357,7 +359,7 @@ theorem Rel.store (pl : Placed C ρ s₀.memory) (h : Rel C ρ s₀ σ s) (lt : 
       refine ⟨_, rfl, ?_⟩
       rw [adr, Stride.put_ok (next s) s.memory _ _ _ rfl fit]
       obtain ⟨new, n1, n2⟩ := h.events
-      refine ⟨h.live, next_pc h.pc lt, h.len, h.regs, ?_, ?_, new ++ [.store (ρ.base j + off) w _], ?_, ?_⟩
+      refine ⟨h.live, next_pc h.pc lt, h.len, h.regs, ?_, ?_, new ++ [.store (ρ.base j + off) w (Machine.RiscV.read s x)], ?_, ?_⟩
       · intro ev hev
         rcases List.mem_cons.mp hev with rfl | hev
         · exact ⟨h1, h3, by rw [← hx.1]; exact hx⟩
