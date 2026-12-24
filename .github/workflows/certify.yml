@@ -24,14 +24,13 @@ jobs:
           tar xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP"
           "$RUNNER_TEMP/elan-init" -y --default-toolchain none
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
-      - name: Build
-        run: lake build Binaries.mean2_carryless Binaries.mean16_packed Binaries.fir5_funnel Binaries.fir5_clang_O3 Binaries.firn_loop2 Binaries.firn_clang_O1
+      - name: Build every binary's module
+        run: lake build VerifiedOpt Binaries
+      - name: List the final theorems
+        id: final
+        run: echo "names=$(ls Binaries | sed -E 's/(.*)\.lean/Binaries.\1.correct/' | tr '\n' ' ')" >> "$GITHUB_OUTPUT"
       - uses: ANRGUSC/lean-certify@f987454b1862b2f6fa955cf10e757621e828d02e
         with:
           checkers: doppio,con-leche,leap
-          theorems: >-
-            VerifiedOpt.accepts_ok VerifiedOpt.FirN.prove
-            Binaries.mean2_carryless.correct Binaries.mean16_packed.correct
-            Binaries.fir5_funnel.correct Binaries.fir5_clang_O3.correct
-            Binaries.firn_loop2.correct Binaries.firn_clang_O1.correct
+          theorems: VerifiedOpt.accepts_ok VerifiedOpt.FirN.prove ${{ steps.final.outputs.names }}
           mode: advisory
