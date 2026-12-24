@@ -14,7 +14,7 @@ def Implements (rom : Image) : Prop :=
 
 def shape : Shape := [{ size := stackBudget, writable := true }]
 def args (r : Nat) : Option E := if Nat.beq r 2 then some (spE 0) else none
-def ab : E := E.add (.cons 1 (.reg 10) .nil) (.cons 1 (.reg 11) .nil)
+def ab : E := E.addX (.cons 1 (.reg 10) .nil) (.cons 1 (.reg 11) .nil)
 def expect : Expect := { result := some (E.shift shape.cap ab 1) }
 
 theorem prove {rom : Image} {ops : List Instr} {fuel : Nat} (code : Code rom ops)
@@ -63,18 +63,16 @@ theorem prove {rom : Image} {ops : List Instr} {fuel : Nat} (code : Code rom ops
       omega
     · cases he)
   refine ⟨t, r, ?_, cl.returned ?_ ?_⟩
-  · rw [res _ rfl, E.val_shift pl.ok]
-    have x := E.val_add (envOf shape s B) (.cons 1 (.reg 10) .nil) (.cons 1 (.reg 11) .nil)
-    have ra' : (envOf shape s B).reg 10 = a := (regs 10).trans ha
+  · have ra' : (envOf shape s B).reg 10 = a := (regs 10).trans ha
     have rb' : (envOf shape s B).reg 11 = b := (regs 11).trans hb
     have la : a < 4294967296 := ha ▸ read_small s 10
     have lb : b < 4294967296 := hb ▸ read_small s 11
     have e : ab.val (envOf shape s B) = a + b := by
-      change 1 * (envOf shape s B).reg 10 + (1 * (envOf shape s B).reg 11 + 0) = _
-      rw [ra', rb']; omega
-    rw [e]
-    unfold Spec.mean2
-    omega
+      unfold ab
+      rw [E.val_addX]
+      simp only [E.val, ra', rb', Nat.one_mul, Nat.add_zero]
+    rw [res _ rfl, E.val_shift pl.ok, e, Spec.mean2, Nat.pow_one]
+    exact Nat.mod_eq_of_lt (by omega)
   · intro j w; match j with
     | 0 => exact List.mem_singleton.mpr rfl
     | j+1 => cases w
