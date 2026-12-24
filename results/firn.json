@@ -42,7 +42,7 @@
    },
    "proof": {
     "verdict": "PROVED",
-    "seconds": 2.26
+    "seconds": 2.61
    }
   },
   {
@@ -61,7 +61,7 @@
    },
    "proof": {
     "verdict": "PROVED",
-    "seconds": 2.46
+    "seconds": 2.39
    }
   },
   {
@@ -99,7 +99,7 @@
    },
    "proof": {
     "verdict": "PROVED",
-    "seconds": 2.36
+    "seconds": 2.16
    }
   },
   {
@@ -137,7 +137,7 @@
    },
    "proof": {
     "verdict": "PROVED",
-    "seconds": 2.16
+    "seconds": 2.38
    }
   },
   {
@@ -156,7 +156,7 @@
    },
    "proof": {
     "verdict": "PROVED",
-    "seconds": 1.82
+    "seconds": 2.04
    }
   },
   {
@@ -175,7 +175,7 @@
    },
    "proof": {
     "verdict": "PROVED",
-    "seconds": 1.78
+    "seconds": 1.91
    }
   },
   {
@@ -194,7 +194,7 @@
    },
    "proof": {
     "verdict": "PROVED",
-    "seconds": 1.8
+    "seconds": 1.69
    }
   }
  ],
@@ -216,7 +216,7 @@
    },
    "proof": {
     "verdict": "PROVED",
-    "seconds": 1.86
+    "seconds": 2.7
    },
    "outcome": "verified, kept"
   },
@@ -237,9 +237,133 @@
    },
    "proof": {
     "verdict": "PROVED",
-    "seconds": 2.29
+    "seconds": 3.28
    },
    "outcome": "verified, kept"
+  },
+  {
+   "id": "ordered_gcc_O1",
+   "generator": "external source, recompiled",
+   "technique": "AI-written C: packed pointer loop, two outputs per iteration, in the order of the assembly loop",
+   "parent": null,
+   "elf_sha256": "6345161013b8db2152cc5275d6f11833538ba816b8b716a0d9e09a14d29a2c9c",
+   "code_sha256": "ac50f3214f29df6ec68a653fdb6f1a79091d670cc8c1f937b161564a24d548e7",
+   "metrics": {
+    "static": 25,
+    "code_bytes": 100,
+    "dynamic": 552,
+    "loads": 34,
+    "stores": 32,
+    "memory_accesses": 66
+   },
+   "proof": {
+    "verdict": "PROVED",
+    "seconds": 2.56
+   },
+   "outcome": "verified, no improvement"
+  },
+  {
+   "id": "ordered_gcc_O2",
+   "generator": "external source, recompiled",
+   "technique": "AI-written C: packed pointer loop, two outputs per iteration, in the order of the assembly loop",
+   "parent": null,
+   "elf_sha256": "177647de901fa27bef552bade7da5c99ca01701aeba9c53d2e5c4bdca18f5340",
+   "code_sha256": "9ba6cff343bdf1aa3e0f1b1ab5d201e141ea1ba75ae727955445b53daf802590",
+   "metrics": {
+    "static": 25,
+    "code_bytes": 100,
+    "dynamic": 552,
+    "loads": 34,
+    "stores": 32,
+    "memory_accesses": 66
+   },
+   "proof": {
+    "verdict": "PROVED",
+    "seconds": 2.45
+   },
+   "outcome": "verified, no improvement"
+  },
+  {
+   "id": "ordered_gcc_O3",
+   "generator": "external source, recompiled",
+   "technique": "AI-written C: packed pointer loop, two outputs per iteration, in the order of the assembly loop",
+   "parent": null,
+   "code_sha256": "9ba6cff343bdf1aa3e0f1b1ab5d201e141ea1ba75ae727955445b53daf802590",
+   "metrics": null,
+   "outcome": "duplicate",
+   "of": "ordered_gcc_O2"
+  },
+  {
+   "id": "ordered_gcc_Os",
+   "generator": "external source, recompiled",
+   "technique": "AI-written C: packed pointer loop, two outputs per iteration, in the order of the assembly loop",
+   "parent": null,
+   "elf_sha256": "e1a0d18118be69f8e84c7cf9b5210eaff9570e02e41cef6bf7eb7a33cf75a75b",
+   "code_sha256": "fc2de574b64705e60a2555da48336e895391fbb49e5493559b0fb2f5cb2d6391",
+   "metrics": {
+    "static": 26,
+    "code_bytes": 104,
+    "dynamic": 522,
+    "loads": 34,
+    "stores": 32,
+    "memory_accesses": 66
+   },
+   "proof": {
+    "verdict": "PROVED",
+    "seconds": 2.69
+   },
+   "outcome": "verified, no improvement"
+  },
+  {
+   "id": "ordered_clang_O1",
+   "generator": "external source, recompiled",
+   "technique": "AI-written C: packed pointer loop, two outputs per iteration, in the order of the assembly loop",
+   "parent": null,
+   "elf_sha256": "d09e28adc7435ec738b9d01aa04f4c75573da14cbc375a66e517ae4e4e932902",
+   "code_sha256": "452f8caf16e78c3bebb0aa2e94efc788b2069b8a67a619c8ba7004003323ecb5",
+   "metrics": {
+    "static": 25,
+    "code_bytes": 100,
+    "dynamic": 552,
+    "loads": 34,
+    "stores": 32,
+    "memory_accesses": 66
+   },
+   "proof": {
+    "verdict": "PROVED",
+    "seconds": 2.78
+   },
+   "outcome": "verified, no improvement"
+  },
+  {
+   "id": "ordered_clang_O2",
+   "generator": "external source, recompiled",
+   "technique": "AI-written C: packed pointer loop, two outputs per iteration, in the order of the assembly loop",
+   "parent": null,
+   "code_sha256": "452f8caf16e78c3bebb0aa2e94efc788b2069b8a67a619c8ba7004003323ecb5",
+   "metrics": null,
+   "outcome": "duplicate",
+   "of": "ordered_clang_O1"
+  },
+  {
+   "id": "ordered_clang_O3",
+   "generator": "external source, recompiled",
+   "technique": "AI-written C: packed pointer loop, two outputs per iteration, in the order of the assembly loop",
+   "parent": null,
+   "code_sha256": "452f8caf16e78c3bebb0aa2e94efc788b2069b8a67a619c8ba7004003323ecb5",
+   "metrics": null,
+   "outcome": "duplicate",
+   "of": "ordered_clang_O1"
+  },
+  {
+   "id": "ordered_clang_Os",
+   "generator": "external source, recompiled",
+   "technique": "AI-written C: packed pointer loop, two outputs per iteration, in the order of the assembly loop",
+   "parent": null,
+   "code_sha256": "452f8caf16e78c3bebb0aa2e94efc788b2069b8a67a619c8ba7004003323ecb5",
+   "metrics": null,
+   "outcome": "duplicate",
+   "of": "ordered_clang_O1"
   },
   {
    "id": "packed_gcc_O1",
@@ -331,7 +455,7 @@
    },
    "proof": {
     "verdict": "PROVED",
-    "seconds": 2.06
+    "seconds": 2.47
    },
    "outcome": "verified, no improvement"
   },
@@ -364,6 +488,254 @@
    "metrics": null,
    "outcome": "duplicate",
    "of": "packed_clang_O1"
+  },
+  {
+   "id": "pointer_gcc_O1",
+   "generator": "external source, recompiled",
+   "technique": "AI-written C: packed filter as a pointer loop, two outputs per iteration",
+   "parent": null,
+   "elf_sha256": "64f7fa554dc5a1dd7567199e6fd9acbdccbd75885da6f2499cba1b0476a60636",
+   "code_sha256": "fcb9942197701745f6f18a06cd32b5ec6e20a9a7729eb94d71d7b026b419d676",
+   "metrics": {
+    "static": 25,
+    "code_bytes": 100,
+    "dynamic": 552,
+    "loads": 34,
+    "stores": 32,
+    "memory_accesses": 66
+   },
+   "proof": {
+    "verdict": "PROVED",
+    "seconds": 2.86
+   },
+   "outcome": "verified, no improvement"
+  },
+  {
+   "id": "pointer_gcc_O2",
+   "generator": "external source, recompiled",
+   "technique": "AI-written C: packed filter as a pointer loop, two outputs per iteration",
+   "parent": null,
+   "elf_sha256": "952d5e07e1f12bb04ab3b1b29b52ebf916034deed893c7b797272835545f943c",
+   "code_sha256": "1094372070109b9c9c9c3d065dd8dedaaa1ba344fc39ee396160f8456f4f1bb0",
+   "metrics": {
+    "static": 25,
+    "code_bytes": 100,
+    "dynamic": 552,
+    "loads": 34,
+    "stores": 32,
+    "memory_accesses": 66
+   },
+   "proof": {
+    "verdict": "PROVED",
+    "seconds": 3.02
+   },
+   "outcome": "verified, no improvement"
+  },
+  {
+   "id": "pointer_gcc_O3",
+   "generator": "external source, recompiled",
+   "technique": "AI-written C: packed filter as a pointer loop, two outputs per iteration",
+   "parent": null,
+   "code_sha256": "1094372070109b9c9c9c3d065dd8dedaaa1ba344fc39ee396160f8456f4f1bb0",
+   "metrics": null,
+   "outcome": "duplicate",
+   "of": "pointer_gcc_O2"
+  },
+  {
+   "id": "pointer_gcc_Os",
+   "generator": "external source, recompiled",
+   "technique": "AI-written C: packed filter as a pointer loop, two outputs per iteration",
+   "parent": null,
+   "elf_sha256": "62f9a17a81cd525d3044e811d544ef4e479a76f442d815556184e22493b71f98",
+   "code_sha256": "0f50aca9609ad0fa4c24f624379ad12ccea1c7bbda77c38c2e1bf48570485881",
+   "metrics": {
+    "static": 26,
+    "code_bytes": 104,
+    "dynamic": 522,
+    "loads": 34,
+    "stores": 32,
+    "memory_accesses": 66
+   },
+   "proof": {
+    "verdict": "PROVED",
+    "seconds": 2.63
+   },
+   "outcome": "verified, no improvement"
+  },
+  {
+   "id": "pointer_clang_O1",
+   "generator": "external source, recompiled",
+   "technique": "AI-written C: packed filter as a pointer loop, two outputs per iteration",
+   "parent": null,
+   "elf_sha256": "3c018f7a3548d4f0dab7324ef863301643eb0fb2d33429c865967fdfeea1a276",
+   "code_sha256": "abd0f27855831d58e10e7198c7de93cbf98de3fd2958675ad4677c718b609e14",
+   "metrics": {
+    "static": 26,
+    "code_bytes": 104,
+    "dynamic": 584,
+    "loads": 34,
+    "stores": 32,
+    "memory_accesses": 66
+   },
+   "proof": {
+    "verdict": "PROVED",
+    "seconds": 2.46
+   },
+   "outcome": "verified, no improvement"
+  },
+  {
+   "id": "pointer_clang_O2",
+   "generator": "external source, recompiled",
+   "technique": "AI-written C: packed filter as a pointer loop, two outputs per iteration",
+   "parent": null,
+   "code_sha256": "abd0f27855831d58e10e7198c7de93cbf98de3fd2958675ad4677c718b609e14",
+   "metrics": null,
+   "outcome": "duplicate",
+   "of": "pointer_clang_O1"
+  },
+  {
+   "id": "pointer_clang_O3",
+   "generator": "external source, recompiled",
+   "technique": "AI-written C: packed filter as a pointer loop, two outputs per iteration",
+   "parent": null,
+   "code_sha256": "abd0f27855831d58e10e7198c7de93cbf98de3fd2958675ad4677c718b609e14",
+   "metrics": null,
+   "outcome": "duplicate",
+   "of": "pointer_clang_O1"
+  },
+  {
+   "id": "pointer_clang_Os",
+   "generator": "external source, recompiled",
+   "technique": "AI-written C: packed filter as a pointer loop, two outputs per iteration",
+   "parent": null,
+   "code_sha256": "abd0f27855831d58e10e7198c7de93cbf98de3fd2958675ad4677c718b609e14",
+   "metrics": null,
+   "outcome": "duplicate",
+   "of": "pointer_clang_O1"
+  },
+  {
+   "id": "unrolled_gcc_O1",
+   "generator": "external source, recompiled",
+   "technique": "AI-written C: packed filter as a pointer loop, four outputs per iteration",
+   "parent": null,
+   "elf_sha256": "953c2b62f4e3e60bebc8e39e9c5b8cc530eabf0ce8020035a0453a3cb4652484",
+   "code_sha256": "c1bc24b440e552b1188fc71955aa28985fcb1cac31a2ee79bcadd758ac2df8e2",
+   "metrics": {
+    "static": 35,
+    "code_bytes": 140,
+    "dynamic": 440,
+    "loads": 34,
+    "stores": 32,
+    "memory_accesses": 66
+   },
+   "proof": {
+    "verdict": "PROVED",
+    "seconds": 3.18
+   },
+   "outcome": "verified, no improvement"
+  },
+  {
+   "id": "unrolled_gcc_O2",
+   "generator": "external source, recompiled",
+   "technique": "AI-written C: packed filter as a pointer loop, four outputs per iteration",
+   "parent": null,
+   "elf_sha256": "4894cbd675177731d9488c69e741c43d77ecd9f95e9d91dcbea0225601a1f953",
+   "code_sha256": "9b1c74ef93becfc15cde8c4808bbab2eb1881f43636416eb75e56011c11ccaa7",
+   "metrics": {
+    "static": 35,
+    "code_bytes": 140,
+    "dynamic": 440,
+    "loads": 34,
+    "stores": 32,
+    "memory_accesses": 66
+   },
+   "proof": {
+    "verdict": "PROVED",
+    "seconds": 2.9
+   },
+   "outcome": "verified, no improvement"
+  },
+  {
+   "id": "unrolled_gcc_O3",
+   "generator": "external source, recompiled",
+   "technique": "AI-written C: packed filter as a pointer loop, four outputs per iteration",
+   "parent": null,
+   "code_sha256": "9b1c74ef93becfc15cde8c4808bbab2eb1881f43636416eb75e56011c11ccaa7",
+   "metrics": null,
+   "outcome": "duplicate",
+   "of": "unrolled_gcc_O2"
+  },
+  {
+   "id": "unrolled_gcc_Os",
+   "generator": "external source, recompiled",
+   "technique": "AI-written C: packed filter as a pointer loop, four outputs per iteration",
+   "parent": null,
+   "elf_sha256": "26db1eb57b5795c905089ad33b15c936eb9b4343d3b845cf2ec51ae24eee60db",
+   "code_sha256": "8c25ed551aa2fc2d4c1768612d9e0ffd74a1311bfe083f6f2240f95bc048b366",
+   "metrics": {
+    "static": 35,
+    "code_bytes": 140,
+    "dynamic": 410,
+    "loads": 34,
+    "stores": 32,
+    "memory_accesses": 66
+   },
+   "proof": {
+    "verdict": "PROVED",
+    "seconds": 2.65
+   },
+   "outcome": "verified, no improvement"
+  },
+  {
+   "id": "unrolled_clang_O1",
+   "generator": "external source, recompiled",
+   "technique": "AI-written C: packed filter as a pointer loop, four outputs per iteration",
+   "parent": null,
+   "elf_sha256": "bba1517a26c5073ce52567eacea55366843ce5587628ad2ffefdc1888ec9e7f6",
+   "code_sha256": "c7701a3742955d38bfab1c5c9fec8ad986109b113fe986d60d6af241af3e6481",
+   "metrics": {
+    "static": 36,
+    "code_bytes": 144,
+    "dynamic": 441,
+    "loads": 34,
+    "stores": 32,
+    "memory_accesses": 66
+   },
+   "proof": {
+    "verdict": "PROVED",
+    "seconds": 2.32
+   },
+   "outcome": "verified, no improvement"
+  },
+  {
+   "id": "unrolled_clang_O2",
+   "generator": "external source, recompiled",
+   "technique": "AI-written C: packed filter as a pointer loop, four outputs per iteration",
+   "parent": null,
+   "code_sha256": "c7701a3742955d38bfab1c5c9fec8ad986109b113fe986d60d6af241af3e6481",
+   "metrics": null,
+   "outcome": "duplicate",
+   "of": "unrolled_clang_O1"
+  },
+  {
+   "id": "unrolled_clang_O3",
+   "generator": "external source, recompiled",
+   "technique": "AI-written C: packed filter as a pointer loop, four outputs per iteration",
+   "parent": null,
+   "code_sha256": "c7701a3742955d38bfab1c5c9fec8ad986109b113fe986d60d6af241af3e6481",
+   "metrics": null,
+   "outcome": "duplicate",
+   "of": "unrolled_clang_O1"
+  },
+  {
+   "id": "unrolled_clang_Os",
+   "generator": "external source, recompiled",
+   "technique": "AI-written C: packed filter as a pointer loop, four outputs per iteration",
+   "parent": null,
+   "code_sha256": "c7701a3742955d38bfab1c5c9fec8ad986109b113fe986d60d6af241af3e6481",
+   "metrics": null,
+   "outcome": "duplicate",
+   "of": "unrolled_clang_O1"
   },
   {
    "id": "clang_O1_p0",
@@ -3783,13 +4155,55 @@
   }
  ],
  "summary": {
-  "candidates": 324,
+  "candidates": 348,
   "outcomes": {
-   "duplicate": 42,
+   "duplicate": 54,
    "failed tests": 276,
    "not proved": 3,
    "verified, kept": 2,
-   "verified, no improvement": 1
+   "verified, no improvement": 13
+  }
+ },
+ "origins": {
+  "fastest": {
+   "plain": {
+    "id": "clang_O1",
+    "dynamic": 1029,
+    "code_bytes": 84,
+    "memory_accesses": 384
+   },
+   "machine": {
+    "id": "loop2",
+    "dynamic": 410,
+    "code_bytes": 140,
+    "memory_accesses": 66
+   },
+   "source": {
+    "id": "unrolled_gcc_Os",
+    "dynamic": 410,
+    "code_bytes": 140,
+    "memory_accesses": 66
+   }
+  },
+  "compact": {
+   "plain": {
+    "id": "clang_O1",
+    "dynamic": 1029,
+    "code_bytes": 84,
+    "memory_accesses": 384
+   },
+   "machine": {
+    "id": "loop",
+    "dynamic": 490,
+    "code_bytes": 100,
+    "memory_accesses": 66
+   },
+   "source": {
+    "id": "ordered_gcc_O1",
+    "dynamic": 552,
+    "code_bytes": 100,
+    "memory_accesses": 66
+   }
   }
  },
  "front": [
