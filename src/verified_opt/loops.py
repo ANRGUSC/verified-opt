@@ -36,19 +36,21 @@ def upward_exposed(code):
     return out
 
 
-def infer(image, dynamic, n):
-    """`dynamic` instructions were counted for `n` outputs."""
+def infer(image, dynamic, n, u=None):
+    """`dynamic` instructions were counted for `n` outputs. A known `u` replaces the count."""
     code = peephole.lift(image)
     jumps = [(i, args[-1]) for i, (op, args) in enumerate(code) if op in rv32.BRANCHES or op == "jal"]
     if len(jumps) != 1 or code[jumps[0][0]][0] != "bne" or jumps[0][1] > jumps[0][0]:
         return None
     back, head = jumps[0]
     body, post = back - head, len(code) - back - 1
-    rounds, rest = divmod(dynamic - head - post, body + 1)
-    if rest or not rounds or n % rounds:
-        return None
+    if u is None:
+        rounds, rest = divmod(dynamic - head - post, body + 1)
+        if rest or not rounds or n % rounds:
+            return None
+        u = n // rounds
     live = upward_exposed(code[head:back + 1])
     live += [r for r in upward_exposed(code[back + 1:]) if r not in live]
     kept = (1, *rv32.CALLEE_SAVED)
-    return Plan(n // rounds, image.base + 4 * head, image.base + 4 * back, head, body, post,
+    return Plan(u, image.base + 4 * head, image.base + 4 * back, head, body, post,
                 tuple(sorted(r for r in live if r not in kept)))

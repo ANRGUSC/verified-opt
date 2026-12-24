@@ -10,21 +10,21 @@ def instruction(op, args):
     return f".{op} " + " ".join(map(literal, args))
 
 
-def theorem(kernel, image, steps):
+def theorem(kernel, image, steps, u=None):
     """The bound, a comment about it and the proof. `None` without a loop plan."""
     if not kernel.length:
         return str(steps), f"within {steps} instructions", "prove decoded"
-    plan = loops.infer(image, steps, kernel.length)
+    plan = loops.infer(image, steps, kernel.length, u)
     if plan is None:
         return None
     return (f"({plan.cost})", f"for every block length N, within {plan.cost[9:]} instructions",
             f"prove\n    {plan.lean()} decoded")
 
 
-def module(kernel, name, image, steps):
+def module(kernel, name, image, steps, u=None):
     """The kernel evaluates the checker on these bytes. Nothing here is trusted
     except the theorem statement and the bytes themselves."""
-    bound, comment, proof = theorem(kernel, image, steps)
+    bound, comment, proof = theorem(kernel, image, steps, u)
     rows = [rv32.decode(w) for w in image.words]
     text = ",\n".join("    ({:#04x}, {:#04x}, {:#04x}, {:#04x})".format(*image.code[i:i + 4])
                       for i in range(0, len(image.code), 4))

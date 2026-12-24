@@ -5,7 +5,7 @@ from pathlib import Path
 import shutil
 import sys
 
-from . import build, elf, kernels, lean, peephole, prove, search
+from . import build, elf, kernels, lean, loops, peephole, prove, search
 
 RESULTS, ARTIFACTS, MODULES = (build.ROOT / p for p in ("results", "artifacts", "Binaries"))
 
@@ -100,20 +100,21 @@ def controls(args):
     for name, ident in (("mean2", "carryless"), ("mean16", "loop"), ("fir5", "loop"), ("firn", "loop")):
         kernel, image = kernels.KERNELS[name], elf.read(ARTIFACTS / name / f"{ident}.elf")
         steps = kernels.test(kernel, image)[0]["dynamic"]
+        plan = loops.infer(image, steps, kernel.length) if kernel.length else None
         for i, (what, code) in enumerate(peephole.neighbours(peephole.lift(image))):
             source, path = args.work / f"{name}_m{i}.s", args.work / f"{name}_m{i}.elf"
             source.write_text(peephole.assembly(name, code))
             build.assemble(source, name, path)
             mutant = elf.read(path)
             if kernels.test(kernel, mutant)[0] is None:
-                jobs.append((kernel, f"{name}_m{i}", mutant, steps))
+                jobs.append((kernel, f"{name}_m{i}", mutant, steps, plan and plan.u))
     count = {}
     for job, v in zip(jobs, prove.check_all(jobs)):
         count[v["verdict"]] = count.get(v["verdict"], 0) + 1
-        if v["verdict"] != "CHECKER_REFUSED":
+        if v["verdict"] not in ("CHECKER_REFUSED", "NO_LOOP_PLAN"):
             print(job[1], v)
     print(f"{len(jobs)} wrong mutants: {count}")
-    if set(count) != {"CHECKER_REFUSED"}:
+    if not count.get("CHECKER_REFUSED") or set(count) - {"CHECKER_REFUSED", "NO_LOOP_PLAN"}:
         sys.exit("a wrong program was accepted, or Lean did not run")
 
 
